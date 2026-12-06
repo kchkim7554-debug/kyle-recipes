@@ -87,7 +87,12 @@
     if (on) { delete S.favs[id]; } else { S.favs[id] = { at: Date.now(), by: "카일" }; }
     var p = on ? fbRemove(ref) : fbSet(ref, { at: Date.now(), by: "카일" });
     p.then(function (ok) {
-      if (ok === false) return;
+      if (ok === false) {
+        /* 저장 실패 → 화면을 원래대로 되돌린다 */
+        if (on) S.favs[id] = { at: Date.now(), by: "카일" }; else delete S.favs[id];
+        if (S.view === "list") renderList(); else updateFavBtn(id);
+        return;
+      }
       toast(on ? "♡ 즐겨찾기에서 뺐습니다" : "♥ 즐겨찾기에 담았습니다");
     });
     if (S.view === "list") renderList();
@@ -907,6 +912,9 @@
     route();
     startFirebase();
     loadWeather();
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") loadWeather();
+    });
     if (VIEW_ONLY) setSync();
     window.RC_APP = { S: S, C: C, seed: seed, saveDraft: saveDraft, route: route, shareUrl: shareUrl };
   }
