@@ -327,16 +327,16 @@ var RC_CORE = (function () {
       ]
     },
     samples: [
-      { src: "samples/damari-01.jpg", credit: "만개의레시피 #6938517 이정현 만능간장", source: "https://www.10000recipe.com/recipe/6938517" },
-      { src: "samples/damari-02.jpg", credit: "만개의레시피 #6876694 다마리간장/맛간장", source: "https://www.10000recipe.com/recipe/6876694" },
-      { src: "samples/damari-03.jpg", credit: "만개의레시피 #6861287 맛간장 만들기 쉬워요", source: "https://www.10000recipe.com/recipe/6861287" },
-      { src: "samples/damari-04.jpg", credit: "만개의레시피 #6837754 베이스로 좋은 맛간장 만들기", source: "https://www.10000recipe.com/recipe/6837754" },
-      { src: "samples/damari-05.jpg", credit: "만개의레시피 #7009260 알토란 맛간장 빅마마 레시피", source: "https://www.10000recipe.com/recipe/7009260" },
-      { src: "samples/damari-06.jpg", credit: "만개의레시피 #6939116 모든 요리가 맛있어지는 마법의 맛간장 만들기", source: "https://www.10000recipe.com/recipe/6939116" },
-      { src: "samples/damari-07.jpg", credit: "만개의레시피 #6984779 김진옥요리가좋다 만능맛간장", source: "https://www.10000recipe.com/recipe/6984779" },
-      { src: "samples/damari-08.jpg", credit: "만개의레시피 #7053597 맛간장 만들기(or 다마리간장)", source: "https://www.10000recipe.com/recipe/7053597" },
-      { src: "samples/damari-09.jpg", credit: "만개의레시피 #6854552 저염 맛간장 만들기", source: "https://www.10000recipe.com/recipe/6854552" },
-      { src: "samples/damari-10.jpg", credit: "만개의레시피 #7026650 맛간장 만드는법", source: "https://www.10000recipe.com/recipe/7026650" }
+      { src: "samples/damari-01.jpg?v=20261207j", credit: "산지루시(サンジルシ)醸造 · 종지에 따른 다마리간장", source: "https://www.san-j.co.jp/sanjirushi/tamari-soysauce" },
+      { src: "samples/damari-02.jpg?v=20261207j", credit: "위키미디어 공용 · 야마미(ヤマミ)醸造 다마리간장 4종(白醤油·脱色たまり·最上たまり·底引たまり)", source: "https://commons.wikimedia.org/wiki/File:%E3%81%9F%E3%81%BE%E3%82%8A%E9%86%A4%E6%B2%B9.jpg" },
+      { src: "samples/damari-03.jpg?v=20261207j", credit: "산지루시(サンジルシ)醸造 · 회를 다마리간장에 찍어서", source: "https://www.san-j.co.jp/sanjirushi/tamari-soysauce" },
+      { src: "samples/damari-04.jpg?v=20261207j", credit: "中定商店 · 幻蔵 宝山たまり醤油", source: "https://ho-zan.shop-pro.jp/?pid=144699172" },
+      { src: "samples/damari-05.jpg?v=20261207j", credit: "あいち発酵食めぐり · 中定商店 宝山たまり醤油", source: "https://hakko-aichi.jp/column/detail/3/" },
+      { src: "samples/damari-06.jpg?v=20261207j", credit: "위키미디어 공용 · San-J Tamari Soy Sauce", source: "https://commons.wikimedia.org/wiki/File:San-J_Tamari_Soy_Sauce_bottle.jpg" },
+      { src: "samples/damari-07.jpg?v=20261207j", credit: "たまりや 山川醸造 · 짜낸 다마리간장이 한 방울씩", source: "https://tamariya.com/" },
+      { src: "samples/damari-08.jpg?v=20261207j", credit: "あいち発酵食めぐり · 中定商店 다마리간장 이겨주기(汲みかけ)", source: "https://hakko-aichi.jp/column/detail/3/" },
+      { src: "samples/damari-09.jpg?v=20261207j", credit: "위키미디어 공용 · 다마리간장 라멘(たまり醤油の濃口中華そば)", source: "https://commons.wikimedia.org/wiki/File:%E3%81%BE%E3%81%BB%E3%82%8D%E3%81%B0%E3%81%AE%E6%9C%88%E4%B8%80%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3(%E3%81%9F%E3%81%BE%E3%82%8A%E9%86%A4%E6%B2%B9%E3%81%AE%E6%BF%83%E5%8F%A3%E4%B8%AD%E8%8F%AF%E3%81%9D%E3%81%B0).jpg" },
+      { src: "samples/damari-10.jpg?v=20261207j", credit: "위키미디어 공용 · Sanchi Tamari Soy Sauce", source: "https://commons.wikimedia.org/wiki/File:Tamari.jpg" }
     ],
     originalScan: "originals/damari-ganjang.jpg"
   };

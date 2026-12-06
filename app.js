@@ -535,7 +535,7 @@
       "</div></div></div>" +
       (d.samples.length ?
         '<div class="sec"><h3>📷 참고 사진 <span style="color:#8aa8a0;font-weight:700">' + d.samples.length + "장</span></h3>" +
-        '<p class="hint">인터넷에서 찾은, 같은 요리를 실제로 만든 집들의 사진입니다. 눌러서 크게 보세요.</p>' +
+        '<p class="hint">인터넷에서 찾은 참고 사진입니다. 눌러서 크게 보세요.</p>' +
         '<div class="gal" id="gal">' + d.samples.map(function (s, i) {
           return '<button data-i="' + i + '"><img src="' + C.esc(s.src) + '" alt="참고 사진 ' + (i + 1) + '" loading="lazy"></button>';
         }).join("") + "</div></div>" : "") +
