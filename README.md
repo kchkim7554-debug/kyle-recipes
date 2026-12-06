@@ -1,0 +1,78 @@
+# 정호엄마 레시피 (kyle-recipes)
+
+정호 엄마의 손글씨 레시피를 **원본 서식 그대로** 옮겨 모으는 집안 레시피 보물함입니다.
+첫 시범판은 〈황태 장아찌〉 1건과 웹에서 모은 참고 사진 10장으로 시작합니다.
+
+- 앱: <https://kchkim7554-debug.github.io/kyle-recipes/>
+- 친구 공유(조회 전용): <https://kchkim7554-debug.github.io/kyle-recipes/?mode=view>
+
+## 화면
+
+- **목록**: 제목·재료 실시간 검색, 나라별(한식/일식/중식/양식/기타)·종류별(장아찌·절임/밑반찬/국·찌개/메인요리/양념·소스/간식·기타) 필터
+- **상세**: 원본 스캔의 서식 재현 — 〈 〉 제목, 나뭇잎 포인트, 초록 밑줄 머리글, 빨간 테두리 양념 박스와 `* 양념`, 초록/분홍 글씨와 밑줄, `방부제 역할` ㄷ자 연결선, `생략가능` 분홍 구름 말풍선, 아래 초록 팁
+- **참고 사진**: `samples/` 10장 갤러리(라이트박스), **원본 스캔**: `originals/hwangtae-jangajji.jpg`
+- **편집**(기본 모드): 모든 줄의 글자·글자색(검정/초록/분홍/빨강)·밑줄색(없음/초록/분홍)·부분 밑줄·주석·주석색, 양념 박스 제목, 연결선 라벨, 말풍선, 팁을 직접 고치고 줄을 추가·삭제
+- **원본 보관**: Firebase 에 `original`(최초 등록, 화면에서 고치지 않음) / `current`(현재 편집본) / `history`(저장할 때마다 그 전 본)를 나눠 저장. `↺ 원본으로` 1클릭 복원, `🕘 수정 이력`에서 시점별 복원
+- **삭제**: 목록에서 빼면 `trash` 로 옮겨 복원 가능(완전 삭제는 따로 확인)
+- **PWA**: 홈 화면 설치(`manifest.json` + 아이콘), 새 버전은 `version.json` 차이를 감지해 `지금 업데이트` 배너로만 갱신
+- **검색 차단**: `<meta name="robots" content="noindex, nofollow">` + `robots.txt` Disallow
+
+## 저장 위치 (Firebase RTDB · grandfirst-board 프로젝트)
+
+```
+/board/recipes_v1_kyle
+  schema: 1
+  recipes/{id}
+    original {doc, at}                    최초 등록 스냅샷 (고치지 않음)
+    current  {doc, at, by}                지금 편집본
+    history/{h<ms>} {doc, at, savedAt, action}   수정 전 본 / 되돌리기 전 본
+    createdAt, updatedAt
+  trash/{id} {node, at}                   삭제한 레시피(복원용)
+```
+
+- 이 프로젝트의 기존 규칙은 `/board/**` 만 인증 없이 읽고 쓰기를 허용합니다.
+  그래서 계획서의 `/recipes_v1_kyle`(루트 바로 아래)은 `Permission denied`(401)여서
+  같은 프로젝트의 열린 경로 `/board/recipes_v1_kyle` 을 씁니다.
+
+## 문서 형식 (doc)
+
+```js
+{
+  v: 1, title: "황태 장아찌", nation: "한식", kind: "장아찌·절임", by: "정호 엄마", leaf: true,
+  ingredients: {
+    label: "재료",
+    items: [{ text, color, underline, pu:{text,color}|null, note, noteColor }],
+    box: {
+      label: "* 양념", labelColor: "red",
+      lines: [{ text, color, underline, pu, note, noteColor, group }],
+      group: { label: "방부제 역할", color: "pink", lineColor: "purple" }
+    }
+  },
+  steps: {
+    label: "만들기",
+    items: [{ no, lead, text, color, underline, pu, note, noteColor, bubble }],
+    tips: ["...", "..."]
+  },
+  samples: [{ src, credit, source }],
+  originalScan: "originals/hwangtae-jangajji.jpg"
+}
+```
+
+`color`: ink | green | pink | red · `underline`: none | green | pink · `pu` = 부분 밑줄(그 글자만)
+
+## 파일
+
+| 파일 | 설명 |
+| --- | --- |
+| index.html | 화면 뼈대 + 스타일(민트 바탕, 손글씨 글꼴) |
+| core.js | 분류·정규화·검색·서식 HTML·시드 데이터 (window.RC_CORE) |
+| app.js | 목록/상세/편집/이력, Firebase 동기화, 공유 모드 |
+| pwa.js · sw.js | 설치·버전 알림, 캐시 없는 서비스 워커 |
+| manifest.json · icons/ | PWA 매니페스트와 아이콘(생성: `python3 icons/gen_icons.py`) |
+| originals/ | 정호 엄마 손글씨 원본 스캔 |
+| samples/ | 참고 사진 10장 (`samples/CREDITS.md` 에 출처) |
+
+## 배포
+
+`main` 브랜치에 push 하면 GitHub Pages(<https://kchkim7554-debug.github.io/kyle-recipes/>)에 바로 반영됩니다.
+새 버전을 낼 때는 `index.html` 의 `RC_APP_VERSION`, `sw.js` 의 `VERSION`, `version.json` 세 곳을 같은 값으로 올립니다.
