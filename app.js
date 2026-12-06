@@ -565,9 +565,17 @@
 
   /* ================= 라이트박스 (사진 크게 보기) =================
      · 열려 있는 동안 뒷화면 스크롤을 잠그고(위치 기억 → 닫으면 복구)
-     · 좌우로 밀기(스와이프) 또는 양옆 탭 = 이전/다음, 가운데 탭 = 닫기
+     · 1배: 좌우로 밀기(스와이프) 또는 양옆 탭 = 이전/다음, 가운데 탭 = 닫기
+     · 두 손가락 핀치 = 1~4배 확대, 확대 상태에서 한 손가락 = 사진 이동(경계 클램프)
+     · 두 번 탭 = 2.2배 확대, 확대 상태에서 두 번 탭 = 1배로 복귀
      ================================================================= */
-  var LB = { lockY: 0, drag: null, settle: null };
+  var LB = {
+    lockY: 0, drag: null, settle: null,
+    z: 1, px: 0, py: 0,                       /* 확대 배율 · 이동량 */
+    ptrs: {}, pinch: null,                    /* 손가락 추적 */
+    tapAt: 0, tapX: 0, tapY: 0, tapTimer: null
+  };
+  var LB_MAX = 4, LB_DBL = 2.2, LB_FIT = 1.02;
 
   function lbOpen() { return !$("lightbox").hidden; }
 
@@ -595,12 +603,70 @@
     requestAnimationFrame(function () { window.scrollTo(0, LB.lockY); });
   }
 
+  function lbChrome() { $("lightbox").classList.toggle("zoomed", LB.z > LB_FIT); }
+
+  /* 배율과 이동량을 그대로 그린다 */
+  function lbApply(animate) {
+    var img = $("lbImg");
+    img.style.transition = animate ? "transform .22s cubic-bezier(.2,.7,.3,1)" : "none";
+    img.style.transform = "translate3d(" + LB.px + "px," + LB.py + "px,0) scale(" + LB.z + ")";
+    img.style.opacity = "";
+    lbChrome();
+  }
+
+  /* 사진의 원래(1배) 크기와 사진이 보이는 영역 */
+  function lbBase() {
+    var img = $("lbImg");
+    return { w: img.offsetWidth || 0, h: img.offsetHeight || 0 };
+  }
+  function lbView() {
+    var stage = $("lbStage"), r = stage.getBoundingClientRect(), cs = getComputedStyle(stage);
+    var pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0;
+    var pt = parseFloat(cs.paddingTop) || 0, pb = parseFloat(cs.paddingBottom) || 0;
+    return { w: Math.max(1, r.width - pl - pr), h: Math.max(1, r.height - pt - pb) };
+  }
+  /* 사진 경계 밖으로 끌려 나가지 않게 이동 범위를 잡는다 */
+  function lbClampPan(z, px, py) {
+    var b = lbBase(), v = lbView();
+    var mx = Math.max(0, (b.w * z - v.w) / 2);
+    var my = Math.max(0, (b.h * z - v.h) / 2);
+    return { x: Math.min(mx, Math.max(-mx, px)), y: Math.min(my, Math.max(-my, py)) };
+  }
+  /* (fx, fy) 화면 좌표가 가리키는 사진 위의 점을 그 자리에 둔 채 배율만 바꾼다 */
+  function lbZoomTo(z, fx, fy) {
+    z = Math.min(LB_MAX, Math.max(1, z));
+    var stage = $("lbStage"), r = stage.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var ux = ((fx - cx) - LB.px) / LB.z;
+    var uy = ((fy - cy) - LB.py) / LB.z;
+    LB.z = z;
+    var c = lbClampPan(z, (fx - cx) - ux * z, (fy - cy) - uy * z);
+    LB.px = c.x; LB.py = c.y;
+    lbApply(true);
+  }
+  function lbResetZoom(animate) {
+    LB.z = 1; LB.px = 0; LB.py = 0;
+    if (animate) lbApply(true);
+    else {
+      var img = $("lbImg");
+      img.style.transition = "";
+      img.style.transform = "";
+      img.style.opacity = "";
+    }
+    lbChrome();
+  }
+
   function lbImgReset() {
     var img = $("lbImg");
+    LB.z = 1; LB.px = 0; LB.py = 0;
+    LB.ptrs = {}; LB.pinch = null; LB.drag = null;
+    if (LB.tapTimer) { clearTimeout(LB.tapTimer); LB.tapTimer = null; }
+    LB.tapAt = 0;
     img.classList.remove("inL", "inR");
     img.style.transition = "";
     img.style.transform = "";
     img.style.opacity = "";
+    lbChrome();
   }
 
   function openLb(items, i) {
@@ -625,8 +691,8 @@
     $("lbNext").hidden = !multi;
     Array.prototype.forEach.call(document.querySelectorAll(".lb-tap"), function (el) { el.hidden = !multi; });
     $("lbHint").textContent = multi
-      ? "좌우로 밀거나 양옆을 눌러 넘기기 · 가운데를 누르면 닫힘"
-      : "화면을 누르면 닫힘";
+      ? "두 손가락으로 확대 · 두 번 탭 확대 · 확대 중엔 끌어서 이동 · 양옆을 눌러 넘기기"
+      : "두 손가락으로 확대 · 두 번 탭 확대 · 확대 중엔 끌어서 이동 · 화면을 누르면 닫힘";
     lbImgReset();
     if (dir) {
       /* 새 사진이 넘어오는 방향으로 부드럽게 들어오게 */
@@ -676,6 +742,24 @@
     timer = setTimeout(cleanup, 400);
   }
 
+  /* 한 번 탭인지 두 번 탭인지 0.3초 기다렸다가 정한다(넘기기·닫기는 그대로) */
+  function lbHandleTap(x, y) {
+    var now = Date.now();
+    if (now - LB.tapAt < 320 && Math.abs(x - LB.tapX) < 34 && Math.abs(y - LB.tapY) < 34) {
+      if (LB.tapTimer) { clearTimeout(LB.tapTimer); LB.tapTimer = null; }
+      LB.tapAt = 0;
+      if (LB.z > LB_FIT) lbResetZoom(true);
+      else lbZoomTo(LB_DBL, x, y);
+      return;
+    }
+    LB.tapAt = now; LB.tapX = x; LB.tapY = y;
+    if (LB.tapTimer) clearTimeout(LB.tapTimer);
+    LB.tapTimer = setTimeout(function () {
+      LB.tapTimer = null; LB.tapAt = 0;
+      lbTapAt(x);
+    }, 300);
+  }
+
   function lbTapAt(clientX) {
     var n = S.lb.items.length;
     if (n < 2) { closeLb(); lbSwallowClick(); return; }
@@ -699,16 +783,44 @@
     }, 120);
   }
 
+  function lbPtDist(a, b) {
+    var dx = a.x - b.x, dy = a.y - b.y;
+    return Math.sqrt(dx * dx + dy * dy) || 1;
+  }
+  function lbPtMid(a, b) { return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
+
   function bindLbGestures() {
     var stage = $("lbStage"), img = $("lbImg");
     if (!stage || !img) return;
 
     stage.addEventListener("pointerdown", function (e) {
       if (e.pointerType === "mouse" && e.button !== 0) return;
-      if (LB.drag) return;
-      if (LB.settle) { clearTimeout(LB.settle); LB.settle = null; }
-      LB.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), dx: 0, moved: false };
+      LB.ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
       try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      var ids = Object.keys(LB.ptrs);
+
+      if (ids.length === 2) {
+        /* 두 번째 손가락 = 핀치 시작. 한 손가락 스와이프는 버린다 */
+        if (LB.settle) { clearTimeout(LB.settle); LB.settle = null; }
+        LB.drag = null;
+        var a = LB.ptrs[ids[0]], b = LB.ptrs[ids[1]], m = lbPtMid(a, b);
+        LB.pinch = { d0: lbPtDist(a, b), z0: LB.z, mx: m.x, my: m.y, px0: LB.px, py0: LB.py };
+        img.classList.remove("inL", "inR");
+        img.style.transition = "none";
+        img.style.opacity = "";
+        return;
+      }
+      if (ids.length > 2 || LB.pinch) return;
+
+      if (LB.z > LB_FIT) {
+        /* 확대 상태: 한 손가락 = 사진 이동 */
+        LB.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, px0: LB.px, py0: LB.py, pan: true, t: Date.now(), moved: false };
+        img.style.transition = "none";
+        return;
+      }
+
+      if (LB.settle) { clearTimeout(LB.settle); LB.settle = null; }
+      LB.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), dx: 0, moved: false, pan: false };
       img.classList.remove("inL", "inR");
       img.style.transition = "none";
       img.style.transform = "";
@@ -716,8 +828,40 @@
     });
 
     stage.addEventListener("pointermove", function (e) {
+      if (!LB.ptrs[e.pointerId]) return;
+      LB.ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(LB.ptrs);
+
+      if (LB.pinch && ids.length >= 2) {
+        var p = LB.pinch;
+        var a = LB.ptrs[ids[0]], b = LB.ptrs[ids[1]];
+        var z = p.z0 * (lbPtDist(a, b) / p.d0);
+        if (z > LB_MAX) z = LB_MAX;
+        if (z < 1) z = 1 - (1 - z) * 0.4;          /* 1배 아래로는 저항을 준다 */
+        var m = lbPtMid(a, b);
+        var r = stage.getBoundingClientRect();
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        var px = (m.x - cx) - ((p.mx - cx - p.px0) * (z / p.z0));
+        var py = (m.y - cy) - ((p.my - cy - p.py0) * (z / p.z0));
+        var c = lbClampPan(z, px, py);
+        LB.z = z; LB.px = c.x; LB.py = c.y;
+        lbApply(false);
+        return;
+      }
+
       var d = LB.drag;
       if (!d || d.id !== e.pointerId) return;
+
+      if (d.pan) {
+        /* 확대 상태의 한 손가락 이동 */
+        var ddx = e.clientX - d.x, ddy = e.clientY - d.y;
+        if (!d.moved && Math.max(Math.abs(ddx), Math.abs(ddy)) > 4) d.moved = true;
+        var cp = lbClampPan(LB.z, d.px0 + ddx, d.py0 + ddy);
+        LB.px = cp.x; LB.py = cp.y;
+        lbApply(false);
+        return;
+      }
+
       var dy = e.clientY - d.y;
       d.dx = e.clientX - d.x;
       /* 손가락이 9px 넘게 움직였으면 탭이 아니라 드래그로 본다(세로 포함) */
@@ -730,9 +874,36 @@
     });
 
     function lbEnd(e) {
+      if (!LB.ptrs[e.pointerId]) return;
+      var wasPinch = !!LB.pinch;
+      delete LB.ptrs[e.pointerId];
+      var ids = Object.keys(LB.ptrs);
+
+      if (wasPinch) {
+        if (ids.length >= 2) return;              /* 아직 두 손가락이 남아 있다 */
+        LB.pinch = null;
+        LB.drag = null;
+        if (LB.z < LB_FIT) lbResetZoom(true);     /* 1배 미만이면 1배로 복귀 */
+        else {
+          var c0 = lbClampPan(LB.z, LB.px, LB.py);
+          LB.px = c0.x; LB.py = c0.y;
+          lbApply(true);
+        }
+        return;
+      }
+
       var d = LB.drag;
       if (!d || d.id !== e.pointerId) return;
       LB.drag = null;
+
+      if (d.pan) {
+        /* 확대 중에는 이동만 한다 — 넘기기·닫기 없음 */
+        var c1 = lbClampPan(LB.z, LB.px, LB.py);
+        LB.px = c1.x; LB.py = c1.y;
+        lbApply(true);
+        return;
+      }
+
       var multi = S.lb.items.length > 1;
       var stageW = stage.clientWidth || window.innerWidth || 320;
       var thr = Math.min(72, stageW * 0.18);
@@ -747,14 +918,33 @@
       img.style.transition = "transform .17s ease, opacity .17s ease";
       img.style.transform = "";
       img.style.opacity = "";
-      if (tapped) lbTapAt(e.clientX);
+      if (tapped) lbHandleTap(e.clientX, e.clientY);
     }
 
     stage.addEventListener("pointerup", lbEnd);
     stage.addEventListener("pointercancel", function (e) {
+      if (!LB.ptrs[e.pointerId]) return;
+      delete LB.ptrs[e.pointerId];
+      if (LB.pinch) {
+        LB.pinch = null;
+        LB.drag = null;
+        if (LB.z < LB_FIT) lbResetZoom(true);
+        else {
+          var c = lbClampPan(LB.z, LB.px, LB.py);
+          LB.px = c.x; LB.py = c.y;
+          lbApply(true);
+        }
+        return;
+      }
       var d = LB.drag;
       if (!d || d.id !== e.pointerId) return;
       LB.drag = null;
+      if (d.pan) {
+        var c2 = lbClampPan(LB.z, LB.px, LB.py);
+        LB.px = c2.x; LB.py = c2.y;
+        lbApply(true);
+        return;
+      }
       img.style.transition = "transform .17s ease, opacity .17s ease";
       img.style.transform = "";
       img.style.opacity = "";

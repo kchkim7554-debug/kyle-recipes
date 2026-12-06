@@ -22,7 +22,7 @@
 <script>
 /* 설치 창(beforeinstallprompt)을 가장 먼저 잡아 둔다 — pwa.js 가 늦게 떠도 놓치지 않게 */
 window.__RC_BIP__ = null;
-window.RC_APP_VERSION = "20261207h";
+window.RC_APP_VERSION = "20261207i";
 window.addEventListener("beforeinstallprompt", function (e) {
   try { e.preventDefault(); } catch (err) {}
   window.__RC_BIP__ = e;
@@ -433,8 +433,11 @@ html.lb-lock,body.lb-lock{overflow:hidden!important;height:100%;overscroll-behav
   position:absolute;top:50%;transform:translateY(-50%);width:34px;height:72px;
   display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1;
   color:rgba(255,255,255,.55);text-shadow:0 1px 6px rgba(0,0,0,.5);pointer-events:none;
+  transition:opacity .16s;
 }
 .lb-tap.l{left:4px}.lb-tap.r{right:4px}
+/* 확대 중에는 넘기기 화살표를 감춘다(끌어서 이동하니 헷갈리지 않게) */
+.lb.zoomed .lb-tap{opacity:0}
 .lb .cap{color:#cdeee2;font-size:11.5px;text-align:center;line-height:1.5;padding:8px 18px 0;min-height:16px}
 .lb .nav{display:flex;gap:10px;justify-content:center;padding:8px 0 0}
 .lb .nav button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:8px 18px;font-size:12.5px;font-weight:700}
@@ -566,8 +569,8 @@ body.viewonly .edit-only{display:none!important}
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
-<script src="core.js?v=20261207h"></script>
-<script src="pwa.js?v=20261207h"></script>
-<script src="app.js?v=20261207h"></script>
+<script src="core.js?v=20261207i"></script>
+<script src="pwa.js?v=20261207i"></script>
+<script src="app.js?v=20261207i"></script>
 </body>
 </html>
