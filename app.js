@@ -540,23 +540,196 @@
     updateFavBtn(id);
   }
 
-  /* ================= 라이트박스 ================= */
+  /* ================= 라이트박스 (사진 크게 보기) =================
+     · 열려 있는 동안 뒷화면 스크롤을 잠그고(위치 기억 → 닫으면 복구)
+     · 좌우로 밀기(스와이프) 또는 양옆 탭 = 이전/다음, 가운데 탭 = 닫기
+     ================================================================= */
+  var LB = { lockY: 0, drag: null, settle: null };
+
+  function lbOpen() { return !$("lightbox").hidden; }
+
+  function lbLockScroll() {
+    LB.lockY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    document.documentElement.classList.add("lb-lock");
+    document.body.classList.add("lb-lock");
+    /* 모바일 크롬·삼성 인터넷에서 body 고정이 가장 확실하다 */
+    document.body.style.position = "fixed";
+    document.body.style.top = (-LB.lockY) + "px";
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.width = "100%";
+  }
+  function lbUnlockScroll() {
+    document.documentElement.classList.remove("lb-lock");
+    document.body.classList.remove("lb-lock");
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
+    document.body.style.width = "";
+    window.scrollTo(0, LB.lockY);
+    /* 주소창·키보드로 높이가 흘렀을 때 한 번 더 맞춰 준다 */
+    requestAnimationFrame(function () { window.scrollTo(0, LB.lockY); });
+  }
+
+  function lbImgReset() {
+    var img = $("lbImg");
+    img.classList.remove("inL", "inR");
+    img.style.transition = "";
+    img.style.transform = "";
+    img.style.opacity = "";
+  }
+
   function openLb(items, i) {
     S.lb.items = items || []; S.lb.i = i || 0;
-    drawLb();
+    if (!S.lb.items.length) return;
+    if (!lbOpen()) lbLockScroll();
     $("lightbox").hidden = false;
+    drawLb(0);
+    lbPreload();
   }
-  function drawLb() {
-    var it = S.lb.items[S.lb.i];
+
+  function drawLb(dir) {
+    var items = S.lb.items, it = items[S.lb.i];
     if (!it) return;
-    $("lbImg").src = it.src;
+    var img = $("lbImg");
+    img.src = it.src;
+    img.alt = it.caption || "사진";
     $("lbCap").textContent = it.caption || "";
-    var multi = S.lb.items.length > 1;
-    $("lbPrev").hidden = !multi; $("lbNext").hidden = !multi;
-    $("lbPrev").textContent = "‹ 이전 (" + ((S.lb.i + S.lb.items.length - 1) % S.lb.items.length + 1) + "/" + S.lb.items.length + ")";
-    $("lbNext").textContent = "다음 (" + ((S.lb.i + 1) % S.lb.items.length + 1) + "/" + S.lb.items.length + ") ›";
+    var n = items.length, multi = n > 1;
+    $("lbCount").textContent = multi ? (S.lb.i + 1) + " / " + n : "";
+    $("lbPrev").hidden = !multi;
+    $("lbNext").hidden = !multi;
+    Array.prototype.forEach.call(document.querySelectorAll(".lb-tap"), function (el) { el.hidden = !multi; });
+    $("lbHint").textContent = multi
+      ? "좌우로 밀거나 양옆을 눌러 넘기기 · 가운데를 누르면 닫힘"
+      : "화면을 누르면 닫힘";
+    lbImgReset();
+    if (dir) {
+      /* 새 사진이 넘어오는 방향으로 부드럽게 들어오게 */
+      void img.offsetWidth;
+      img.classList.add(dir > 0 ? "inR" : "inL");
+    }
   }
-  function closeLb() { $("lightbox").hidden = true; }
+
+  function lbPreload() {
+    var items = S.lb.items, n = items.length;
+    if (n < 2) return;
+    [(S.lb.i + 1) % n, (S.lb.i - 1 + n) % n].forEach(function (k) {
+      if (items[k] && items[k].src) new Image().src = items[k].src;
+    });
+  }
+
+  function lbStep(dir) {
+    var n = S.lb.items.length;
+    if (n < 2) return;
+    if (LB.settle) { clearTimeout(LB.settle); LB.settle = null; }
+    S.lb.i = (S.lb.i + dir + n) % n;
+    drawLb(dir);
+    lbPreload();
+  }
+
+  function closeLb() {
+    if (!lbOpen()) return;
+    LB.drag = null;
+    if (LB.settle) { clearTimeout(LB.settle); LB.settle = null; }
+    $("lightbox").hidden = true;
+    lbImgReset();
+    lbUnlockScroll();
+  }
+
+  function lbTapAt(clientX) {
+    var n = S.lb.items.length;
+    if (n < 2) { closeLb(); return; }
+    var stage = $("lbStage");
+    var rect = stage.getBoundingClientRect();
+    var r = rect.width ? (clientX - rect.left) / rect.width : 0.5;
+    if (r < 0.33) lbStep(-1);
+    else if (r > 0.67) lbStep(1);
+    else closeLb();
+  }
+
+  function lbSlideOut(dir, dx) {
+    var img = $("lbImg"), stage = $("lbStage");
+    var w = stage.clientWidth || window.innerWidth || 320;
+    img.style.transition = "transform .13s ease, opacity .13s ease";
+    img.style.transform = "translateX(" + (dx == null ? dir * w * 0.45 : dx) + "px)";
+    img.style.opacity = "0";
+    LB.settle = setTimeout(function () {
+      LB.settle = null;
+      lbStep(dir);
+    }, 120);
+  }
+
+  function bindLbGestures() {
+    var stage = $("lbStage"), img = $("lbImg");
+    if (!stage || !img) return;
+
+    stage.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (LB.drag) return;
+      if (LB.settle) { clearTimeout(LB.settle); LB.settle = null; }
+      LB.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), dx: 0, moved: false };
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      img.classList.remove("inL", "inR");
+      img.style.transition = "none";
+    });
+
+    stage.addEventListener("pointermove", function (e) {
+      var d = LB.drag;
+      if (!d || d.id !== e.pointerId) return;
+      var dy = e.clientY - d.y;
+      d.dx = e.clientX - d.x;
+      /* 손가락이 9px 넘게 움직였으면 탭이 아니라 드래그로 본다(세로 포함) */
+      if (!d.moved && Math.max(Math.abs(d.dx), Math.abs(dy)) > 9) d.moved = true;
+      if (!d.moved || Math.abs(d.dx) <= Math.abs(dy)) return;
+      var multi = S.lb.items.length > 1;
+      var pull = d.dx * (multi ? 0.9 : 0.28);   /* 사진이 한 장뿐이면 저항을 준다 */
+      img.style.transform = "translateX(" + pull + "px)";
+      img.style.opacity = String(Math.max(0.5, 1 - Math.abs(d.dx) / 520));
+    });
+
+    function lbEnd(e) {
+      var d = LB.drag;
+      if (!d || d.id !== e.pointerId) return;
+      LB.drag = null;
+      var multi = S.lb.items.length > 1;
+      var stageW = stage.clientWidth || window.innerWidth || 320;
+      var thr = Math.min(72, stageW * 0.18);
+      var tapped = !d.moved && (Date.now() - d.t) < 700;
+
+      if (d.moved && multi && Math.abs(d.dx) >= thr) {
+        var dir = d.dx < 0 ? 1 : -1;
+        lbSlideOut(dir, d.dx < 0 ? -stageW * 0.45 : stageW * 0.45);
+        return;
+      }
+      /* 임계값에 못 미친 드래그는 제자리로 */
+      img.style.transition = "transform .17s ease, opacity .17s ease";
+      img.style.transform = "";
+      img.style.opacity = "";
+      if (tapped) lbTapAt(e.clientX);
+    }
+
+    stage.addEventListener("pointerup", lbEnd);
+    stage.addEventListener("pointercancel", function (e) {
+      var d = LB.drag;
+      if (!d || d.id !== e.pointerId) return;
+      LB.drag = null;
+      img.style.transition = "transform .17s ease, opacity .17s ease";
+      img.style.transform = "";
+      img.style.opacity = "";
+    });
+
+    /* 사진 바깥 여백(어두운 배경)을 눌러도 닫힌다 */
+    $("lightbox").addEventListener("click", function (e) {
+      if (e.target === $("lightbox")) closeLb();
+    });
+
+    /* 라이트박스가 열려 있는 동안에는 어떤 손가락 움직임도 뒷화면을 끌지 않는다 */
+    document.addEventListener("touchmove", function (e) {
+      if (lbOpen() && e.cancelable) e.preventDefault();
+    }, { passive: false });
+  }
 
   /* ================= 이력 ================= */
   function histArray(node) {
@@ -898,13 +1071,14 @@
     $("qClear").onclick = function () { q.value = ""; S.q = ""; $("qClear").hidden = true; renderList(); q.focus(); };
 
     $("lbClose").onclick = closeLb;
-    $("lbPrev").onclick = function () { S.lb.i = (S.lb.i + S.lb.items.length - 1) % S.lb.items.length; drawLb(); };
-    $("lbNext").onclick = function () { S.lb.i = (S.lb.i + 1) % S.lb.items.length; drawLb(); };
+    $("lbPrev").onclick = function (e) { e.stopPropagation(); lbStep(-1); };
+    $("lbNext").onclick = function (e) { e.stopPropagation(); lbStep(1); };
+    bindLbGestures();
     document.addEventListener("keydown", function (e) {
       if ($("lightbox").hidden) return;
       if (e.key === "Escape") closeLb();
-      if (e.key === "ArrowLeft") $("lbPrev").click();
-      if (e.key === "ArrowRight") $("lbNext").click();
+      if (e.key === "ArrowLeft") lbStep(-1);
+      if (e.key === "ArrowRight") lbStep(1);
     });
 
     window.addEventListener("hashchange", route);

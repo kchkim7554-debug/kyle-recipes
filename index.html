@@ -22,7 +22,7 @@
 <script>
 /* 설치 창(beforeinstallprompt)을 가장 먼저 잡아 둔다 — pwa.js 가 늦게 떠도 놓치지 않게 */
 window.__RC_BIP__ = null;
-window.RC_APP_VERSION = "20261207d";
+window.RC_APP_VERSION = "20261207e";
 window.addEventListener("beforeinstallprompt", function (e) {
   try { e.preventDefault(); } catch (err) {}
   window.__RC_BIP__ = e;
@@ -375,12 +375,49 @@ body.viewonly .fab{display:none}
   padding:10px 15px;border-radius:12px;opacity:0;pointer-events:none;transition:.18s;z-index:60;max-width:86vw;text-align:center;
 }
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-.lb{position:fixed;inset:0;background:rgba(6,24,20,.94);z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:10px}
-.lb img{max-width:100%;max-height:78vh;border-radius:10px;object-fit:contain;background:#0b1f1a}
-.lb .cap{color:#cdeee2;font-size:11.5px;text-align:center;line-height:1.5}
-.lb .x{position:absolute;top:calc(10px + var(--sat));right:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;width:36px;height:36px;font-size:16px}
-.lb .nav{display:flex;gap:10px}
-.lb .nav button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700}
+/* ---------- 사진 크게 보기(라이트박스) ---------- */
+/* 열려 있는 동안 뒷화면은 스크롤 자체가 잠긴다(html·body 클래스 + body 고정) */
+html.lb-lock,body.lb-lock{overflow:hidden!important;height:100%;overscroll-behavior:none}
+.lb{
+  position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;
+  background:rgba(6,24,20,.96);
+  padding:calc(6px + var(--sat)) 0 calc(8px + var(--sab));
+  touch-action:none;overscroll-behavior:contain;
+  -webkit-user-select:none;user-select:none;
+}
+.lb-bar{display:flex;align-items:center;gap:10px;padding:4px 12px 6px;min-height:42px}
+.lb-count{
+  margin:0 auto;color:#eafff7;font-size:12.5px;font-weight:800;letter-spacing:.03em;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 11px;
+}
+.lb-count:empty{display:none}
+.lb .x{
+  flex:0 0 auto;margin-left:auto;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);
+  color:#fff;border-radius:999px;width:38px;height:38px;font-size:16px;line-height:1;
+}
+.lb-stage{
+  position:relative;flex:1 1 auto;min-height:0;width:100%;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;padding:0 8px;touch-action:none;
+}
+.lb img{
+  max-width:100%;max-height:100%;border-radius:10px;object-fit:contain;background:#0b1f1a;
+  will-change:transform,opacity;-webkit-user-drag:none;touch-action:none;pointer-events:none;
+}
+.lb img.inR{animation:lbInR .2s ease both}
+.lb img.inL{animation:lbInL .2s ease both}
+@keyframes lbInR{from{transform:translateX(22%);opacity:.35}to{transform:none;opacity:1}}
+@keyframes lbInL{from{transform:translateX(-22%);opacity:.35}to{transform:none;opacity:1}}
+.lb-tap{
+  position:absolute;top:50%;transform:translateY(-50%);width:32px;height:64px;border-radius:999px;
+  display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;
+  color:rgba(255,255,255,.7);background:rgba(255,255,255,.07);pointer-events:none;
+}
+.lb-tap.l{left:4px}.lb-tap.r{right:4px}
+.lb .cap{color:#cdeee2;font-size:11.5px;text-align:center;line-height:1.5;padding:8px 18px 0;min-height:16px}
+.lb .nav{display:flex;gap:10px;justify-content:center;padding:8px 0 0}
+.lb .nav button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:8px 18px;font-size:12.5px;font-weight:700}
+.lb-hint{margin:6px 0 0;padding:0 16px;color:#8fbdb0;font-size:10.5px;text-align:center;line-height:1.5}
 .foot{margin:22px 2px 6px;font-size:10.5px;color:var(--dim);text-align:center;line-height:1.7}
 .foot a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--line)}
 .upd span{white-space:nowrap}
@@ -492,16 +529,24 @@ body.viewonly .edit-only{display:none!important}
 <div class="toast" id="toast"></div>
 
 <div class="lb" id="lightbox" hidden>
-  <button class="x" id="lbClose" aria-label="닫기">✕</button>
-  <img id="lbImg" alt="">
+  <div class="lb-bar">
+    <span class="lb-count" id="lbCount"></span>
+    <button class="x" id="lbClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <img id="lbImg" alt="" draggable="false">
+    <span class="lb-tap l" aria-hidden="true">‹</span>
+    <span class="lb-tap r" aria-hidden="true">›</span>
+  </div>
   <div class="cap" id="lbCap"></div>
   <div class="nav"><button id="lbPrev">‹ 이전</button><button id="lbNext">다음 ›</button></div>
+  <p class="lb-hint" id="lbHint">좌우로 밀거나 양옆을 눌러 넘기기 · 가운데를 누르면 닫힘</p>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
-<script src="core.js?v=20261207d"></script>
-<script src="pwa.js?v=20261207d"></script>
-<script src="app.js?v=20261207d"></script>
+<script src="core.js?v=20261207e"></script>
+<script src="pwa.js?v=20261207e"></script>
+<script src="app.js?v=20261207e"></script>
 </body>
 </html>
