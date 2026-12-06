@@ -448,12 +448,43 @@
   function lineHtml(l, cls) {
     var ul = l.underline && l.underline !== "none" ? "u u-" + l.underline : "";
     return '<p class="' + (cls || "sline") + " c-" + l.color + '">' +
-      '<span class="' + ul + '">' + C.inlineHtml(l.text, l.pu) + "</span></p>" +
+      '<span class="' + ul + '">' + C.inlineHtml(l.text, l.pu, l.pu2) + "</span></p>" +
       (l.note ? '<p class="' + (cls === "sline" ? "sline-note" : "note") + " c-" + l.noteColor + '">' + C.esc(l.note) + "</p>" : "");
   }
   function stepText(s, text) {
     var ul = s.underline && s.underline !== "none" ? "u u-" + s.underline : "";
-    return '<span class="' + ul + '">' + C.inlineHtml(text, s.pu) + "</span>";
+    return '<span class="' + ul + '">' + C.inlineHtml(text, s.pu, s.pu2) + "</span>";
+  }
+
+  /* 아래 팁: 색·강조가 담긴 형식도 그린다 (예전에는 글자만) */
+  function tipsHtml(tips) {
+    return '<ul class="tips">' + tips.map(function (t) {
+      var o = (typeof t === "string") ? { text: t, color: "green", pu: null, pu2: null, plain: false } : t;
+      return '<li class="c-' + (o.color || "green") + (o.plain ? " plain" : "") + '">' +
+        C.inlineHtml(o.text, o.pu, o.pu2) + "</li>";
+    }).join("") + "</ul>";
+  }
+
+  /* 관련 레시피: 서로의 제목이 재료·만들기 글에 나오면 잇는다 (예: 육전 ↔ 다마리 간장) */
+  function normKey(s) { return String(s || "").replace(/\s+/g, ""); }
+  function relatedList(id) {
+    var me = getRecipe(id);
+    if (!me || !me.current || !me.current.doc) return [];
+    var myDoc = C.normDoc(me.current.doc);
+    var myTitle = normKey(myDoc.title);
+    var myBody = normKey(C.plainText(myDoc));
+    var out = [];
+    Object.keys(S.recipes).forEach(function (oid) {
+      if (oid === id) return;
+      var r = S.recipes[oid];
+      if (!r || !r.current || !r.current.doc) return;
+      var d = C.normDoc(r.current.doc);
+      var t = normKey(d.title);
+      if (!t) return;
+      if (myBody.indexOf(t) >= 0) out.push({ id: oid, doc: d, why: "이 레시피 재료에 나옴" });
+      else if (myTitle && normKey(C.plainText(d)).indexOf(myTitle) >= 0) out.push({ id: oid, doc: d, why: "이 레시피를 재료로 씀" });
+    });
+    return out;
   }
 
   /* 재료 줄: 연속된 group=true 줄은 보라색 연결선으로 묶는다 (원본의 200㎖ 눈금) */
@@ -519,8 +550,10 @@
     var ing = d.ingredients, st = d.steps;
     var vc = viewCount(id);
     var body = $("detailBody");
+    var rel = relatedList(id);
     body.innerHTML =
       '<div class="paper">' +
+      (d.head && d.head.text ? '<p class="r-head c-' + d.head.color + '">—— ' + C.esc(d.head.text) + "</p>" : "") +
       '<h2 class="r-title">〈 ' + C.esc(d.title) + " 〉</h2>" +
       '<p class="r-sub">' + C.esc(d.nation) + ' · ' + C.esc(d.kind) + '<span class="dot">·</span>' + C.esc(d.by) + " 손글씨 원본" +
       (vc ? '<span class="dot">·</span>👀 조회 ' + vc + "회" : "") + "</p>" +
@@ -528,10 +561,10 @@
       '<div class="col-left"><div class="colhead-row"><h3 class="colhead">' + C.esc(ing.label) + "</h3>" +
       (d.leaf ? '<img class="leaf-deco" src="leaf.svg" alt="">' : "") + "</div>" +
       itemsHtml(ing) +
-      '<div class="sbox-wrap">' + seasoningHtml(ing.box) + "</div></div>" +
+      (ing.box.show !== false && (ing.box.lines.length || ing.box.label) ? '<div class="sbox-wrap">' + seasoningHtml(ing.box) + "</div>" : "") + "</div>" +
       '<div class="col-right"><div class="colhead-row"><h3 class="colhead">' + C.esc(st.label) + "</h3></div>" +
       stepsHtml(st) +
-      (st.tips.length ? '<ul class="tips">' + st.tips.map(function (t) { return "<li>" + C.esc(t) + "</li>"; }).join("") + "</ul>" : "") +
+      (st.tips.length ? tipsHtml(st.tips) : "") +
       "</div></div></div>" +
       (d.samples.length ?
         '<div class="sec"><h3>📷 참고 사진 <span style="color:#8aa8a0;font-weight:700">' + d.samples.length + "장</span></h3>" +
@@ -544,8 +577,17 @@
         '<img src="' + C.esc(d.originalScan) + '" alt="원본 손글씨 스캔">' +
         '<div class="t"><b>헵번이 직접 쓴 원본</b>등록할 때 찍은 사진 그대로입니다. 수정해도 이 사진은 남습니다.<br>' +
         '<button class="btnline" id="btnScan">원본 스캔 크게 보기</button></div></div></div>' : "") +
+      (rel.length ?
+        '<div class="sec"><h3>🔗 관련 레시피</h3>' +
+        '<p class="hint">재료나 만드는 법에 서로의 이름이 나오는 레시피입니다. 눌러서 바로 갑니다.</p>' +
+        '<div class="relwrap">' + rel.map(function (x) {
+          return '<button class="relchip" data-rel="' + C.esc(x.id) + '"><b>〈 ' + C.esc(x.doc.title) + " 〉</b><span>" + C.esc(x.doc.kind) + " · " + C.esc(x.why) + "</span></button>";
+        }).join("") + "</div></div>" : "") +
       '<p class="msg">' + (S.demo ? "오프라인 예시 화면입니다." : (VIEW_ONLY ? "헵번이 친구에게 열어 준 조회 전용 화면입니다. 고칠 수 없습니다." : "같은 링크를 연 사람과 실시간으로 같은 내용을 봅니다.")) + "</p>";
 
+    Array.prototype.forEach.call(body.querySelectorAll(".relchip"), function (b) {
+      b.onclick = function () { toDetail(b.getAttribute("data-rel")); };
+    });
     var gal = $("gal");
     if (gal) {
       Array.prototype.forEach.call(gal.children, function (b) {
@@ -1119,7 +1161,7 @@
 
     html += '<div class="esec"><h3>아래 팁 <span class="n">' + d.steps.tips.length + "줄</span></h3>" +
       d.steps.tips.map(function (t, i) {
-        return '<div class="erow"><div class="two" style="grid-template-columns:1fr auto"><div class="fld" style="margin:0"><label>팁 ' + (i + 1) + '</label><input type="text" data-p="steps.tips.' + i + '" value="' + C.esc(t) + '"></div>' +
+        return '<div class="erow"><div class="two" style="grid-template-columns:1fr auto"><div class="fld" style="margin:0"><label>팁 ' + (i + 1) + '</label><input type="text" data-p="steps.tips.' + i + '" value="' + C.esc(typeof t === "string" ? t : t.text) + '"></div>' +
           '<div class="fld" style="margin:0;justify-content:flex-end"><label>&nbsp;</label><button type="button" class="sw" data-del="steps.tips" data-i="' + i + '">삭제</button></div></div></div>';
       }).join("") +
       '<button type="button" class="addbtn" data-add="steps.tips">＋ 팁 추가</button></div>';
@@ -1130,19 +1172,29 @@
     $("editBody").innerHTML = html;
   }
 
+  /* 팁은 색·강조를 담은 객체일 수 있으므로 글자만 바꿔 준다 */
+  function setDraftPath(p, val) {
+    var m = /^steps\.tips\.(\d+)$/.exec(p);
+    if (m) {
+      var cur = (S.draft.steps.tips || [])[+m[1]];
+      if (cur && typeof cur === "object") { cur.text = val; return; }
+    }
+    setPath(S.draft, p, val);
+  }
+
   function bindEditor() {
     var body = $("editBody");
     body.addEventListener("input", function (e) {
       var el = e.target;
       var p = el.getAttribute && el.getAttribute("data-p");
       if (!p || !S.draft) return;
-      setPath(S.draft, p, el.value);
+      setDraftPath(p, el.value);
     });
     body.addEventListener("change", function (e) {
       var el = e.target;
       var p = el.getAttribute && el.getAttribute("data-p");
       if (!p || !S.draft) return;
-      setPath(S.draft, p, el.value);
+      setDraftPath(p, el.value);
     });
     body.addEventListener("click", function (e) {
       var el = e.target.closest ? e.target.closest("[data-p],[data-add],[data-del],[data-toggle]") : null;
@@ -1150,7 +1202,8 @@
       if (el.hasAttribute("data-add")) {
         var base = el.getAttribute("data-add");
         var arr = base.split(".").reduce(function (o, k) { return o[k]; }, S.draft);
-        arr.push(base === "steps.items" ? C.blankStep(String(arr.length + 1)) : C.blankLine(""));
+        arr.push(base === "steps.items" ? C.blankStep(String(arr.length + 1)) :
+          (base === "steps.tips" ? "" : C.blankLine("")));
         renderEditor(); toast("한 줄 추가했습니다");
         return;
       }

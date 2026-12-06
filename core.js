@@ -8,7 +8,7 @@
 var RC_CORE = (function () {
 
   var NATIONS = ["전체", "한식", "일식", "중식", "양식", "기타"];
-  var KINDS = ["전체", "장아찌·절임", "밑반찬", "국·찌개", "메인요리", "양념·소스", "간식·기타"];
+  var KINDS = ["전체", "장아찌·절임", "밑반찬", "국·찌개", "메인요리", "전·부침", "양념·소스", "간식·기타"];
   var COLORS = ["ink", "green", "pink", "red"];
   var UNDERLINES = ["none", "green", "pink"];
 
@@ -70,6 +70,7 @@ var RC_CORE = (function () {
       color: oneOf(l.color, COLORS, "ink"),
       underline: oneOf(l.underline, UNDERLINES, "none"),
       pu: normPu(l.pu),
+      pu2: normPu(l.pu2),   /* 강조할 단어가 둘일 때 (예: a) … 30분) */
       note: str(l.note),
       noteColor: oneOf(l.noteColor, COLORS, "pink"),
       group: !!l.group
@@ -85,17 +86,33 @@ var RC_CORE = (function () {
       color: oneOf(s.color, COLORS, "ink"),
       underline: oneOf(s.underline, UNDERLINES, "none"),
       pu: normPu(s.pu),
+      pu2: normPu(s.pu2),
       note: str(s.note),
       noteColor: oneOf(s.noteColor, COLORS, "pink"),
       bubble: str(s.bubble)
     };
   }
+  /* 아래 팁: 글자만 쓴 예전 형식과, 색·강조를 담은 형식을 모두 받는다 */
+  function normTip(t) {
+    if (typeof t === "string") t = { text: t };
+    t = t || {};
+    var text = str(t.text);
+    return {
+      text: text,
+      color: oneOf(t.color, COLORS, "green"),
+      pu: normPu(t.pu),
+      pu2: normPu(t.pu2),
+      plain: t.plain === true || /^[•·]/.test(text) || /^[—–-]{2}/.test(text)
+    };
+  }
   function normDoc(d) {
     d = d || {};
-    var ing = d.ingredients || {}, st = d.steps || {}, box = ing.box || {};
+    var ing = d.ingredients || {}, st = d.steps || {}, box = ing.box || {}, head = d.head || {};
     return {
       v: 1,
       title: str(d.title, "제목 없음"),
+      /* 원본 위쪽에 초록 펜으로 쓴 한 줄 (예: —— 전라도 지방!) */
+      head: { text: str(head.text), color: oneOf(head.color, COLORS, "green") },
       nation: oneOf(d.nation, NATIONS.slice(1), "기타"),
       kind: oneOf(d.kind, KINDS.slice(1), "간식·기타"),
       by: str(d.by, "헵번"),
@@ -109,6 +126,8 @@ var RC_CORE = (function () {
           lineColor: str((ing.group || {}).lineColor, "purple")
         },
         box: {
+          /* 양념 박스가 없는 원본이면 show:false 로 감춘다 */
+          show: box.show !== false,
           label: str(box.label, "* 양념"),
           labelColor: oneOf(box.labelColor, COLORS, "red"),
           lines: (Array.isArray(box.lines) ? box.lines : []).map(normLine),
@@ -122,7 +141,7 @@ var RC_CORE = (function () {
       steps: {
         label: str(st.label, "만들기"),
         items: (Array.isArray(st.items) ? st.items : []).map(normStep),
-        tips: (Array.isArray(st.tips) ? st.tips : []).map(function (t) { return str(t); }).filter(function (t) { return t.length; })
+        tips: (Array.isArray(st.tips) ? st.tips : []).map(normTip).filter(function (t) { return t.text.length; })
       },
       samples: (Array.isArray(d.samples) ? d.samples : []).map(function (s) {
         if (typeof s === "string") return { src: s, credit: "", source: "" };
@@ -139,7 +158,7 @@ var RC_CORE = (function () {
     d.ingredients.items.forEach(function (l) { out.push(l.text, l.note); });
     d.ingredients.box.lines.forEach(function (l) { out.push(l.text, l.note); });
     d.steps.items.forEach(function (s) { out.push(s.lead, s.text, s.note); });
-    d.steps.tips.forEach(function (t) { out.push(t); });
+    d.steps.tips.forEach(function (t) { out.push(t.text); });
     return out.join(" ").toLowerCase();
   }
   function matches(d, opt) {
@@ -164,16 +183,26 @@ var RC_CORE = (function () {
   function underlineClass(c) {
     return c && c !== "none" ? "u u-" + c : "";
   }
-  /* 부분 밑줄(pu)만 span 으로 감싼다. 나머지는 esc. */
-  function inlineHtml(text, pu) {
+  /* 부분 밑줄(pu·pu2)만 span 으로 감싼다. 나머지는 esc. */
+  function inlineHtml(text, pu, pu2) {
     var t = str(text);
-    if (!pu || !pu.text) return esc(t);
-    var i = t.indexOf(pu.text);
-    if (i < 0) return esc(t);
-    var cls = "u " + (pu.color && pu.color !== "none" ? "u-" + pu.color : "u-pink");
-    /* 부분 밑줄은 글자색도 그 색으로 — 원본은 그 단어를 그 색 펜으로 썼다 */
-    cls += " pu-" + (pu.color && pu.color !== "none" ? pu.color : "pink");
-    return esc(t.slice(0, i)) + '<span class="' + cls + '">' + esc(pu.text) + "</span>" + esc(t.slice(i + pu.text.length));
+    var segs = [];
+    [pu, pu2].forEach(function (p) {
+      if (!p || !p.text) return;
+      var k = t.indexOf(p.text);
+      if (k >= 0) segs.push({ at: k, len: p.text.length, text: p.text, color: p.color });
+    });
+    if (!segs.length) return esc(t);
+    segs.sort(function (a, b) { return a.at - b.at; });
+    var out = "", pos = 0;
+    segs.forEach(function (s) {
+      if (s.at < pos) return;                       /* 겹치면 앞의 강조를 살린다 */
+      var c = (s.color && s.color !== "none") ? s.color : "pink";
+      out += esc(t.slice(pos, s.at)) +
+        '<span class="u u-' + c + " pu-" + c + '">' + esc(s.text) + "</span>";
+      pos = s.at + s.len;
+    });
+    return out + esc(t.slice(pos));
   }
   /* 줄 전체 밑줄은 색 클래스, 부분 밑줄은 span — 둘 다 적용 */
   function lineClass(color, underline) {
@@ -341,11 +370,74 @@ var RC_CORE = (function () {
     originalScan: "originals/damari-ganjang.jpg"
   };
 
+  /* ---------- 시드: 〈육전〉 (2026-12-07 세 번째 원본) ---------- */
+  var YUKJEON = {
+    v: 1,
+    title: "육전",
+    head: { text: "전라도 지방!", color: "green" },
+    nation: "한식",
+    kind: "전·부침",
+    by: "헵번",
+    leaf: true,
+    ingredients: {
+      label: "재료",
+      /* a) 다마리간장 … 후추 네 줄을 보라색 ㄷ자 연결선으로 묶는다 */
+      group: { label: "", color: "pink", lineColor: "purple" },
+      items: [
+        {
+          text: "1. 소고기 (채끝 · 꾸리살)", color: "ink", underline: "pink", pu: null, pu2: null,
+          note: "기름기 적은 부위 — 담백", noteColor: "pink", group: false
+        },
+        { text: "a) 다마리간장 1T", color: "ink", underline: "none", pu: { text: "a)", color: "red" }, pu2: null, note: "", noteColor: "pink", group: true },
+        { text: "꿀 ½T", color: "ink", underline: "none", pu: null, pu2: null, note: "", noteColor: "pink", group: true },
+        { text: "소금", color: "ink", underline: "none", pu: null, pu2: null, note: "", noteColor: "pink", group: true },
+        { text: "후추", color: "ink", underline: "none", pu: null, pu2: null, note: "", noteColor: "pink", group: true },
+        {
+          text: "—— 밀가루 · 달걀", color: "ink", underline: "none",
+          pu: { text: "밀가루 · 달걀", color: "green" }, pu2: null,
+          note: "예) 부침가루 · 찹쌀가루 ...", noteColor: "green", group: false
+        }
+      ],
+      /* 원본에는 양념 박스가 없다 — 빈 테두리를 그리지 않게 감춘다 */
+      box: { show: false, label: "* 양념", labelColor: "red", lines: [], group: { label: "", color: "pink", lineColor: "purple" } }
+    },
+    steps: {
+      label: "만들기",
+      items: [
+        { no: "1", lead: "", text: "소고기 : 얇게 준비해", color: "ink", underline: "none", pu: null, pu2: null, note: "", noteColor: "pink", bubble: "" },
+        { no: "", lead: "", text: "→ 핏물을 빼고", color: "ink", underline: "none", pu: { text: "핏물을 빼고", color: "pink" }, pu2: null, note: "키친타올", noteColor: "pink", bubble: "" },
+        { no: "", lead: "", text: "→ a)에 30분 밑간한다", color: "ink", underline: "none", pu: { text: "a)", color: "red" }, pu2: { text: "30분", color: "red" }, note: "", noteColor: "pink", bubble: "" },
+        { no: "2", lead: "", text: "밀가루 — 달걀을 묻혀", color: "ink", underline: "none", pu: null, pu2: null, note: "", noteColor: "pink", bubble: "" },
+        { no: "", lead: "", text: "→ 팬에 오일을 두르고 지진다", color: "ink", underline: "none", pu: { text: "오일을 두르고", color: "pink" }, pu2: null, note: "약불에 노릇하게", noteColor: "pink", bubble: "" },
+        { no: "", lead: "", text: "→ 2~3등분 한다", color: "ink", underline: "none", pu: null, pu2: null, note: "", noteColor: "pink", bubble: "" }
+      ],
+      tips: [
+        { text: "• 달군팬을 약불로 줄이고", color: "green", pu: { text: "약불로", color: "red" }, pu2: null },
+        { text: "—— 기름을 충분히 두르고 지진다!", color: "green", pu: null, pu2: null }
+      ]
+    },
+    samples: [
+      { src: "samples/yukjeon-01.jpg?v=20261207k", credit: "만개의레시피 #6887967 · 노란장미 「육전 - 딸에게」", source: "https://www.10000recipe.com/recipe/6887967" },
+      { src: "samples/yukjeon-02.jpg?v=20261207k", credit: "만개의레시피 #5245839 · 각설탕식구들 「소고기 육전 만들기」", source: "https://www.10000recipe.com/recipe/5245839" },
+      { src: "samples/yukjeon-03.jpg?v=20261207k", credit: "만개의레시피 #7063867 · 몽글쿡 「소고기 육전 만드는법, 명절상에 빠질 수 없는 육전 맛있게 굽는법」", source: "https://www.10000recipe.com/recipe/7063867" },
+      { src: "samples/yukjeon-04.jpg?v=20261207k", credit: "만개의레시피 #6962456 · ariel1007 「소고기육전」", source: "https://www.10000recipe.com/recipe/6962456" },
+      { src: "samples/yukjeon-05.jpg?v=20261207k", credit: "만개의레시피 #6780429 · 혜우 「소고기육전 만드는법」", source: "https://www.10000recipe.com/recipe/6780429" },
+      { src: "samples/yukjeon-06.jpg?v=20261207k", credit: "만개의레시피 #6928465 · 달콤스윗맘 「부드럽게 즐기는 소고기 육전」", source: "https://www.10000recipe.com/recipe/6928465" },
+      { src: "samples/yukjeon-07.jpg?v=20261207k", credit: "만개의레시피 #7011856 · 우공이산 「소고기 육전 만드는법 with 비법 육전 소스」", source: "https://www.10000recipe.com/recipe/7011856" },
+      { src: "samples/yukjeon-08.jpg?v=20261207k", credit: "만개의레시피 #6961876 · 반이짝이 「부드러운 소고기 육전 만들기 feat.양파간장소스」", source: "https://www.10000recipe.com/recipe/6961876" },
+      { src: "samples/yukjeon-09.jpg?v=20261207k", credit: "만개의레시피 #7079515 · ariel1007 「소고기육전 (소고기 부채살요리)」", source: "https://www.10000recipe.com/recipe/7079515" },
+      { src: "samples/yukjeon-10.jpg?v=20261207k", credit: "만개의레시피 #6896308 · 강철새잎 「전주교동육전 · 파채무침과 함께 먹는 육전」", source: "https://www.10000recipe.com/recipe/6896308" }
+    ],
+    originalScan: "originals/yukjeon.jpg"
+  };
+
   var SEED_ID = "hwangtae-jangajji";
   var DAMARI_ID = "damari-ganjang";
+  var YUKJEON_ID = "yukjeon";
   var SEEDS = [
     { id: "hwangtae-jangajji", doc: HWANGTAE },
-    { id: "damari-ganjang", doc: DAMARI }
+    { id: "damari-ganjang", doc: DAMARI },
+    { id: "yukjeon", doc: YUKJEON }
   ];
 
   /* =====================================================================
@@ -400,25 +492,25 @@ var RC_CORE = (function () {
 
   /* 날씨에 따라 점수를 더하는 종류 */
   var MOOD_KIND = {
-    rain: { "국·찌개": 3, "메인요리": 2, "장아찌·절임": 1.5, "밑반찬": 1.2, "양념·소스": 0.4, "간식·기타": 1.2 },
-    snow: { "국·찌개": 3, "메인요리": 2, "밑반찬": 1.2, "장아찌·절임": 1, "양념·소스": 0.4, "간식·기타": 1.6 },
-    cold: { "국·찌개": 3, "메인요리": 2.6, "밑반찬": 1, "장아찌·절임": 0.6, "양념·소스": 0.4, "간식·기타": 1 },
-    chilly: { "메인요리": 2, "국·찌개": 1.8, "밑반찬": 1.6, "장아찌·절임": 1, "양념·소스": 0.8, "간식·기타": 1 },
-    hot: { "장아찌·절임": 3, "밑반찬": 3, "간식·기타": 2, "메인요리": 1, "양념·소스": 1.2, "국·찌개": -1.5 },
-    warm: { "메인요리": 2, "밑반찬": 2, "장아찌·절임": 2, "간식·기타": 1.5, "국·찌개": 0.6, "양념·소스": 1 },
-    mild: { "메인요리": 2, "국·찌개": 1.5, "밑반찬": 1.5, "장아찌·절임": 1.4, "양념·소스": 1, "간식·기타": 1 }
+    rain: { "국·찌개": 3, "메인요리": 2, "전·부침": 1.8, "장아찌·절임": 1.5, "밑반찬": 1.2, "양념·소스": 0.4, "간식·기타": 1.2 },
+    snow: { "국·찌개": 3, "메인요리": 2, "전·부침": 1.6, "밑반찬": 1.2, "장아찌·절임": 1, "양념·소스": 0.4, "간식·기타": 1.6 },
+    cold: { "국·찌개": 3, "메인요리": 2.6, "전·부침": 1.6, "밑반찬": 1, "장아찌·절임": 0.6, "양념·소스": 0.4, "간식·기타": 1 },
+    chilly: { "메인요리": 2, "국·찌개": 1.8, "밑반찬": 1.6, "전·부침": 1.6, "장아찌·절임": 1, "양념·소스": 0.8, "간식·기타": 1 },
+    hot: { "장아찌·절임": 3, "밑반찬": 3, "간식·기타": 2, "전·부침": 0.8, "메인요리": 1, "양념·소스": 1.2, "국·찌개": -1.5 },
+    warm: { "메인요리": 2, "밑반찬": 2, "장아찌·절임": 2, "전·부침": 1.6, "간식·기타": 1.5, "국·찌개": 0.6, "양념·소스": 1 },
+    mild: { "메인요리": 2, "전·부침": 1.8, "국·찌개": 1.5, "밑반찬": 1.5, "장아찌·절임": 1.4, "양념·소스": 1, "간식·기타": 1 }
   };
   var SEASON_KIND = {
-    "봄": { "밑반찬": 1.2, "국·찌개": 0.6, "메인요리": 0.6 },
-    "여름": { "장아찌·절임": 1.4, "밑반찬": 1, "간식·기타": 0.8, "국·찌개": -0.4 },
-    "가을": { "메인요리": 1, "밑반찬": 0.8 },
-    "겨울": { "국·찌개": 1.4, "메인요리": 0.8, "장아찌·절임": 0.6 }
+    "봄": { "밑반찬": 1.2, "전·부침": 0.8, "국·찌개": 0.6, "메인요리": 0.6 },
+    "여름": { "장아찌·절임": 1.4, "밑반찬": 1, "간식·기타": 0.8, "전·부침": 0.6, "국·찌개": -0.4 },
+    "가을": { "메인요리": 1, "전·부침": 0.8, "밑반찬": 0.8 },
+    "겨울": { "국·찌개": 1.4, "전·부침": 1.2, "메인요리": 0.8, "장아찌·절임": 0.6 }
   };
   var BAND_KIND = {
-    "아침": { "밑반찬": 1.6, "장아찌·절임": 1.4, "국·찌개": 0.8, "간식·기타": 0.6, "메인요리": 0.4 },
-    "점심": { "메인요리": 1.6, "국·찌개": 1.4, "밑반찬": 0.8, "장아찌·절임": 0.4 },
-    "저녁": { "메인요리": 1.4, "국·찌개": 1.2, "밑반찬": 1, "장아찌·절임": 0.6 },
-    "밤": { "간식·기타": 1.4, "밑반찬": 0.6, "메인요리": 0.4 }
+    "아침": { "밑반찬": 1.6, "장아찌·절임": 1.4, "전·부침": 0.8, "국·찌개": 0.8, "간식·기타": 0.6, "메인요리": 0.4 },
+    "점심": { "메인요리": 1.6, "국·찌개": 1.4, "전·부침": 1, "밑반찬": 0.8, "장아찌·절임": 0.4 },
+    "저녁": { "메인요리": 1.4, "국·찌개": 1.2, "전·부침": 1, "밑반찬": 1, "장아찌·절임": 0.6 },
+    "밤": { "간식·기타": 1.4, "전·부침": 0.6, "밑반찬": 0.6, "메인요리": 0.4 }
   };
   /* 제목에 있으면 크게, 본문에 있으면 조금 */
   var MOOD_WORDS = {
@@ -558,7 +650,8 @@ var RC_CORE = (function () {
     seasonOf: seasonOf, bandOf: bandOf, skyLabel: skyLabel, moodOf: moodOf,
     recommend: recommend, scoreDoc: scoreDoc, hash01: hash01,
     summary: summary, HWANGTAE: HWANGTAE, SEED_ID: SEED_ID,
-    DAMARI: DAMARI, DAMARI_ID: DAMARI_ID, SEEDS: SEEDS
+    DAMARI: DAMARI, DAMARI_ID: DAMARI_ID,
+    YUKJEON: YUKJEON, YUKJEON_ID: YUKJEON_ID, SEEDS: SEEDS
   };
 })();
 if (typeof window !== "undefined") window.RC_CORE = RC_CORE;

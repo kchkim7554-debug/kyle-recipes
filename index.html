@@ -22,7 +22,7 @@
 <script>
 /* 설치 창(beforeinstallprompt)을 가장 먼저 잡아 둔다 — pwa.js 가 늦게 떠도 놓치지 않게 */
 window.__RC_BIP__ = null;
-window.RC_APP_VERSION = "20261207j";
+window.RC_APP_VERSION = "20261207k";
 window.addEventListener("beforeinstallprompt", function (e) {
   try { e.preventDefault(); } catch (err) {}
   window.__RC_BIP__ = e;
@@ -223,6 +223,10 @@ body.viewonly .fab{display:none}
   content:"";position:absolute;right:10px;bottom:8px;width:52px;height:44px;opacity:.5;
   background:url("leaf.svg") center/contain no-repeat;transform:rotate(150deg);
 }
+.r-head{
+  font-family:var(--hand);font-size:20px;line-height:1.2;text-align:right;
+  margin:0 2px 2px;letter-spacing:.01em;
+}
 .r-title{
   font-family:var(--hand);font-size:clamp(27px,6vw,40px);line-height:1.2;text-align:center;
   margin:2px 0 4px;letter-spacing:.05em;color:#1a232b;
@@ -329,6 +333,13 @@ body.viewonly .fab{display:none}
   position:relative;padding-left:16px;font-family:var(--hand);font-size:20px;line-height:1.3;color:var(--hwgreen);
 }
 .tips li::before{content:"•";position:absolute;left:0;top:0;color:var(--hwgreen)}
+/* 팁도 줄마다 색을 바꿀 수 있다 (원본의 초록 줄 + 빨간 단어) */
+.tips li.c-ink{color:var(--ink)}
+.tips li.c-green{color:var(--hwgreen)}
+.tips li.c-pink{color:var(--hwpink)}
+.tips li.c-red{color:var(--hwred)}
+/* 글자에 이미 •·—— 를 쓴 줄은 앞의 점을 찍지 않는다 */
+.tips li.plain::before{content:none}
 .step-empty{font-size:12px;color:var(--dim);font-family:'Pretendard',sans-serif}
 
 /* 참고 사진 · 원본 */
@@ -347,6 +358,16 @@ body.viewonly .fab{display:none}
   margin-top:8px;display:inline-flex;align-items:center;gap:5px;border:1px solid #bfe9da;background:#f2fdf8;
   color:#0b7a5b;font-weight:800;font-size:11.5px;padding:7px 11px;border-radius:10px;
 }
+/* 관련 레시피 */
+.relwrap{display:flex;flex-wrap:wrap;gap:8px}
+.relchip{
+  display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;
+  border:1px solid #bfe9da;background:#f2fdf8;color:#0b7a5b;padding:8px 12px;border-radius:12px;
+  font-family:inherit;text-align:left;
+}
+.relchip b{font-family:var(--hand);font-size:20px;font-weight:400;line-height:1.1}
+.relchip span{font-size:10.5px;font-weight:700;color:#5f7b74;letter-spacing:-.01em}
+.relchip:active{transform:scale(.98)}
 .hist{margin:12px 0 0;border-top:1px dashed var(--line);padding-top:10px}
 .hrow{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line2);font-size:11.5px}
 .hrow:last-child{border-bottom:0}
@@ -569,8 +590,8 @@ body.viewonly .edit-only{display:none!important}
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
-<script src="core.js?v=20261207j"></script>
-<script src="pwa.js?v=20261207j"></script>
-<script src="app.js?v=20261207j"></script>
+<script src="core.js?v=20261207k"></script>
+<script src="pwa.js?v=20261207k"></script>
+<script src="app.js?v=20261207k"></script>
 </body>
 </html>
