@@ -638,15 +638,30 @@
     lbUnlockScroll();
   }
 
+  /* 탭으로 닫으면 그 탭이 뒤에 있는 썸네일까지 눌러 버리는 일이 없게, 바로 뒤따라오는 클릭 한 번을 삼킨다 */
+  function lbSwallowClick() {
+    var timer = null;
+    function cleanup() {
+      document.removeEventListener("click", swallow, true);
+      if (timer) { clearTimeout(timer); timer = null; }
+    }
+    function swallow(e) {
+      e.stopPropagation(); e.preventDefault();
+      cleanup();
+    }
+    document.addEventListener("click", swallow, true);
+    timer = setTimeout(cleanup, 400);
+  }
+
   function lbTapAt(clientX) {
     var n = S.lb.items.length;
-    if (n < 2) { closeLb(); return; }
+    if (n < 2) { closeLb(); lbSwallowClick(); return; }
     var stage = $("lbStage");
     var rect = stage.getBoundingClientRect();
     var r = rect.width ? (clientX - rect.left) / rect.width : 0.5;
     if (r < 0.33) lbStep(-1);
     else if (r > 0.67) lbStep(1);
-    else closeLb();
+    else { closeLb(); lbSwallowClick(); }
   }
 
   function lbSlideOut(dir, dx) {
