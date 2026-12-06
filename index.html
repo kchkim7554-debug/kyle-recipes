@@ -22,7 +22,7 @@
 <script>
 /* 설치 창(beforeinstallprompt)을 가장 먼저 잡아 둔다 — pwa.js 가 늦게 떠도 놓치지 않게 */
 window.__RC_BIP__ = null;
-window.RC_APP_VERSION = "20261207a";
+window.RC_APP_VERSION = "20261207b";
 window.addEventListener("beforeinstallprompt", function (e) {
   try { e.preventDefault(); } catch (err) {}
   window.__RC_BIP__ = e;
@@ -140,6 +140,55 @@ a.card{text-decoration:none;color:inherit}
 .card h3{margin:0;font-family:var(--hand);font-size:24px;line-height:1.15;color:var(--ink);letter-spacing:.01em}
 .card .meta{font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:-.01em}
 .card .prev{font-size:11.5px;color:#5b6f6a;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card{position:relative}
+.cardlink{display:flex;flex-direction:column;text-decoration:none;color:inherit;height:100%}
+.cstar{
+  position:absolute;right:7px;top:7px;z-index:2;width:30px;height:30px;padding:0;border:0;
+  border-radius:999px;background:rgba(255,255,255,.92);color:#9fb5ae;font-size:16px;line-height:1;
+  box-shadow:0 1px 4px rgba(9,46,40,.18);
+}
+.cstar.on{color:#e8a400}
+.meta-v{color:#0b7a5b;font-weight:800}
+
+/* ---------- 첫 화면 히어로: 오늘의 추천 · 즐겨찾기 ---------- */
+.hero{
+  margin:2px 0 10px;padding:11px 12px 12px;border-radius:var(--r);
+  background:linear-gradient(135deg,#ffffff 0%,#f4fdf9 58%,#e7faf1 100%);
+  border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.hero-head{display:flex;align-items:center;gap:6px;margin:0 0 8px}
+.hero-t{font-size:11.5px;font-weight:800;color:#0b4a3e;letter-spacing:-.02em}
+.hero-band{margin-left:auto;font-size:9.5px;font-weight:800;color:#0b7a5b;background:var(--mintsoft);border-radius:999px;padding:2px 7px}
+.rec{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;border-radius:12px}
+.rec-thumb{flex:0 0 auto;width:54px;height:54px;border-radius:12px;overflow:hidden;background:#eef7f3;
+  display:flex;align-items:center;justify-content:center;font-size:24px}
+.rec-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.rec-b{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 auto}
+.rec-title{font-family:var(--hand);font-size:24px;line-height:1.1;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-meta{font-size:10.5px;color:var(--muted);font-weight:700}
+.rec-go{flex:0 0 auto;color:var(--dim);font-size:20px;line-height:1}
+.rec-why{margin:9px 0 0;font-size:11.5px;line-height:1.5;color:#2f5b50;background:#fff;
+  border:1px dashed #cbeadf;border-radius:10px;padding:7px 9px;letter-spacing:-.01em}
+.rec-sec{display:inline-flex;align-items:center;gap:4px;margin-top:7px;font-size:11px;font-weight:700;
+  color:#0b7a5b;text-decoration:none;background:#f2fdf8;border:1px solid #bfe9da;border-radius:999px;
+  padding:4px 9px;max-width:100%}
+.rec-sec b{font-family:var(--hand);font-size:17px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.favs{margin:0 0 10px}
+.favhead{display:flex;align-items:center;gap:6px;margin:0 2px 6px}
+.favhead .ft{font-size:11.5px;font-weight:800;color:#0b4a3e;letter-spacing:-.02em}
+.favhead .fh{margin-left:auto;font-size:9.5px;font-weight:700;color:var(--dim)}
+.favrow{display:flex;gap:6px;overflow-x:auto;padding:1px 1px 5px;scrollbar-width:none}
+.favrow::-webkit-scrollbar{display:none}
+.favchip{flex:0 0 auto;display:flex;flex-direction:column;gap:3px;min-width:92px;max-width:158px;
+  text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:8px 10px;box-shadow:0 1px 3px rgba(13,46,82,.05)}
+.favchip:active{transform:scale(.98)}
+.favchip b{font-family:var(--hand);font-size:19px;line-height:1.12;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.favchip .pin{font-size:10px}
+.favchip .vn{font-size:9.5px;font-weight:800;color:#0b7a5b;background:var(--mintsoft);border-radius:999px;
+  padding:1px 6px;align-self:flex-start}
+.favchip .vn.zero{color:#7d918c;background:#f1f6f4}
+.tool.favon{color:#9a6b00;border-color:#f0dfae;background:#fffaec}
 .empty{text-align:center;color:var(--muted);font-size:13px;padding:44px 10px;line-height:1.7}
 .empty .big{font-size:34px;display:block;margin-bottom:8px}
 .fab{
@@ -364,6 +413,8 @@ body.viewonly .edit-only{display:none!important}
   <main>
     <!-- 목록 -->
     <section id="viewList">
+      <div class="hero" id="recBox" hidden></div>
+      <div class="favs" id="favBox" hidden></div>
       <div class="searchwrap">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="제목·재료로 찾기 (예: 황태, 고추장)" autocomplete="off">
@@ -388,6 +439,7 @@ body.viewonly .edit-only{display:none!important}
       <div class="backrow">
         <button class="backbtn" id="btnBack">← 목록</button>
         <span class="sp"></span>
+        <button class="tool edit-only favtool" id="btnFav">☆ 즐겨찾기</button>
         <button class="tool edit-only" id="btnEdit">✎ 편집</button>
         <button class="tool edit-only" id="btnHistory">🕘 수정 이력</button>
         <button class="tool warn edit-only" id="btnRestore">↺ 원본으로</button>
@@ -442,8 +494,8 @@ body.viewonly .edit-only{display:none!important}
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
-<script src="core.js?v=20261207a"></script>
-<script src="pwa.js?v=20261207a"></script>
-<script src="app.js?v=20261207a"></script>
+<script src="core.js?v=20261207b"></script>
+<script src="pwa.js?v=20261207b"></script>
+<script src="app.js?v=20261207b"></script>
 </body>
 </html>

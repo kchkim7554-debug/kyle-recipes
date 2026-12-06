@@ -260,6 +260,198 @@ var RC_CORE = (function () {
 
   var SEED_ID = "hwangtae-jangajji";
 
+  /* =====================================================================
+     오늘의 추천 — 날씨·계절·시간대·종류·키워드·조회수 가중치
+     옛 기기(구형 브라우저)에서도 도는 ES5 만 쓴다.
+     ===================================================================== */
+  function seasonOf(month) {
+    if (month >= 3 && month <= 5) return "봄";
+    if (month >= 6 && month <= 8) return "여름";
+    if (month >= 9 && month <= 11) return "가을";
+    return "겨울";
+  }
+  function bandOf(hour) {
+    if (hour >= 5 && hour < 11) return "아침";
+    if (hour >= 11 && hour < 16) return "점심";
+    if (hour >= 16 && hour < 21) return "저녁";
+    return "밤";
+  }
+  /* WMO weather_code → 쉬운 말 */
+  function skyLabel(code, precip) {
+    code = +code || 0;
+    if (code >= 95) return "천둥번개";
+    if (code === 85 || code === 86) return "눈";
+    if (code >= 80 && code <= 82) return "소나기";
+    if (code >= 71 && code <= 77) return "눈";
+    if (code >= 61 && code <= 67) return "비";
+    if (code >= 51 && code <= 57) return "이슬비";
+    if (code === 45 || code === 48) return "안개";
+    if (code === 3) return "흐림";
+    if (code === 2) return "구름 조금";
+    if (code === 1) return "대체로 맑음";
+    if (+precip > 0.1) return "비";
+    return "맑음";
+  }
+
+  var SEASON_WHY = {
+    "봄": "봄기운 살아나는 날, 나물·산뜻한 반찬",
+    "여름": "더운 날 입맛 돋우는 시원한 반찬",
+    "가을": "가을 수확철, 버섯·제철 재료",
+    "겨울": "추운 날 몸 데우는 뜨끈한 국물"
+  };
+  var MOOD_WHY = {
+    rain: "비 오는 날엔 밥도둑 한 접시",
+    snow: "눈 내리는 날, 뜨끈한 국물 한 그릇",
+    cold: "쌀쌀한 날 몸을 데우는 국물 요리",
+    chilly: "선선한 날 든든한 집밥",
+    hot: "더운 날 입맛 살리는 시원한 반찬",
+    warm: "포근한 날 산뜻한 한 접시",
+    mild: "평범한 날 가장 익숙한 집밥",
+    season: "제철에 어울리는 집밥"
+  };
+
+  /* 날씨에 따라 점수를 더하는 종류 */
+  var MOOD_KIND = {
+    rain: { "국·찌개": 3, "메인요리": 2, "장아찌·절임": 1.5, "밑반찬": 1.2, "양념·소스": 0.4, "간식·기타": 1.2 },
+    snow: { "국·찌개": 3, "메인요리": 2, "밑반찬": 1.2, "장아찌·절임": 1, "양념·소스": 0.4, "간식·기타": 1.6 },
+    cold: { "국·찌개": 3, "메인요리": 2.6, "밑반찬": 1, "장아찌·절임": 0.6, "양념·소스": 0.4, "간식·기타": 1 },
+    chilly: { "메인요리": 2, "국·찌개": 1.8, "밑반찬": 1.6, "장아찌·절임": 1, "양념·소스": 0.8, "간식·기타": 1 },
+    hot: { "장아찌·절임": 3, "밑반찬": 3, "간식·기타": 2, "메인요리": 1, "양념·소스": 1.2, "국·찌개": -1.5 },
+    warm: { "메인요리": 2, "밑반찬": 2, "장아찌·절임": 2, "간식·기타": 1.5, "국·찌개": 0.6, "양념·소스": 1 },
+    mild: { "메인요리": 2, "국·찌개": 1.5, "밑반찬": 1.5, "장아찌·절임": 1.4, "양념·소스": 1, "간식·기타": 1 }
+  };
+  var SEASON_KIND = {
+    "봄": { "밑반찬": 1.2, "국·찌개": 0.6, "메인요리": 0.6 },
+    "여름": { "장아찌·절임": 1.4, "밑반찬": 1, "간식·기타": 0.8, "국·찌개": -0.4 },
+    "가을": { "메인요리": 1, "밑반찬": 0.8 },
+    "겨울": { "국·찌개": 1.4, "메인요리": 0.8, "장아찌·절임": 0.6 }
+  };
+  var BAND_KIND = {
+    "아침": { "밑반찬": 1.6, "장아찌·절임": 1.4, "국·찌개": 0.8, "간식·기타": 0.6, "메인요리": 0.4 },
+    "점심": { "메인요리": 1.6, "국·찌개": 1.4, "밑반찬": 0.8, "장아찌·절임": 0.4 },
+    "저녁": { "메인요리": 1.4, "국·찌개": 1.2, "밑반찬": 1, "장아찌·절임": 0.6 },
+    "밤": { "간식·기타": 1.4, "밑반찬": 0.6, "메인요리": 0.4 }
+  };
+  /* 제목에 있으면 크게, 본문에 있으면 조금 */
+  var MOOD_WORDS = {
+    rain: ["밥도둑", "찌개", "탕", "국물", "수제비", "칼국수", "부침", "파전", "전골", "장아찌", "김치"],
+    snow: ["탕", "찌개", "전골", "국물", "만두", "떡국", "죽", "수육", "장아찌"],
+    cold: ["탕", "찌개", "전골", "국물", "수육", "불고기", "죽", "떡국", "만두"],
+    chilly: ["찌개", "국물", "조림", "볶음", "불고기", "부침", "전골", "장아찌"],
+    hot: ["냉면", "냉국", "물회", "콩국수", "오이", "가지", "무침", "샐러드", "장아찌", "김치", "시원"],
+    warm: ["나물", "무침", "볶음", "조림", "부침", "샐러드", "장아찌"],
+    mild: ["찌개", "볶음", "조림", "무침", "부침", "국물", "장아찌"]
+  };
+  var SEASON_WORDS = {
+    "봄": ["나물", "냉이", "달래", "봄동", "두릅", "쑥", "미나리", "취나물", "산나물"],
+    "여름": ["오이", "가지", "토마토", "콩국수", "냉면", "장아찌", "매실", "수박", "참외", "열무"],
+    "가을": ["버섯", "송이", "갈치", "전어", "대하", "고구마", "밤", "사과", "배", "굴"],
+    "겨울": ["김장", "배추", "동치미", "굴", "과메기", "떡국", "만두", "대구", "귤", "시래기", "무말랭이"]
+  };
+  var BAND_WORDS = {
+    "아침": ["죽", "계란", "달걀", "토스트", "장아찌", "김치"],
+    "점심": ["찌개", "볶음", "덮밥", "국수", "비빔밥"],
+    "저녁": ["찌개", "전골", "구이", "수육", "불고기", "조림"],
+    "밤": ["간식", "후식", "떡", "빙수", "음료", "차"]
+  };
+
+  /* 같은 점수면 날마다 다른 레시피가 뽑히도록 쓰는 고정 해시 0~1 */
+  function hash01(s) {
+    var h = 2166136261, i;
+    s = String(s);
+    for (i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul ? Math.imul(h, 16777619) : ((h << 24) + (h << 8) + h);
+    }
+    return (h >>> 0) / 4294967295;
+  }
+
+  /* 지금 날씨를 추천용 기분(mood)으로 바꾼다. 날씨가 없으면 계절 기준 */
+  function moodOf(weather, now) {
+    now = now ? new Date(now) : new Date();
+    var month = now.getMonth() + 1;
+    var season = seasonOf(month);
+    var w = weather || null;
+    var t = (w && typeof w.temp === "number" && isFinite(w.temp)) ? w.temp : null;
+    if (t == null) {
+      return { key: "season", season: season, temp: null, sky: "",
+        label: month + "월 · " + season, why: SEASON_WHY[season], hasWeather: false };
+    }
+    var code = +w.code || 0, p = +w.precip || 0;
+    var isSnow = (code >= 71 && code <= 77) || code === 85 || code === 86;
+    var isRain = p > 0.1 || (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95;
+    var key;
+    if (isSnow) key = "snow";
+    else if (isRain) key = "rain";
+    else if (t <= 2) key = "cold";
+    else if (t <= 12) key = "chilly";
+    else if (t >= 27) key = "hot";
+    else if (t >= 20) key = "warm";
+    else key = "mild";
+    return {
+      key: key, season: season, temp: t, sky: skyLabel(code, p),
+      label: "현재 " + Math.round(t) + "℃ · " + skyLabel(code, p),
+      why: MOOD_WHY[key], hasWeather: true
+    };
+  }
+
+  function wordBonus(title, body, words, cap, tw, bw) {
+    var acc = 0;
+    (words || []).forEach(function (w) {
+      if (!w) return;
+      if (title.indexOf(w) >= 0) acc += tw;
+      else if (body.indexOf(w) >= 0) acc += bw;
+    });
+    return Math.min(acc, cap);
+  }
+
+  function scoreDoc(d, ctx) {
+    var mood = ctx.mood, band = ctx.band;
+    var title = String(d.title || "").toLowerCase();
+    var body = plainText(d);
+    var s = 0;
+    s += (MOOD_KIND[mood.key] && MOOD_KIND[mood.key][d.kind]) || 0;
+    s += (SEASON_KIND[mood.season] && SEASON_KIND[mood.season][d.kind]) || 0;
+    s += (BAND_KIND[band] && BAND_KIND[band][d.kind]) || 0;
+    s += wordBonus(title, body, MOOD_WORDS[mood.key], 3, 1.2, 0.55);
+    s += wordBonus(title, body, SEASON_WORDS[mood.season], 2, 1, 0.5);
+    s += wordBonus(title, body, BAND_WORDS[band], 1.2, 0.8, 0.4);
+    /* 많이 본 레시피(조회수) 가중치 — 로그로 완만하게 */
+    var v = Math.max(0, +d.views || 0);
+    s += Math.log(1 + v) * 0.9;
+    if (d.fav) s += 0.8;
+    s += hash01(String(d.id) + "|" + ctx.dayKey) * 1.5;
+    return s;
+  }
+
+  /* list: recipesArray() 모양(doc + id + views + fav). 없으면 null */
+  function recommend(list, opt) {
+    opt = opt || {};
+    var now = opt.now ? new Date(opt.now) : new Date();
+    var mood = moodOf(opt.weather, now);
+    var band = bandOf(now.getHours());
+    var dayKey = now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate());
+    var ctx = { mood: mood, band: band, dayKey: dayKey };
+    var docs = (list || []).filter(function (d) { return d && d.title; });
+    if (!docs.length) return null;
+    var scored = docs.map(function (d) { return { d: d, s: scoreDoc(d, ctx) }; });
+    scored.sort(function (a, b) {
+      if (b.s !== a.s) return b.s - a.s;
+      var ta = a.d.updatedAt || 0, tb = b.d.updatedAt || 0;
+      if (tb !== ta) return tb - ta;
+      return String(a.d.title).localeCompare(String(b.d.title), "ko");
+    });
+    var main = scored[0].d, second = null;
+    for (var i = 1; i < scored.length; i++) {
+      if (scored[i].d.kind !== main.kind && scored[i].s > 0.5) { second = scored[i].d; break; }
+    }
+    return {
+      main: main, second: second, mood: mood, band: band, dayKey: dayKey,
+      reason: mood.label + " → " + mood.why,
+      scores: scored.map(function (x) { return { id: x.d.id, score: Math.round(x.s * 10) / 10 }; })
+    };
+  }
+
   /* 글자 수·줄 수 요약 (이력 목록에 씀) */
   function summary(d) {
     d = normDoc(d);
@@ -275,6 +467,8 @@ var RC_CORE = (function () {
     normDoc: normDoc, matches: matches, sortDocs: sortDocs, plainText: plainText,
     inlineHtml: inlineHtml, lineClass: lineClass, underlineClass: underlineClass,
     groupRuns: groupRuns, fmtTime: fmtTime, histKey: histKey,
+    seasonOf: seasonOf, bandOf: bandOf, skyLabel: skyLabel, moodOf: moodOf,
+    recommend: recommend, scoreDoc: scoreDoc, hash01: hash01,
     summary: summary, HWANGTAE: HWANGTAE, SEED_ID: SEED_ID
   };
 })();

@@ -27,9 +27,9 @@
 
   var S = {
     db: null, connected: false, loaded: false, demo: false,
-    recipes: {}, trash: {}, q: "", nation: "전체", kind: "전체",
+    recipes: {}, trash: {}, favs: {}, q: "", nation: "전체", kind: "전체",
     curId: null, draft: null, draftId: null, restored: false,
-    lb: { items: [], i: 0 }, view: "list"
+    lb: { items: [], i: 0 }, view: "list", weather: null, rec: null
   };
 
   function $(id) { return document.getElementById(id); }
@@ -49,11 +49,85 @@
       var r = S.recipes[id]; if (!r || !r.current || !r.current.doc) return;
       var d = C.normDoc(r.current.doc);
       d.id = id; d.updatedAt = r.updatedAt || (r.current.at || 0); d.createdAt = r.createdAt || (r.original && r.original.at) || 0;
+      d.views = Math.max(0, +r.views || 0);
+      d.lastViewedAt = +r.lastViewedAt || 0;
+      d.fav = !!(S.favs && S.favs[id]);
       out.push(d);
     });
     return out;
   }
   function getRecipe(id) { var r = S.recipes[id]; return r ? r : null; }
+
+  /* ================= 조회수 · 즐겨찾기 ================= */
+  /* 같은 기기에서 같은 레시피를 30분 안에 다시 열면 한 번만 센다(새로고침 폭증 방지) */
+  var VIEW_GAP = 30 * 60 * 1000;
+  function viewCount(id) { var r = S.recipes[id]; return Math.max(0, +((r && r.views) || 0)); }
+  function isFav(id) { return !!(S.favs && S.favs[id]); }
+  function lastViewAt(id) {
+    try { return +localStorage.getItem("rc_view_" + id) || 0; } catch (e) { return 0; }
+  }
+  function markView(id) {
+    if (!S.db || S.demo || !id) return;
+    var now = Date.now();
+    if (now - lastViewAt(id) < VIEW_GAP) return;
+    try { localStorage.setItem("rc_view_" + id, String(now)); } catch (e) {}
+    var base = PATH + "/recipes/" + id;
+    S.db.ref(base + "/views").transaction(function (cur) {
+      return Math.max(0, +cur || 0) + 1;
+    }, function (err, committed) {
+      if (err || !committed) return;
+      S.db.ref(base + "/lastViewedAt").set(now).catch(function () {});
+    });
+  }
+  function toggleFav(id) {
+    if (VIEW_ONLY || !S.db || S.demo || !id) return;
+    var on = isFav(id);
+    var ref = PATH + "/favorites/" + id;
+    /* 화면부터 바로 바꾸고 Firebase 에 쓴다 */
+    if (on) { delete S.favs[id]; } else { S.favs[id] = { at: Date.now(), by: "카일" }; }
+    var p = on ? fbRemove(ref) : fbSet(ref, { at: Date.now(), by: "카일" });
+    p.then(function (ok) {
+      if (ok === false) return;
+      toast(on ? "즐겨찾기 고정을 풀었습니다" : "⭐ 즐겨찾기에 고정했습니다");
+    });
+    if (S.view === "list") renderList();
+    else updateFavBtn(id);
+  }
+  function updateFavBtn(id) {
+    var b = $("btnFav");
+    if (!b) return;
+    b.style.display = VIEW_ONLY ? "none" : "";
+    b.innerHTML = isFav(id) ? "★ 즐겨찾기" : "☆ 즐겨찾기";
+    if (isFav(id)) b.classList.add("favon"); else b.classList.remove("favon");
+  }
+
+  /* ================= 오늘 날씨 (Open-Meteo · 파주 금촌) ================= */
+  var WX_CACHE = "rc_weather_v1", WX_TTL = 20 * 60 * 1000;
+  var WX_URL = "https://api.open-meteo.com/v1/forecast?latitude=37.7412&longitude=126.7580" +
+    "&current=temperature_2m,precipitation,weather_code,is_day&timezone=Asia%2FSeoul";
+  function loadWeather() {
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(WX_CACHE) || "null"); } catch (e) {}
+    if (cached && cached.at && typeof cached.temp === "number") {
+      S.weather = cached;
+      renderHeroArea();
+      if (Date.now() - cached.at < WX_TTL) return;
+    }
+    if (typeof fetch !== "function") { renderHeroArea(); return; }
+    fetch(WX_URL, { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var c = j && j.current;
+        if (!c || typeof c.temperature_2m !== "number") { renderHeroArea(); return; }
+        S.weather = {
+          temp: c.temperature_2m, precip: +c.precipitation || 0, code: +c.weather_code || 0,
+          isDay: c.is_day, at: Date.now(), place: "파주 금촌"
+        };
+        try { localStorage.setItem(WX_CACHE, JSON.stringify(S.weather)); } catch (e) {}
+        renderHeroArea();
+      })
+      .catch(function () { renderHeroArea(); });
+  }
 
   function fbSet(path, val) {
     if (!S.db) return Promise.resolve(false);
@@ -75,6 +149,7 @@
       var v = snap.val() || {};
       S.recipes = v.recipes || {};
       S.trash = v.trash || {};
+      S.favs = v.favorites || {};
       S.loaded = true;
       S.demo = false;
       setSync();
@@ -200,6 +275,77 @@
     if (d.samples && d.samples.length) return d.samples[0].src;
     return "";
   }
+
+  /* ========== 첫 화면 히어로: 오늘의 추천 · 많이 본 즐겨찾기 ========== */
+  function thumbHtml(d) {
+    var t = thumbOf(d);
+    return t ? '<img src="' + C.esc(t) + '" alt="" loading="lazy">' : '<span class="ph">🍲</span>';
+  }
+  function recHtml(rec) {
+    var d = rec.main, m = rec.mood;
+    var why = m.hasWeather
+      ? "날씨: Open-Meteo 실시간 (파주 금촌) " + m.sky + " " + Math.round(m.temp) + "℃"
+      : "날씨를 받지 못해 " + m.label + " 기준으로 골랐습니다";
+    var v = +d.views || 0;
+    return '<div class="hero-head"><span class="hero-t">🌤️ 오늘의 추천 음식</span>' +
+      '<span class="hero-band">' + C.esc(rec.band) + " 추천</span></div>" +
+      '<a class="rec" href="#/r/' + encodeURIComponent(d.id) + '">' +
+      '<span class="rec-thumb">' + thumbHtml(d) + "</span>" +
+      '<span class="rec-b"><b class="rec-title">〈 ' + C.esc(d.title) + " 〉</b>" +
+      '<span class="rec-meta">' + C.esc(d.nation) + " · " + C.esc(d.kind) +
+      (v ? ' · <span class="meta-v">조회 ' + v + "회</span>" : "") + "</span></span>" +
+      '<span class="rec-go">›</span></a>' +
+      '<p class="rec-why" title="' + C.esc(why) + '">' + C.esc(rec.reason) + "</p>" +
+      (rec.second ? '<a class="rec-sec" href="#/r/' + encodeURIComponent(rec.second.id) + '">＋ 같이 곁들이면 <b>〈 ' + C.esc(rec.second.title) + " 〉</b></a>" : "");
+  }
+
+  function favsHtml(all) {
+    var byId = {}, i;
+    for (i = 0; i < all.length; i++) byId[all[i].id] = all[i];
+    var pinned = Object.keys(S.favs || {}).map(function (id) {
+      var d = byId[id];
+      if (!d) return null;
+      return { d: d, pinAt: +((S.favs[id] && S.favs[id].at) || 0) };
+    }).filter(Boolean).sort(function (a, b) { return b.pinAt - a.pinAt; });
+    var byViews = all.filter(function (d) { return (+d.views || 0) > 0; }).sort(function (a, b) {
+      if ((+b.views || 0) !== (+a.views || 0)) return (+b.views || 0) - (+a.views || 0);
+      return (b.updatedAt || 0) - (a.updatedAt || 0);
+    });
+    var picks = [], seen = {};
+    pinned.concat(byViews.map(function (d) { return { d: d, pinAt: 0 }; })).forEach(function (x) {
+      if (!x.d || seen[x.d.id]) return;
+      seen[x.d.id] = 1;
+      picks.push(x.d);
+    });
+    picks = picks.slice(0, 8);
+    if (!picks.length) return "";
+    return '<div class="favhead"><span class="ft">⭐ 많이 본 즐겨찾기</span>' +
+      '<span class="fh">' + (pinned.length ? "📌 고정 먼저 · " : "") + "조회순</span></div>" +
+      '<div class="favrow">' + picks.map(function (d) {
+        var v = +d.views || 0;
+        return '<a class="favchip" href="#/r/' + encodeURIComponent(d.id) + '">' +
+          '<b>' + (d.fav ? '<span class="pin">📌</span> ' : "") + C.esc(d.title) + "</b>" +
+          '<span class="vn' + (v ? "" : " zero") + '">' + (v ? "조회 " + v + "회" : "아직 안 봄") + "</span></a>";
+      }).join("") + "</div>";
+  }
+
+  function renderHeroArea() {
+    var recBox = $("recBox"), favBox = $("favBox");
+    if (!recBox || !favBox) return;
+    var all = (S.view === "list" && S.loaded) ? recipesArray() : [];
+    if (!all.length) {
+      recBox.hidden = true; recBox.innerHTML = "";
+      favBox.hidden = true; favBox.innerHTML = "";
+      return;
+    }
+    var rec = C.recommend(all, { weather: S.weather, now: new Date() });
+    S.rec = rec;
+    if (rec) { recBox.hidden = false; recBox.innerHTML = recHtml(rec); }
+    else { recBox.hidden = true; recBox.innerHTML = ""; }
+    var fh = favsHtml(all);
+    favBox.hidden = !fh;
+    favBox.innerHTML = fh;
+  }
   function renderList() {
     if (S.view !== "list") return;
     var all = recipesArray();
@@ -217,14 +363,21 @@
     grid.innerHTML = list.map(function (d) {
       var t = thumbOf(d);
       var first = d.ingredients.items.map(function (x) { return x.text; }).join(" · ");
-      return '<a class="card" href="#/r/' + encodeURIComponent(d.id) + '" data-id="' + C.esc(d.id) + '">' +
+      var v = +d.views || 0;
+      return '<div class="card" data-id="' + C.esc(d.id) + '">' +
+        '<a class="cardlink" href="#/r/' + encodeURIComponent(d.id) + '">' +
         '<span class="thumb' + (t && t === d.originalScan ? " scan" : "") + '">' + (t ? '<img src="' + C.esc(t) + '" alt="" loading="lazy">' : "") +
         (d.samples && d.samples.length ? '<span class="tag">사진 ' + d.samples.length + "장</span>" : "") + "</span>" +
         '<span class="body"><h3>〈 ' + C.esc(d.title) + " 〉</h3>" +
-        '<span class="meta">' + C.esc(d.nation) + " · " + C.esc(d.kind) + "</span>" +
+        '<span class="meta">' + C.esc(d.nation) + " · " + C.esc(d.kind) +
+        (v ? ' · <span class="meta-v">조회 ' + v + "회</span>" : "") + "</span>" +
         '<span class="prev">' + C.esc(first || d.steps.items.map(function (s) { return s.text; }).join(" ").slice(0, 60)) + "</span>" +
-        "</span></a>";
+        "</span></a>" +
+        '<button type="button" class="cstar edit-only' + (d.fav ? " on" : "") + '" data-star="' + C.esc(d.id) + '" title="' +
+        (d.fav ? "즐겨찾기 해제" : "즐겨찾기 고정") + '" aria-label="' + (d.fav ? "즐겨찾기 해제" : "즐겨찾기 고정") + '">' +
+        (d.fav ? "★" : "☆") + "</button></div>";
     }).join("");
+    renderHeroArea();
     $("empty").hidden = list.length > 0;
     if (!list.length && all.length) {
       $("empty").innerHTML = '<span class="big">🔍</span>조건에 맞는 레시피가 없어요.<br>검색어나 분류를 바꿔 보세요.';
@@ -324,13 +477,16 @@
   function renderDetail(id) {
     var node = getRecipe(id);
     if (!node) return;
+    markView(id);
     var d = C.normDoc(node.current.doc);
     var ing = d.ingredients, st = d.steps;
+    var vc = viewCount(id);
     var body = $("detailBody");
     body.innerHTML =
       '<div class="paper">' +
       '<h2 class="r-title">〈 ' + C.esc(d.title) + " 〉</h2>" +
-      '<p class="r-sub">' + C.esc(d.nation) + ' · ' + C.esc(d.kind) + '<span class="dot">·</span>' + C.esc(d.by) + " 손글씨 원본</p>" +
+      '<p class="r-sub">' + C.esc(d.nation) + ' · ' + C.esc(d.kind) + '<span class="dot">·</span>' + C.esc(d.by) + " 손글씨 원본" +
+      (vc ? '<span class="dot">·</span>👀 조회 ' + vc + "회" : "") + "</p>" +
       '<div class="sheet2">' +
       '<div class="col-left"><div class="colhead-row"><h3 class="colhead">' + C.esc(ing.label) + "</h3>" +
       (d.leaf ? '<img class="leaf-deco" src="leaf.svg" alt="">' : "") + "</div>" +
@@ -367,6 +523,7 @@
     $("btnRestore").style.display = VIEW_ONLY ? "none" : "";
     $("btnEdit").style.display = VIEW_ONLY ? "none" : "";
     $("btnHistory").style.display = VIEW_ONLY ? "none" : "";
+    updateFavBtn(id);
   }
 
   /* ================= 라이트박스 ================= */
@@ -691,6 +848,14 @@
       renderEditor(); showView("edit");
     };
     $("btnHistory").onclick = function () { if (S.curId) go("#/r/" + encodeURIComponent(S.curId) + "/history"); };
+    $("btnFav").onclick = function () { if (S.curId) toggleFav(S.curId); };
+    $("grid").addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-star]") : null;
+      if (!b) return;
+      e.preventDefault();
+      e.stopPropagation();
+      toggleFav(b.getAttribute("data-star"));
+    });
     $("btnRestore").onclick = function () { if (S.curId) restoreOriginal(S.curId); };
     $("btnDelete").onclick = deleteCurrent;
     $("btnHistBack").onclick = function () { if (S.curId) toDetail(S.curId); };
@@ -732,6 +897,7 @@
     window.RC_TOAST = toast;
     route();
     startFirebase();
+    loadWeather();
     if (VIEW_ONLY) setSync();
     window.RC_APP = { S: S, C: C, seed: seed, saveDraft: saveDraft, route: route, shareUrl: shareUrl };
   }
