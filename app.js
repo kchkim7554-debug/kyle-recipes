@@ -273,9 +273,14 @@
 
   /* ================= 상세 ================= */
   function lineHtml(l, cls) {
-    return '<p class="' + (cls || "sline") + " " + C.lineClass(l.color, l.underline) + '">' +
-      C.inlineHtml(l.text, l.pu) + "</p>" +
+    var ul = l.underline && l.underline !== "none" ? "u u-" + l.underline : "";
+    return '<p class="' + (cls || "sline") + " c-" + l.color + '">' +
+      '<span class="' + ul + '">' + C.inlineHtml(l.text, l.pu) + "</span></p>" +
       (l.note ? '<p class="' + (cls === "sline" ? "sline-note" : "note") + " c-" + l.noteColor + '">' + C.esc(l.note) + "</p>" : "");
+  }
+  function stepText(s, text) {
+    var ul = s.underline && s.underline !== "none" ? "u u-" + s.underline : "";
+    return '<span class="' + ul + '">' + C.inlineHtml(text, s.pu) + "</span>";
   }
 
   function seasoningHtml(box) {
@@ -302,15 +307,15 @@
       var no = C.esc(s.no);
       if (s.lead) {
         return '<div class="step">' +
-          '<p class="stxt ' + C.lineClass(s.color, s.underline) + '">' + no + ". " + C.esc(s.lead) + "</p>" +
+          '<p class="stxt c-' + s.color + '">' + no + ". " + C.esc(s.lead) + "</p>" +
           '<div class="bubble-row" style="padding-left:16px">' +
           (s.bubble ? '<span class="bubble">' + C.esc(s.bubble) + "</span>" : "") +
-          '<p class="stxt ' + C.lineClass(s.color, s.underline) + '">' + C.inlineHtml(s.text, s.pu) + "</p></div>" +
+          '<p class="stxt c-' + s.color + '">' + stepText(s, s.text) + "</p></div>" +
           (s.note ? '<p class="note c-' + s.noteColor + '" style="padding-left:16px">' + C.esc(s.note) + "</p>" : "") +
           "</div>";
       }
       return '<div class="step">' +
-        '<p class="stxt ' + C.lineClass(s.color, s.underline) + '">' + no + ". " + C.inlineHtml(s.text, s.pu) + "</p>" +
+        '<p class="stxt c-' + s.color + '">' + no + ". " + stepText(s, s.text) + "</p>" +
         (s.note ? '<p class="note c-' + s.noteColor + '">' + C.esc(s.note) + "</p>" : "") +
         "</div>";
     }).join("");
