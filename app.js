@@ -88,7 +88,7 @@
     var p = on ? fbRemove(ref) : fbSet(ref, { at: Date.now(), by: "카일" });
     p.then(function (ok) {
       if (ok === false) return;
-      toast(on ? "즐겨찾기 고정을 풀었습니다" : "⭐ 즐겨찾기에 고정했습니다");
+      toast(on ? "♡ 즐겨찾기에서 뺐습니다" : "♥ 즐겨찾기에 담았습니다");
     });
     if (S.view === "list") renderList();
     else updateFavBtn(id);
@@ -97,7 +97,7 @@
     var b = $("btnFav");
     if (!b) return;
     b.style.display = VIEW_ONLY ? "none" : "";
-    b.innerHTML = isFav(id) ? "★ 즐겨찾기" : "☆ 즐겨찾기";
+    b.innerHTML = isFav(id) ? "♥ 즐겨찾기" : "♡ 즐겨찾기";
     if (isFav(id)) b.classList.add("favon"); else b.classList.remove("favon");
   }
 
@@ -302,31 +302,40 @@
   function favsHtml(all) {
     var byId = {}, i;
     for (i = 0; i < all.length; i++) byId[all[i].id] = all[i];
-    var pinned = Object.keys(S.favs || {}).map(function (id) {
+    /* ♥ 직접 찜한 즐겨찾기 — 누른 순서(최근 먼저) */
+    var hearts = Object.keys(S.favs || {}).map(function (id) {
       var d = byId[id];
       if (!d) return null;
-      return { d: d, pinAt: +((S.favs[id] && S.favs[id].at) || 0) };
-    }).filter(Boolean).sort(function (a, b) { return b.pinAt - a.pinAt; });
-    var byViews = all.filter(function (d) { return (+d.views || 0) > 0; }).sort(function (a, b) {
-      if ((+b.views || 0) !== (+a.views || 0)) return (+b.views || 0) - (+a.views || 0);
-      return (b.updatedAt || 0) - (a.updatedAt || 0);
-    });
-    var picks = [], seen = {};
-    pinned.concat(byViews.map(function (d) { return { d: d, pinAt: 0 }; })).forEach(function (x) {
-      if (!x.d || seen[x.d.id]) return;
-      seen[x.d.id] = 1;
-      picks.push(x.d);
-    });
-    picks = picks.slice(0, 8);
-    if (!picks.length) return "";
-    return '<div class="favhead"><span class="ft">⭐ 많이 본 즐겨찾기</span>' +
-      '<span class="fh">' + (pinned.length ? "📌 고정 먼저 · " : "") + "조회순</span></div>" +
-      '<div class="favrow">' + picks.map(function (d) {
-        var v = +d.views || 0;
-        return '<a class="favchip" href="#/r/' + encodeURIComponent(d.id) + '">' +
-          '<b>' + (d.fav ? '<span class="pin">📌</span> ' : "") + C.esc(d.title) + "</b>" +
-          '<span class="vn' + (v ? "" : " zero") + '">' + (v ? "조회 " + v + "회" : "아직 안 봄") + "</span></a>";
-      }).join("") + "</div>";
+      return { d: d, at: +((S.favs[id] && S.favs[id].at) || 0) };
+    }).filter(Boolean).sort(function (a, b) { return b.at - a.at; }).slice(0, 10);
+    var heartIds = {};
+    hearts.forEach(function (x) { heartIds[x.d.id] = 1; });
+    /* 🔥 조회수 상위 — 찜한 것과 겹치지 않게 따로 */
+    var hot = all.filter(function (d) { return (+d.views || 0) > 0 && !heartIds[d.id]; })
+      .sort(function (a, b) {
+        if ((+b.views || 0) !== (+a.views || 0)) return (+b.views || 0) - (+a.views || 0);
+        return (b.lastViewedAt || 0) - (a.lastViewedAt || 0);
+      }).slice(0, 8);
+
+    if (!hearts.length && !hot.length) return "";
+    var out = '<div class="favhead"><span class="ft">⭐ 많이 본 즐겨찾기</span>' +
+      '<span class="fh">♥ 직접 찜 · 🔥 조회순</span></div>';
+    if (hearts.length) {
+      out += '<div class="favgrp"><span class="fgt">♥ 내 즐겨찾기 <b>' + hearts.length + '</b></span><div class="favrow">' +
+        hearts.map(function (x) { return chipHtml(x.d, "heart"); }).join("") + "</div></div>";
+    }
+    if (hot.length) {
+      out += '<div class="favgrp"><span class="fgt">🔥 많이 본</span><div class="favrow">' +
+        hot.map(function (d) { return chipHtml(d, "hot"); }).join("") + "</div></div>";
+    }
+    return out;
+  }
+
+  function chipHtml(d, kind) {
+    var v = +d.views || 0;
+    return '<a class="favchip ' + kind + '" href="#/r/' + encodeURIComponent(d.id) + '">' +
+      '<b>' + (kind === "heart" ? '<span class="hi">♥</span> ' : '<span class="fi">🔥</span> ') + C.esc(d.title) + "</b>" +
+      '<span class="vn">' + (v ? "조회 " + v + "회" : "아직 안 봄") + "</span></a>";
   }
 
   function renderHeroArea() {
@@ -374,8 +383,8 @@
         '<span class="prev">' + C.esc(first || d.steps.items.map(function (s) { return s.text; }).join(" ").slice(0, 60)) + "</span>" +
         "</span></a>" +
         '<button type="button" class="cstar edit-only' + (d.fav ? " on" : "") + '" data-star="' + C.esc(d.id) + '" title="' +
-        (d.fav ? "즐겨찾기 해제" : "즐겨찾기 고정") + '" aria-label="' + (d.fav ? "즐겨찾기 해제" : "즐겨찾기 고정") + '">' +
-        (d.fav ? "★" : "☆") + "</button></div>";
+        (d.fav ? "즐겨찾기에서 빼기" : "즐겨찾기에 담기") + '" aria-label="' + (d.fav ? "즐겨찾기에서 빼기" : "즐겨찾기에 담기") + '">' +
+        (d.fav ? "♥" : "♡") + "</button></div>";
     }).join("");
     renderHeroArea();
     $("empty").hidden = list.length > 0;

@@ -22,7 +22,7 @@
 <script>
 /* 설치 창(beforeinstallprompt)을 가장 먼저 잡아 둔다 — pwa.js 가 늦게 떠도 놓치지 않게 */
 window.__RC_BIP__ = null;
-window.RC_APP_VERSION = "20261207b";
+window.RC_APP_VERSION = "20261207c";
 window.addEventListener("beforeinstallprompt", function (e) {
   try { e.preventDefault(); } catch (err) {}
   window.__RC_BIP__ = e;
@@ -147,7 +147,7 @@ a.card{text-decoration:none;color:inherit}
   border-radius:999px;background:rgba(255,255,255,.92);color:#9fb5ae;font-size:16px;line-height:1;
   box-shadow:0 1px 4px rgba(9,46,40,.18);
 }
-.cstar.on{color:#e8a400}
+.cstar.on{color:#e0457b}
 .meta-v{color:#0b7a5b;font-weight:800}
 
 /* ---------- 첫 화면 히어로: 오늘의 추천 · 즐겨찾기 ---------- */
@@ -174,6 +174,12 @@ a.card{text-decoration:none;color:inherit}
   padding:4px 9px;max-width:100%}
 .rec-sec b{font-family:var(--hand);font-size:17px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .favs{margin:0 0 10px}
+.favgrp{margin:0 0 7px}
+.fgt{display:block;font-size:10px;font-weight:800;color:#0b7a5b;margin:0 0 3px 2px;letter-spacing:-.01em}
+.fgt b{color:#c2285e}
+.favchip.heart{border-color:#f6d3de}
+.favchip .hi{color:#e0457b;font-size:13px}
+.favchip .fi{font-size:10px}
 .favhead{display:flex;align-items:center;gap:6px;margin:0 2px 6px}
 .favhead .ft{font-size:11.5px;font-weight:800;color:#0b4a3e;letter-spacing:-.02em}
 .favhead .fh{margin-left:auto;font-size:9.5px;font-weight:700;color:var(--dim)}
@@ -188,7 +194,7 @@ a.card{text-decoration:none;color:inherit}
 .favchip .vn{font-size:9.5px;font-weight:800;color:#0b7a5b;background:var(--mintsoft);border-radius:999px;
   padding:1px 6px;align-self:flex-start}
 .favchip .vn.zero{color:#7d918c;background:#f1f6f4}
-.tool.favon{color:#9a6b00;border-color:#f0dfae;background:#fffaec}
+.tool.favon{color:#c2285e;border-color:#f6c9d7;background:#fff5f8}
 .empty{text-align:center;color:var(--muted);font-size:13px;padding:44px 10px;line-height:1.7}
 .empty .big{font-size:34px;display:block;margin-bottom:8px}
 .fab{
@@ -439,7 +445,7 @@ body.viewonly .edit-only{display:none!important}
       <div class="backrow">
         <button class="backbtn" id="btnBack">← 목록</button>
         <span class="sp"></span>
-        <button class="tool edit-only favtool" id="btnFav">☆ 즐겨찾기</button>
+        <button class="tool edit-only favtool" id="btnFav">♡ 즐겨찾기</button>
         <button class="tool edit-only" id="btnEdit">✎ 편집</button>
         <button class="tool edit-only" id="btnHistory">🕘 수정 이력</button>
         <button class="tool warn edit-only" id="btnRestore">↺ 원본으로</button>
@@ -494,8 +500,8 @@ body.viewonly .edit-only{display:none!important}
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
-<script src="core.js?v=20261207b"></script>
-<script src="pwa.js?v=20261207b"></script>
-<script src="app.js?v=20261207b"></script>
+<script src="core.js?v=20261207c"></script>
+<script src="pwa.js?v=20261207c"></script>
+<script src="app.js?v=20261207c"></script>
 </body>
 </html>
