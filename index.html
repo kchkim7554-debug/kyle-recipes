@@ -290,8 +290,9 @@ body.viewonly .fab{display:none}
   .sbox-label{font-size:21px}
 }
 
-/* 재료 쪽 보라색 연결선 — 원본의 1C=200㎖ 눈금 */
-.inggrp{position:relative;margin-right:78px}
+/* 재료 쪽 보라색 연결선 — 원본의 1C=200㎖ 눈금 / 육전의 ㄷ자 묶음 */
+/* inline-block 이라야 연결선이 칸 끝이 아니라 가장 긴 줄 바로 옆에 붙는다 */
+.inggrp{position:relative;display:inline-block;vertical-align:top;margin-right:78px}
 .inggrp::after{
   content:"";position:absolute;right:-16px;top:8px;bottom:8px;width:14px;
   border:2px solid var(--hwpurple);border-left:0;border-radius:0 6px 6px 0;
