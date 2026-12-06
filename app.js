@@ -150,6 +150,11 @@
   }
 
   function go(hash) { location.hash = hash; }
+  /* 이미 같은 주소(#/r/id)면 hashchange 가 안 나므로 직접 다시 그린다 */
+  function toDetail(id) {
+    var h = "#/r/" + encodeURIComponent(id);
+    if (location.hash === h) route(); else location.hash = h;
+  }
 
   function route() {
     var r = parseHash();
@@ -428,7 +433,7 @@
     applyCurrent(id, node.original.doc, "restore").then(function () {
       toast("원본으로 되돌렸습니다");
       S.draft = null; S.draftId = null;
-      go("#/r/" + encodeURIComponent(id));
+      toDetail(id);
     });
   }
   function restoreFrom(id, key) {
@@ -439,7 +444,7 @@
     applyCurrent(id, item.doc, "restore").then(function () {
       toast("되돌렸습니다");
       S.draft = null; S.draftId = null;
-      go("#/r/" + encodeURIComponent(id));
+      toDetail(id);
     });
   }
 
@@ -615,7 +620,7 @@
       if (S.demo) { toast("오프라인입니다 — 저장되지 않았습니다"); }
       else toast(node ? "저장했습니다" : "새 레시피를 만들었습니다");
       S.draft = null; S.draftId = null;
-      go("#/r/" + encodeURIComponent(id));
+      toDetail(id);
     });
   }
 
@@ -683,10 +688,10 @@
     $("btnHistory").onclick = function () { if (S.curId) go("#/r/" + encodeURIComponent(S.curId) + "/history"); };
     $("btnRestore").onclick = function () { if (S.curId) restoreOriginal(S.curId); };
     $("btnDelete").onclick = deleteCurrent;
-    $("btnHistBack").onclick = function () { go("#/r/" + encodeURIComponent(S.curId)); };
+    $("btnHistBack").onclick = function () { if (S.curId) toDetail(S.curId); };
     $("btnEditCancel").onclick = function () {
       S.draft = null; S.draftId = null;
-      if (S.curId) go("#/r/" + encodeURIComponent(S.curId)); else go("#/");
+      if (S.curId) toDetail(S.curId); else go("#/");
     };
     $("btnEditReset").onclick = function () {
       if (!S.curId) { toast("새 레시피는 원래대로 되돌릴 수 없습니다"); return; }
