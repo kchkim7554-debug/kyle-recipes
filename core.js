@@ -171,6 +171,8 @@ var RC_CORE = (function () {
     var i = t.indexOf(pu.text);
     if (i < 0) return esc(t);
     var cls = "u " + (pu.color && pu.color !== "none" ? "u-" + pu.color : "u-pink");
+    /* 부분 밑줄은 글자색도 그 색으로 — 원본은 그 단어를 그 색 펜으로 썼다 */
+    cls += " pu-" + (pu.color && pu.color !== "none" ? pu.color : "pink");
     return esc(t.slice(0, i)) + '<span class="' + cls + '">' + esc(pu.text) + "</span>" + esc(t.slice(i + pu.text.length));
   }
   /* 줄 전체 밑줄은 색 클래스, 부분 밑줄은 span — 둘 다 적용 */
