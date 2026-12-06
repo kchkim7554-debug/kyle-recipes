@@ -218,7 +218,7 @@
       var t = thumbOf(d);
       var first = d.ingredients.items.map(function (x) { return x.text; }).join(" · ");
       return '<a class="card" href="#/r/' + encodeURIComponent(d.id) + '" data-id="' + C.esc(d.id) + '">' +
-        '<span class="thumb">' + (t ? '<img src="' + C.esc(t) + '" alt="" loading="lazy">' : "") +
+        '<span class="thumb' + (t && t === d.originalScan ? " scan" : "") + '">' + (t ? '<img src="' + C.esc(t) + '" alt="" loading="lazy">' : "") +
         (d.samples && d.samples.length ? '<span class="tag">사진 ' + d.samples.length + "장</span>" : "") + "</span>" +
         '<span class="body"><h3>〈 ' + C.esc(d.title) + " 〉</h3>" +
         '<span class="meta">' + C.esc(d.nation) + " · " + C.esc(d.kind) + "</span>" +
