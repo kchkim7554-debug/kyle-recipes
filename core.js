@@ -1,6 +1,6 @@
 "use strict";
 /* =====================================================================
-   🍲 정호엄마 레시피 — core.js
+   🍲 헵번 레시피 — core.js
    화면·Firebase 와 상관없는 순수 부분: 분류 목록, 문서 정규화, 검색,
    원본 서식(부분 밑줄·주석) HTML, 시드 데이터.
    app.js 가 window.RC_CORE 로 쓴다. 브라우저 콘솔에서 window.RC_CORE 로 검사 가능.
@@ -36,7 +36,7 @@ var RC_CORE = (function () {
       title: str(title, "새 레시피"),
       nation: "한식",
       kind: "밑반찬",
-      by: "정호 엄마",
+      by: "헵번",
       leaf: true,
       ingredients: {
         label: "재료",
@@ -96,7 +96,7 @@ var RC_CORE = (function () {
       title: str(d.title, "제목 없음"),
       nation: oneOf(d.nation, NATIONS.slice(1), "기타"),
       kind: oneOf(d.kind, KINDS.slice(1), "간식·기타"),
-      by: str(d.by, "정호 엄마"),
+      by: str(d.by, "헵번"),
       leaf: d.leaf !== false,
       ingredients: {
         label: str(ing.label, "재료"),
@@ -201,7 +201,7 @@ var RC_CORE = (function () {
     title: "황태 장아찌",
     nation: "한식",
     kind: "장아찌·절임",
-    by: "정호 엄마",
+    by: "헵번",
     leaf: true,
     ingredients: {
       label: "재료",

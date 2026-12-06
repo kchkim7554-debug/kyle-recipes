@@ -15,4 +15,4 @@
 | hwangtae-09.jpg | 뻔와이프 황태장아찌 <https://ppunwife.kr/recipes/222267239436/> |
 | hwangtae-10.jpg | 뻔와이프 황태장아찌 <https://ppunwife.kr/recipes/222267239436/> |
 
-`originals/hwangtae-jangajji.jpg` 는 카일 님이 보내 준 정호 엄마의 손글씨 원본 스캔입니다.
+`originals/hwangtae-jangajji.jpg` 는 카일 님이 보내 준 헵번의 손글씨 원본 스캔입니다.

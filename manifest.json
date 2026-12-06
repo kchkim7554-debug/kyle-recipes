@@ -1,8 +1,8 @@
 {
-  "name": "정호엄마 레시피",
+  "name": "헵번 레시피",
   "short_name": "레시피",
   "lang": "ko",
-  "description": "정호 엄마의 손글씨 레시피를 그대로 옮겨 모은 집안 레시피 보물함",
+  "description": "헵번의 손글씨 레시피를 그대로 옮겨 모은 집안 레시피 보물함",
   "id": "/kyle-recipes/",
   "start_url": "/kyle-recipes/",
   "scope": "/kyle-recipes/",

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>정호엄마 레시피</title>
+<title>헵번 레시피</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d5446">
-<meta name="description" content="정호 엄마의 손글씨 레시피를 그대로 옮겨 모은 집안 레시피 보물함">
+<meta name="description" content="헵번의 손글씨 레시피를 그대로 옮겨 모은 집안 레시피 보물함">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="정호엄마 레시피">
+<meta name="apple-mobile-web-app-title" content="헵번 레시피">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.json">
@@ -22,7 +22,7 @@
 <script>
 /* 설치 창(beforeinstallprompt)을 가장 먼저 잡아 둔다 — pwa.js 가 늦게 떠도 놓치지 않게 */
 window.__RC_BIP__ = null;
-window.RC_APP_VERSION = "20261206i";
+window.RC_APP_VERSION = "20261207a";
 window.addEventListener("beforeinstallprompt", function (e) {
   try { e.preventDefault(); } catch (err) {}
   window.__RC_BIP__ = e;
@@ -30,7 +30,7 @@ window.addEventListener("beforeinstallprompt", function (e) {
 </script>
 <style>
 /* =====================================================================
-   🍲 정호엄마 레시피 — 2026-12-06
+   🍲 헵번 레시피 — 2026-12-06
    · 민트 바탕, 손글씨 느낌(Nanum Pen Script)으로 원본 스캔의 서식을 살린다
    · CDN 은 글꼴만 쓴다. 화면·아이콘은 자체 CSS/SVG
    ===================================================================== */
@@ -347,7 +347,7 @@ body.viewonly .edit-only{display:none!important}
     <div class="brand">
       <img class="brand-leaf" src="leaf.svg" alt="">
       <div>
-        <h1>정호엄마 레시피</h1>
+        <h1>헵번 레시피</h1>
         <p class="sub" id="subline">손글씨 레시피 보물함</p>
       </div>
     </div>
@@ -378,7 +378,7 @@ body.viewonly .edit-only{display:none!important}
       <div class="empty" id="empty" hidden><span class="big">🍲</span>아직 담긴 레시피가 없어요.<br>아래 <b>＋ 새 레시피</b>로 첫 장을 올려 주세요.</div>
       <div id="trashBox" hidden></div>
       <div class="foot">
-        정호 엄마의 손글씨를 그대로 옮겨 두는 집안 레시피 보물함 · <span id="footCount">0</span>장<br>
+        헵번의 손글씨를 그대로 옮겨 두는 집안 레시피 보물함 · <span id="footCount">0</span>장<br>
         이 화면은 검색에 나오지 않습니다 · <a href="?mode=view" id="footShare">친구 공유용 링크</a>
       </div>
     </section>
@@ -442,8 +442,8 @@ body.viewonly .edit-only{display:none!important}
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
-<script src="core.js?v=20261206i"></script>
-<script src="pwa.js?v=20261206i"></script>
-<script src="app.js?v=20261206i"></script>
+<script src="core.js?v=20261207a"></script>
+<script src="pwa.js?v=20261207a"></script>
+<script src="app.js?v=20261207a"></script>
 </body>
 </html>

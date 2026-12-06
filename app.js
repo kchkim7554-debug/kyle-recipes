@@ -1,6 +1,6 @@
 "use strict";
 /* =====================================================================
-   🍲 정호엄마 레시피 — app.js (2026-12-06)
+   🍲 헵번 레시피 — app.js (2026-12-06)
    저장 위치(Firebase RTDB, grandfirst-board 프로젝트):
      /board/recipes_v1_kyle/recipes/{id}
         original {doc, at}      최초 등록 스냅샷 — 화면에서 고치지 않는다
@@ -119,7 +119,7 @@
     fbSet(PATH + "/schema", 1).then(function () {
       return fbSet(base + "/original", { doc: doc, at: ts, note: "최초 등록 원본 — 고칠 수 없음" });
     }).then(function () {
-      return fbSet(base + "/current", { doc: doc, at: ts, by: "정호 엄마" });
+      return fbSet(base + "/current", { doc: doc, at: ts, by: "헵번" });
     }).then(function () {
       return fbSet(base + "/createdAt", ts);
     }).then(function () {
@@ -231,7 +231,7 @@
       $("empty").hidden = false;
     } else if (!all.length) {
       $("empty").innerHTML = '<span class="big">🍲</span>아직 담긴 레시피가 없어요.<br>' +
-        (VIEW_ONLY ? "정호 엄마의 첫 레시피를 기다리는 중입니다." : "아래 <b>＋ 새 레시피</b>로 첫 장을 올려 주세요.");
+        (VIEW_ONLY ? "헵번의 첫 레시피를 기다리는 중입니다." : "아래 <b>＋ 새 레시피</b>로 첫 장을 올려 주세요.");
     }
     var total = all.length;
     $("count").innerHTML = "전체 <b>" + total + "</b>장 중 <b>" + list.length + "</b>장" +
@@ -349,9 +349,9 @@
       (d.originalScan ?
         '<div class="sec"><h3>🖋 원본 스캔</h3><div class="orig">' +
         '<img src="' + C.esc(d.originalScan) + '" alt="원본 손글씨 스캔">' +
-        '<div class="t"><b>정호 엄마가 직접 쓴 원본</b>등록할 때 찍은 사진 그대로입니다. 수정해도 이 사진은 남습니다.<br>' +
+        '<div class="t"><b>헵번이 직접 쓴 원본</b>등록할 때 찍은 사진 그대로입니다. 수정해도 이 사진은 남습니다.<br>' +
         '<button class="btnline" id="btnScan">원본 스캔 크게 보기</button></div></div></div>' : "") +
-      '<p class="msg">' + (S.demo ? "오프라인 예시 화면입니다." : (VIEW_ONLY ? "정호 엄마가 친구에게 열어 준 조회 전용 화면입니다. 고칠 수 없습니다." : "같은 링크를 연 사람과 실시간으로 같은 내용을 봅니다.")) + "</p>";
+      '<p class="msg">' + (S.demo ? "오프라인 예시 화면입니다." : (VIEW_ONLY ? "헵번이 친구에게 열어 준 조회 전용 화면입니다. 고칠 수 없습니다." : "같은 링크를 연 사람과 실시간으로 같은 내용을 봅니다.")) + "</p>";
 
     var gal = $("gal");
     if (gal) {
@@ -363,7 +363,7 @@
       });
     }
     var bs = $("btnScan");
-    if (bs) bs.onclick = function () { openLb([{ src: d.originalScan, caption: "정호 엄마 손글씨 원본 스캔" }], 0); };
+    if (bs) bs.onclick = function () { openLb([{ src: d.originalScan, caption: "헵번 손글씨 원본 스캔" }], 0); };
     $("btnRestore").style.display = VIEW_ONLY ? "none" : "";
     $("btnEdit").style.display = VIEW_ONLY ? "none" : "";
     $("btnHistory").style.display = VIEW_ONLY ? "none" : "";

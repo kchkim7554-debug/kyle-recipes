@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""정호엄마 레시피 앱 아이콘 (PWA · 홈 화면 · 파비콘)
+"""헵번 레시피 앱 아이콘 (PWA · 홈 화면 · 파비콘)
 
     python3 icons/gen_icons.py
 
 카일 님의 다른 앱(도시락 관리·실내온도)과 같은 톤으로 맞춘다.
   · 배경: 짙은 청록 → 민트 그라데이션 (민트 바탕 테마)
   · 심볼: 흰 레시피 카드 + 분홍 밑줄 + 초록 나뭇잎 (원본 손글씨의 밑줄·나뭇잎 포인트)
-  · 글씨: '레시피' 흰색 / '정호엄마' 민트
+  · 글씨: '레시피' 흰색 / '헵번' 민트
 512 좌표로 그린 뒤 4배(2048)에서 LANCZOS 로 줄인다.
 """
 import os
@@ -107,7 +107,7 @@ def draw_card(d, with_text=True):
         return
 
     d.text((px(256), px(344)), "레시피", font=font(96 * K), fill=WHITE + (255,), anchor="mm")
-    d.text((px(256), px(420)), "정 호 엄 마", font=font(38 * K), fill=MINT + (255,), anchor="mm")
+    d.text((px(256), px(420)), "헵 번", font=font(56 * K), fill=MINT + (255,), anchor="mm")
 
 
 def icon(with_text=True, scale=1.0):

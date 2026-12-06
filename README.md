@@ -1,6 +1,6 @@
-# 정호엄마 레시피 (kyle-recipes)
+# 헵번 레시피 (kyle-recipes)
 
-정호 엄마의 손글씨 레시피를 **원본 서식 그대로** 옮겨 모으는 집안 레시피 보물함입니다.
+헵번의 손글씨 레시피를 **원본 서식 그대로** 옮겨 모으는 집안 레시피 보물함입니다.
 첫 시범판은 〈황태 장아찌〉 1건과 웹에서 모은 참고 사진 10장으로 시작합니다.
 
 - 앱: <https://kchkim7554-debug.github.io/kyle-recipes/>
@@ -38,7 +38,7 @@
 
 ```js
 {
-  v: 1, title: "황태 장아찌", nation: "한식", kind: "장아찌·절임", by: "정호 엄마", leaf: true,
+  v: 1, title: "황태 장아찌", nation: "한식", kind: "장아찌·절임", by: "헵번", leaf: true,
   ingredients: {
     label: "재료",
     items: [{ text, color, underline, pu:{text,color}|null, note, noteColor }],
@@ -69,7 +69,7 @@
 | app.js | 목록/상세/편집/이력, Firebase 동기화, 공유 모드 |
 | pwa.js · sw.js | 설치·버전 알림, 캐시 없는 서비스 워커 |
 | manifest.json · icons/ | PWA 매니페스트와 아이콘(생성: `python3 icons/gen_icons.py`) |
-| originals/ | 정호 엄마 손글씨 원본 스캔 |
+| originals/ | 헵번 손글씨 원본 스캔 |
 | samples/ | 참고 사진 10장 (`samples/CREDITS.md` 에 출처) |
 
 ## 배포
