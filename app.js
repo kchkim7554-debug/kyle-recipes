@@ -346,7 +346,7 @@
         '<img src="' + C.esc(d.originalScan) + '" alt="원본 손글씨 스캔">' +
         '<div class="t"><b>정호 엄마가 직접 쓴 원본</b>등록할 때 찍은 사진 그대로입니다. 수정해도 이 사진은 남습니다.<br>' +
         '<button class="btnline" id="btnScan">원본 스캔 크게 보기</button></div></div></div>' : "") +
-      '<p class="msg">' + (S.demo ? "오프라인 예시 화면입니다." : "같은 링크를 연 사람과 실시간으로 같은 내용을 봅니다.") + "</p>";
+      '<p class="msg">' + (S.demo ? "오프라인 예시 화면입니다." : (VIEW_ONLY ? "정호 엄마가 친구에게 열어 준 조회 전용 화면입니다. 고칠 수 없습니다." : "같은 링크를 연 사람과 실시간으로 같은 내용을 봅니다.")) + "</p>";
 
     var gal = $("gal");
     if (gal) {
