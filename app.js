@@ -756,7 +756,7 @@
     if (LB.tapTimer) clearTimeout(LB.tapTimer);
     LB.tapTimer = setTimeout(function () {
       LB.tapTimer = null; LB.tapAt = 0;
-      lbTapAt(x);
+      if (LB.z <= LB_FIT) lbTapAt(x);   /* 확대 중의 한 번 탭은 아무것도 하지 않는다 */
     }, 300);
   }
 
@@ -802,6 +802,8 @@
       if (ids.length === 2) {
         /* 두 번째 손가락 = 핀치 시작. 한 손가락 스와이프는 버린다 */
         if (LB.settle) { clearTimeout(LB.settle); LB.settle = null; }
+        if (LB.tapTimer) { clearTimeout(LB.tapTimer); LB.tapTimer = null; }
+        LB.tapAt = 0;
         LB.drag = null;
         var a = LB.ptrs[ids[0]], b = LB.ptrs[ids[1]], m = lbPtMid(a, b);
         LB.pinch = { d0: lbPtDist(a, b), z0: LB.z, mx: m.x, my: m.y, px0: LB.px, py0: LB.py };
@@ -897,10 +899,11 @@
       LB.drag = null;
 
       if (d.pan) {
-        /* 확대 중에는 이동만 한다 — 넘기기·닫기 없음 */
+        /* 확대 중에는 이동만 한다 — 넘기기·닫기 없음. 짧은 탭은 두 번 탭(1배 복귀)만 받는다 */
         var c1 = lbClampPan(LB.z, LB.px, LB.py);
         LB.px = c1.x; LB.py = c1.y;
         lbApply(true);
+        if (!d.moved && (Date.now() - d.t) < 400) lbHandleTap(e.clientX, e.clientY);
         return;
       }
 
