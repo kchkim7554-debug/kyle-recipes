@@ -169,10 +169,8 @@
     else if (r.view === "history") { renderHistory(r.id); showView("history"); }
   }
   function renderCurrent() {
-    var r = parseHash();
-    if (r.view === "list") renderList();
-    else if (r.view === "detail" && S.curId) renderDetail(S.curId);
-    else if (r.view === "history" && S.curId) renderHistory(S.curId);
+    if (S.view === "edit") return;   /* 편집 중에는 다시 그리지 않는다 */
+    route();
   }
 
   /* ================= 목록 ================= */
