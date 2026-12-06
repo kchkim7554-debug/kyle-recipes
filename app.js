@@ -688,6 +688,8 @@
       try { stage.setPointerCapture(e.pointerId); } catch (err) {}
       img.classList.remove("inL", "inR");
       img.style.transition = "none";
+      img.style.transform = "";
+      img.style.opacity = "";
     });
 
     stage.addEventListener("pointermove", function (e) {
