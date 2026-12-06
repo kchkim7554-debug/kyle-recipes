@@ -22,7 +22,7 @@
 <script>
 /* 설치 창(beforeinstallprompt)을 가장 먼저 잡아 둔다 — pwa.js 가 늦게 떠도 놓치지 않게 */
 window.__RC_BIP__ = null;
-window.RC_APP_VERSION = "20261207e";
+window.RC_APP_VERSION = "20261207f";
 window.addEventListener("beforeinstallprompt", function (e) {
   try { e.preventDefault(); } catch (err) {}
   window.__RC_BIP__ = e;
@@ -136,8 +136,8 @@ a.card{text-decoration:none;color:inherit}
 .card .thumb.scan img{object-fit:contain;padding:7px}
 .card .thumb .tag{position:absolute;left:8px;top:8px;background:rgba(9,46,40,.72);color:#eafff7;
   font-size:10px;font-weight:800;padding:3px 7px;border-radius:999px;backdrop-filter:blur(3px)}
-.card .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px}
-.card h3{margin:0;font-family:var(--hand);font-size:24px;line-height:1.15;color:var(--ink);letter-spacing:.01em}
+.card .body{padding:10px 14px 12px;display:flex;flex-direction:column;gap:4px}
+.card h3{margin:0;font-family:var(--hand);font-size:24px;line-height:1.15;color:var(--ink);letter-spacing:.01em;overflow-wrap:break-word}
 .card .meta{font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:-.01em}
 .card .prev{font-size:11.5px;color:#5b6f6a;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card{position:relative}
@@ -545,8 +545,8 @@ body.viewonly .edit-only{display:none!important}
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
-<script src="core.js?v=20261207e"></script>
-<script src="pwa.js?v=20261207e"></script>
-<script src="app.js?v=20261207e"></script>
+<script src="core.js?v=20261207f"></script>
+<script src="pwa.js?v=20261207f"></script>
+<script src="app.js?v=20261207f"></script>
 </body>
 </html>

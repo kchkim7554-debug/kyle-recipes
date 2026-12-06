@@ -275,9 +275,10 @@
     });
   }
 
+  /* 카드 대표 사진: 음식 사진(참고 사진 첫 장)을 먼저, 없을 때만 손글씨 원본 스캔 */
   function thumbOf(d) {
+    if (d.samples && d.samples.length && d.samples[0] && d.samples[0].src) return d.samples[0].src;
     if (d.originalScan) return d.originalScan;
-    if (d.samples && d.samples.length) return d.samples[0].src;
     return "";
   }
 
