@@ -566,6 +566,12 @@
       stepsHtml(st) +
       (st.tips.length ? tipsHtml(st.tips) : "") +
       "</div></div></div>" +
+      (rel.length ?
+        '<div class="sec"><h3>🔗 관련 레시피</h3>' +
+        '<p class="hint">재료나 만드는 법에 서로의 이름이 나오는 레시피입니다. 눌러서 바로 갑니다.</p>' +
+        '<div class="relwrap">' + rel.map(function (x) {
+          return '<button class="relchip" data-rel="' + C.esc(x.id) + '"><b>〈 ' + C.esc(x.doc.title) + " 〉</b><span>" + C.esc(x.doc.kind) + " · " + C.esc(x.why) + "</span></button>";
+        }).join("") + "</div></div>" : "") +
       (d.samples.length ?
         '<div class="sec"><h3>📷 참고 사진 <span style="color:#8aa8a0;font-weight:700">' + d.samples.length + "장</span></h3>" +
         '<p class="hint">인터넷에서 찾은 참고 사진입니다. 눌러서 크게 보세요.</p>' +
@@ -577,13 +583,7 @@
         '<img src="' + C.esc(d.originalScan) + '" alt="원본 손글씨 스캔">' +
         '<div class="t"><b>헵번이 직접 쓴 원본</b>등록할 때 찍은 사진 그대로입니다. 수정해도 이 사진은 남습니다.<br>' +
         '<button class="btnline" id="btnScan">원본 스캔 크게 보기</button></div></div></div>' : "") +
-      (rel.length ?
-        '<div class="sec"><h3>🔗 관련 레시피</h3>' +
-        '<p class="hint">재료나 만드는 법에 서로의 이름이 나오는 레시피입니다. 눌러서 바로 갑니다.</p>' +
-        '<div class="relwrap">' + rel.map(function (x) {
-          return '<button class="relchip" data-rel="' + C.esc(x.id) + '"><b>〈 ' + C.esc(x.doc.title) + " 〉</b><span>" + C.esc(x.doc.kind) + " · " + C.esc(x.why) + "</span></button>";
-        }).join("") + "</div></div>" : "") +
-      '<p class="msg">' + (S.demo ? "오프라인 예시 화면입니다." : (VIEW_ONLY ? "헵번이 친구에게 열어 준 조회 전용 화면입니다. 고칠 수 없습니다." : "같은 링크를 연 사람과 실시간으로 같은 내용을 봅니다.")) + "</p>";
+      '<p class="msg"> + (S.demo ? "오프라인 예시 화면입니다." : (VIEW_ONLY ? "헵번이 친구에게 열어 준 조회 전용 화면입니다. 고칠 수 없습니다." : "같은 링크를 연 사람과 실시간으로 같은 내용을 봅니다.")) + "</p>";
 
     Array.prototype.forEach.call(body.querySelectorAll(".relchip"), function (b) {
       b.onclick = function () { toDetail(b.getAttribute("data-rel")); };
