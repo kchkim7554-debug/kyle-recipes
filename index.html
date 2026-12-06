@@ -22,7 +22,7 @@
 <script>
 /* 설치 창(beforeinstallprompt)을 가장 먼저 잡아 둔다 — pwa.js 가 늦게 떠도 놓치지 않게 */
 window.__RC_BIP__ = null;
-window.RC_APP_VERSION = "20261206c";
+window.RC_APP_VERSION = "20261206d";
 window.addEventListener("beforeinstallprompt", function (e) {
   try { e.preventDefault(); } catch (err) {}
   window.__RC_BIP__ = e;
@@ -212,8 +212,8 @@ body.viewonly .fab{display:none}
   border:2px solid var(--hwpurple);border-left:0;border-radius:0 5px 5px 0;
 }
 .grp-label{
-  position:absolute;right:-96px;top:50%;transform:translateY(-50%);width:76px;
-  font-family:var(--hand);font-size:17px;line-height:1.06;color:var(--hwpink);white-space:pre-line;
+  position:absolute;right:-96px;top:50%;transform:translateY(-50%);width:58px;
+  font-family:var(--hand);font-size:17px;line-height:1.06;color:var(--hwpink);white-space:pre-line;word-break:keep-all;
 }
 .grp-label::before{
   content:"";position:absolute;left:-10px;top:50%;width:10px;border-top:2px solid var(--hwpurple);
@@ -222,7 +222,7 @@ body.viewonly .fab{display:none}
   .sbox{margin-right:70px;padding:18px 10px 14px}
   .sline{font-size:20px}
   .grp::after{right:-24px;width:12px}
-  .grp-label{right:-72px;width:58px;font-size:14.5px}
+  .grp-label{right:-72px;width:56px;font-size:14.5px}
   .sbox-label{font-size:21px}
 }
 
@@ -348,7 +348,7 @@ body.viewonly .edit-only{display:none!important}
       </div>
     </div>
     <div class="acts">
-      <button class="chip" id="btnShare" title="친구에게 보낼 조회 전용 링크">🔗 공유 링크</button>
+      <button class="chip" id="btnShare" title="친구에게 보낼 조회 전용 링크 복사">🔗 공유 링크 복사</button>
       <button class="chip" id="btnInstall" hidden>📲 설치</button>
     </div>
     <div class="topline">
@@ -438,8 +438,8 @@ body.viewonly .edit-only{display:none!important}
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
-<script src="core.js?v=20261206c"></script>
-<script src="pwa.js?v=20261206c"></script>
-<script src="app.js?v=20261206c"></script>
+<script src="core.js?v=20261206d"></script>
+<script src="pwa.js?v=20261206d"></script>
+<script src="app.js?v=20261206d"></script>
 </body>
 </html>
