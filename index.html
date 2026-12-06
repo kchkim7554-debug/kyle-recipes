@@ -22,7 +22,7 @@
 <script>
 /* 설치 창(beforeinstallprompt)을 가장 먼저 잡아 둔다 — pwa.js 가 늦게 떠도 놓치지 않게 */
 window.__RC_BIP__ = null;
-window.RC_APP_VERSION = "20261206f";
+window.RC_APP_VERSION = "20261206g";
 window.addEventListener("beforeinstallprompt", function (e) {
   try { e.preventDefault(); } catch (err) {}
   window.__RC_BIP__ = e;
@@ -202,9 +202,9 @@ body.viewonly .fab{display:none}
   background:#fffdf3;padding:0 12px;font-family:var(--hand);font-size:23px;line-height:1;
   color:var(--hwred);white-space:nowrap;
 }
-.sline{font-family:var(--hand);font-size:22px;line-height:1.34;text-align:center;letter-spacing:.01em}
+.sline{font-family:var(--hand);font-size:22px;line-height:1.34;text-align:center;letter-spacing:.01em;margin:0}
 .sline .u{border-bottom:2px solid currentColor;padding-bottom:1px}
-.sline-note{font-family:var(--hand);font-size:17px;line-height:1.25;text-align:center}
+.sline-note{font-family:var(--hand);font-size:17px;line-height:1.25;text-align:center;margin:0}
 .sbox-notes{margin-bottom:4px}
 .grp{position:relative}
 .grp::after{
@@ -438,8 +438,8 @@ body.viewonly .edit-only{display:none!important}
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
-<script src="core.js?v=20261206f"></script>
-<script src="pwa.js?v=20261206f"></script>
-<script src="app.js?v=20261206f"></script>
+<script src="core.js?v=20261206g"></script>
+<script src="pwa.js?v=20261206g"></script>
+<script src="app.js?v=20261206g"></script>
 </body>
 </html>
