@@ -22,7 +22,7 @@
 <script>
 /* 설치 창(beforeinstallprompt)을 가장 먼저 잡아 둔다 — pwa.js 가 늦게 떠도 놓치지 않게 */
 window.__RC_BIP__ = null;
-window.RC_APP_VERSION = "20261207f";
+window.RC_APP_VERSION = "20261207g";
 window.addEventListener("beforeinstallprompt", function (e) {
   try { e.preventDefault(); } catch (err) {}
   window.__RC_BIP__ = e;
@@ -283,8 +283,26 @@ body.viewonly .fab{display:none}
   .sbox-label{font-size:21px}
 }
 
+/* 재료 쪽 보라색 연결선 — 원본의 1C=200㎖ 눈금 */
+.inggrp{position:relative;margin-right:78px}
+.inggrp::after{
+  content:"";position:absolute;right:-16px;top:8px;bottom:8px;width:14px;
+  border:2px solid var(--hwpurple);border-left:0;border-radius:0 6px 6px 0;
+}
+.inggrp .grp-label{
+  position:absolute;right:-58px;top:50%;transform:translateY(-50%);width:40px;
+  font-family:var(--hand);font-size:19px;line-height:1;color:var(--hwpurple);white-space:nowrap;text-align:left;
+}
+@media(max-width:520px){
+  .inggrp{margin-right:70px}
+  .inggrp::after{right:-14px;width:12px}
+  .inggrp .grp-label{right:-54px;width:38px;font-size:18px}
+}
+
 /* 만들기 */
 .step{margin:0 0 12px;position:relative}
+.step.cont{margin-top:-7px;margin-bottom:5px}
+.step.cont .stxt{padding-left:14px}
 .step .lead{font-family:var(--hand);font-size:23px;line-height:1.25;margin:0 0 1px}
 .step .stxt{font-family:var(--hand);font-size:23px;line-height:1.38;margin:0;white-space:pre-line;letter-spacing:.01em}
 .step .stxt .u,.step .stxt .pu{border-bottom:2px solid currentColor;padding-bottom:1px}
@@ -545,8 +563,8 @@ body.viewonly .edit-only{display:none!important}
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
-<script src="core.js?v=20261207f"></script>
-<script src="pwa.js?v=20261207f"></script>
-<script src="app.js?v=20261207f"></script>
+<script src="core.js?v=20261207g"></script>
+<script src="pwa.js?v=20261207g"></script>
+<script src="app.js?v=20261207g"></script>
 </body>
 </html>

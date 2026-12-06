@@ -191,22 +191,27 @@
   var seeding = false;
   function seed() {
     if (seeding || VIEW_ONLY || !S.db) return;
-    if (S.recipes[C.SEED_ID] && S.recipes[C.SEED_ID].original) return;
+    var todo = C.SEEDS.filter(function (s) { return !(S.recipes[s.id] && S.recipes[s.id].original); });
+    if (!todo.length) return;
     seeding = true;
     var ts = Date.now();
-    var doc = C.normDoc(C.HWANGTAE);
-    var base = PATH + "/recipes/" + C.SEED_ID;
-    fbSet(PATH + "/schema", 1).then(function () {
-      return fbSet(base + "/original", { doc: doc, at: ts, note: "최초 등록 원본 — 고칠 수 없음" });
-    }).then(function () {
-      return fbSet(base + "/current", { doc: doc, at: ts, by: "헵번" });
-    }).then(function () {
-      return fbSet(base + "/createdAt", ts);
-    }).then(function () {
-      return fbSet(base + "/updatedAt", ts);
-    }).then(function () {
+    var chain = fbSet(PATH + "/schema", 1);
+    todo.forEach(function (s) {
+      var doc = C.normDoc(s.doc);
+      var base = PATH + "/recipes/" + s.id;
+      chain = chain.then(function () {
+        return fbSet(base + "/original", { doc: doc, at: ts, note: "최초 등록 원본 — 고칠 수 없음" });
+      }).then(function () {
+        return fbSet(base + "/current", { doc: doc, at: ts, by: "헵번" });
+      }).then(function () {
+        return fbSet(base + "/createdAt", ts);
+      }).then(function () {
+        return fbSet(base + "/updatedAt", ts);
+      });
+    });
+    chain.then(function () {
       seeding = false;
-      toast("〈황태 장아찌〉 원본을 등록했습니다");
+      toast("헵번의 레시피 원본을 등록했습니다");
     });
   }
 
@@ -451,6 +456,21 @@
     return '<span class="' + ul + '">' + C.inlineHtml(text, s.pu) + "</span>";
   }
 
+  /* 재료 줄: 연속된 group=true 줄은 보라색 연결선으로 묶는다 (원본의 200㎖ 눈금) */
+  function itemsHtml(ing) {
+    var lines = ing.items || [], grp = ing.group || {};
+    var out = [], i = 0;
+    while (i < lines.length) {
+      if (lines[i].group) {
+        var run = [];
+        while (i < lines.length && lines[i].group) { run.push(lines[i]); i++; }
+        out.push('<div class="inggrp">' + run.map(function (x) { return lineHtml(x, "ing"); }).join("") +
+          (grp.label ? '<span class="grp-label">' + C.esc(grp.label) + "</span>" : "") + "</div>");
+      } else { out.push(lineHtml(lines[i], "ing")); i++; }
+    }
+    return out.join("");
+  }
+
   function seasoningHtml(box) {
     var out = [];
     var lines = box.lines || [];
@@ -473,17 +493,19 @@
   function stepsHtml(st) {
     return st.items.map(function (s) {
       var no = C.esc(s.no);
+      var prefix = s.no ? no + ". " : "";      /* 번호 없는 줄 = 앞 단계에 이어지는 줄 */
+      var cls = "step" + (s.no ? "" : " cont");
       if (s.lead) {
-        return '<div class="step">' +
-          '<p class="stxt c-' + s.color + '">' + no + ". " + C.esc(s.lead) + "</p>" +
+        return '<div class="' + cls + '">' +
+          '<p class="stxt c-' + s.color + '">' + prefix + C.esc(s.lead) + "</p>" +
           '<div class="bubble-row" style="padding-left:16px">' +
           (s.bubble ? '<span class="bubble">' + C.esc(s.bubble) + "</span>" : "") +
           '<p class="stxt c-' + s.color + '">' + stepText(s, s.text) + "</p></div>" +
           (s.note ? '<p class="note c-' + s.noteColor + '" style="padding-left:16px">' + C.esc(s.note) + "</p>" : "") +
           "</div>";
       }
-      return '<div class="step">' +
-        '<p class="stxt c-' + s.color + '">' + no + ". " + stepText(s, s.text) + "</p>" +
+      return '<div class="' + cls + '">' +
+        '<p class="stxt c-' + s.color + '">' + prefix + stepText(s, s.text) + "</p>" +
         (s.note ? '<p class="note c-' + s.noteColor + '">' + C.esc(s.note) + "</p>" : "") +
         "</div>";
     }).join("");
@@ -505,7 +527,7 @@
       '<div class="sheet2">' +
       '<div class="col-left"><div class="colhead-row"><h3 class="colhead">' + C.esc(ing.label) + "</h3>" +
       (d.leaf ? '<img class="leaf-deco" src="leaf.svg" alt="">' : "") + "</div>" +
-      ing.items.map(function (l) { return lineHtml(l, "ing"); }).join("") +
+      itemsHtml(ing) +
       '<div class="sbox-wrap">' + seasoningHtml(ing.box) + "</div></div>" +
       '<div class="col-right"><div class="colhead-row"><h3 class="colhead">' + C.esc(st.label) + "</h3></div>" +
       stepsHtml(st) +
@@ -513,7 +535,7 @@
       "</div></div></div>" +
       (d.samples.length ?
         '<div class="sec"><h3>📷 참고 사진 <span style="color:#8aa8a0;font-weight:700">' + d.samples.length + "장</span></h3>" +
-        '<p class="hint">인터넷에서 찾은 다른 집 황태 장아찌 사진입니다. 눌러서 크게 보세요.</p>' +
+        '<p class="hint">인터넷에서 찾은, 같은 요리를 실제로 만든 집들의 사진입니다. 눌러서 크게 보세요.</p>' +
         '<div class="gal" id="gal">' + d.samples.map(function (s, i) {
           return '<button data-i="' + i + '"><img src="' + C.esc(s.src) + '" alt="참고 사진 ' + (i + 1) + '" loading="lazy"></button>';
         }).join("") + "</div></div>" : "") +

@@ -41,6 +41,7 @@ var RC_CORE = (function () {
       ingredients: {
         label: "재료",
         items: [blankLine("1. ")],
+        group: { label: "", color: "pink", lineColor: "purple" },
         box: {
           label: "* 양념",
           labelColor: "red",
@@ -77,7 +78,8 @@ var RC_CORE = (function () {
   function normStep(s, i) {
     s = s || {};
     return {
-      no: str(s.no, String(i + 1)),
+      /* 빈 번호("")는 이어지는 줄 — 번호를 붙이지 않고 앞 단계에 붙여 보여 준다 */
+      no: s.no === "" ? "" : str(s.no, String(i + 1)),
       lead: str(s.lead),
       text: str(s.text),
       color: oneOf(s.color, COLORS, "ink"),
@@ -101,6 +103,11 @@ var RC_CORE = (function () {
       ingredients: {
         label: str(ing.label, "재료"),
         items: (Array.isArray(ing.items) ? ing.items : []).map(normLine),
+        group: {
+          label: str((ing.group || {}).label, ""),
+          color: oneOf((ing.group || {}).color, COLORS, "pink"),
+          lineColor: str((ing.group || {}).lineColor, "purple")
+        },
         box: {
           label: str(box.label, "* 양념"),
           labelColor: oneOf(box.labelColor, COLORS, "red"),
@@ -258,7 +265,86 @@ var RC_CORE = (function () {
     originalScan: "originals/hwangtae-jangajji.jpg"
   };
 
+  /* ---------- 시드: 〈다마리 간장〉 (2026-12-07 두 번째 원본) ---------- */
+  var DAMARI = {
+    v: 1,
+    title: "다마리 간장",
+    nation: "한식",
+    kind: "양념·소스",
+    by: "헵번",
+    leaf: true,
+    ingredients: {
+      label: "재료",
+      /* A) 의 1C 세 줄을 보라색 연결선으로 묶고 옆에 200 눈금 */
+      group: { label: "200", color: "pink", lineColor: "purple" },
+      items: [
+        { text: "A) 간장 2ℓ", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: false },
+        { text: "야채육수 1C", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: true },
+        { text: "설탕 800g", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: true },
+        { text: "미림 1C", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: true },
+        { text: "청주 1C", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: true },
+        { text: "B) 사과 1개", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: false },
+        { text: "레몬 1개", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: false }
+      ],
+      box: {
+        label: "* 야채육수", labelColor: "red",
+        lines: [
+          { text: "물 3C", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: false },
+          { text: "양파 1개", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: false },
+          { text: "당근 ⅓개", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: false },
+          { text: "셀러리 1대", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: false },
+          { text: "멸치 20마리", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: false },
+          { text: "건새우 20g", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: false },
+          { text: "건표고 4개", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: false },
+          { text: "건고추 5개", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: false },
+          { text: "다시마 10×10cm", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: false },
+          { text: "마늘 5쪽", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: false },
+          { text: "생강 1톨", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: false },
+          { text: "통후추 1T", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: false }
+        ],
+        group: { label: "", color: "pink", lineColor: "purple" }
+      }
+    },
+    steps: {
+      label: "만들기",
+      items: [
+        { no: "1", lead: "야채육수 : 재료를 작게 썰어", text: "→ 모두 냄비에 넣고", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", bubble: "" },
+        { no: "", lead: "", text: "→ 약불에 끓이다가 끓기 시작하면", color: "ink", underline: "none", pu: { text: "약불에", color: "red" }, note: "", noteColor: "pink", bubble: "" },
+        { no: "", lead: "", text: "→ 다시마는 건져 내고", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", bubble: "" },
+        { no: "", lead: "", text: "→ 육수가 1C이 될 때까지 끓인 후 체에 거른다", color: "ink", underline: "none", pu: { text: "1C이", color: "red" }, note: "", noteColor: "pink", bubble: "" },
+        { no: "2", lead: "", text: "A)를 냄비에 넣고", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", bubble: "" },
+        { no: "", lead: "", text: "→ 중불에 끓이다가", color: "ink", underline: "none", pu: { text: "중불에", color: "red" }, note: "", noteColor: "pink", bubble: "" },
+        { no: "", lead: "", text: "(설탕이 녹을 정도로)", color: "green", underline: "none", pu: null, note: "", noteColor: "pink", bubble: "" },
+        { no: "", lead: "", text: "→ 불을 끄고", color: "ink", underline: "none", pu: { text: "불을 끄고", color: "red" }, note: "", noteColor: "pink", bubble: "" },
+        { no: "", lead: "", text: "→ 슬라이스한 사과와 레몬을 넣고", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", bubble: "" },
+        { no: "", lead: "", text: "→ 뚜껑 덮어 24시간 숙성시킨다 *", color: "ink", underline: "none", pu: { text: "24시간 숙성시킨다", color: "red" }, note: "", noteColor: "pink", bubble: "" },
+        { no: "", lead: "", text: "or) A) + B) — 함께 끓여도 된다", color: "green", underline: "none", pu: null, note: "", noteColor: "pink", bubble: "" }
+      ],
+      tips: [
+        "1C = 200㎖ 기준입니다 (원본에 표시된 눈금)"
+      ]
+    },
+    samples: [
+      { src: "samples/damari-01.jpg", credit: "만개의레시피 #6938517 이정현 만능간장", source: "https://www.10000recipe.com/recipe/6938517" },
+      { src: "samples/damari-02.jpg", credit: "만개의레시피 #6876694 다마리간장/맛간장", source: "https://www.10000recipe.com/recipe/6876694" },
+      { src: "samples/damari-03.jpg", credit: "만개의레시피 #6861287 맛간장 만들기 쉬워요", source: "https://www.10000recipe.com/recipe/6861287" },
+      { src: "samples/damari-04.jpg", credit: "만개의레시피 #6837754 베이스로 좋은 맛간장 만들기", source: "https://www.10000recipe.com/recipe/6837754" },
+      { src: "samples/damari-05.jpg", credit: "만개의레시피 #7009260 알토란 맛간장 빅마마 레시피", source: "https://www.10000recipe.com/recipe/7009260" },
+      { src: "samples/damari-06.jpg", credit: "만개의레시피 #6939116 모든 요리가 맛있어지는 마법의 맛간장 만들기", source: "https://www.10000recipe.com/recipe/6939116" },
+      { src: "samples/damari-07.jpg", credit: "만개의레시피 #6984779 김진옥요리가좋다 만능맛간장", source: "https://www.10000recipe.com/recipe/6984779" },
+      { src: "samples/damari-08.jpg", credit: "만개의레시피 #7053597 맛간장 만들기(or 다마리간장)", source: "https://www.10000recipe.com/recipe/7053597" },
+      { src: "samples/damari-09.jpg", credit: "만개의레시피 #6854552 저염 맛간장 만들기", source: "https://www.10000recipe.com/recipe/6854552" },
+      { src: "samples/damari-10.jpg", credit: "만개의레시피 #7026650 맛간장 만드는법", source: "https://www.10000recipe.com/recipe/7026650" }
+    ],
+    originalScan: "originals/damari-ganjang.jpg"
+  };
+
   var SEED_ID = "hwangtae-jangajji";
+  var DAMARI_ID = "damari-ganjang";
+  var SEEDS = [
+    { id: "hwangtae-jangajji", doc: HWANGTAE },
+    { id: "damari-ganjang", doc: DAMARI }
+  ];
 
   /* =====================================================================
      오늘의 추천 — 날씨·계절·시간대·종류·키워드·조회수 가중치
@@ -469,7 +555,8 @@ var RC_CORE = (function () {
     groupRuns: groupRuns, fmtTime: fmtTime, histKey: histKey,
     seasonOf: seasonOf, bandOf: bandOf, skyLabel: skyLabel, moodOf: moodOf,
     recommend: recommend, scoreDoc: scoreDoc, hash01: hash01,
-    summary: summary, HWANGTAE: HWANGTAE, SEED_ID: SEED_ID
+    summary: summary, HWANGTAE: HWANGTAE, SEED_ID: SEED_ID,
+    DAMARI: DAMARI, DAMARI_ID: DAMARI_ID, SEEDS: SEEDS
   };
 })();
 if (typeof window !== "undefined") window.RC_CORE = RC_CORE;
