@@ -1088,12 +1088,12 @@ var RC_CORE = (function () {
     "label": "재료",
     "items": [
       {
-        "text": "1. 가지 (가능한) 2개",
+        "text": "1. 가지 (가는것) 2개",
         "color": "ink",
         "underline": "none",
         "pu": null,
         "pu2": null,
-        "note": "아) 쭈죽!니 · 아열대",
+        "note": "예) 쥬키니 · 애호박",
         "noteColor": "green",
         "group": false
       },
