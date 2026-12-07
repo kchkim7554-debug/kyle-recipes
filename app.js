@@ -1337,6 +1337,8 @@
   /* ================= 시작 ================= */
   function boot() {
     document.body.classList.toggle("viewonly", VIEW_ONLY);
+    /* 목록 카드 배치 비교용 — 주소에 ?list=b 를 붙이면 2열 카드(B안)로 보인다 */
+    if (/[?&]list=b(?:&|$)/.test(location.search)) document.body.classList.add("list-b");
     $("subline").textContent = VIEW_ONLY ? "친구에게 공유된 조회 전용 화면" : "손글씨 레시피 보물함";
     renderFilters();
     bindEditor();
