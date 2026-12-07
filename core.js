@@ -1113,7 +1113,7 @@ var RC_CORE = (function () {
         "underline": "none",
         "pu": null,
         "pu2": null,
-        "note": "아) 파마산 치즈가루",
+        "note": "예) 파마산 치즈가루",
         "noteColor": "green",
         "group": false
       },
@@ -1227,8 +1227,8 @@ var RC_CORE = (function () {
         "underline": "none",
         "pu": null,
         "pu2": null,
-        "note": "",
-        "noteColor": "pink",
+        "note": "(예) 파마산 치즈가루",
+        "noteColor": "green",
         "bubble": ""
       },
       {
