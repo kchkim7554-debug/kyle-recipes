@@ -2184,6 +2184,11 @@ var RC_CORE = (function () {
   },
   "samples": [
     {
+      "src": "photos/beef-steak.jpg?v=20261207n",
+      "credit": "카일 님이 올린 실제 완성 사진 (2026.12.07)",
+      "source": ""
+    },
+    {
       "src": "samples/beefsteak-00.jpg?v=20261207n",
       "credit": "만개의레시피 #4419089 · cookking 「집에서 근사하게 즐기는 비프스테이크」",
       "source": "https://www.10000recipe.com/recipe/4419089"
@@ -2739,6 +2744,11 @@ var RC_CORE = (function () {
     "tips": []
   },
   "samples": [
+    {
+      "src": "photos/galic-steak.jpg?v=20261207n",
+      "credit": "카일 님이 올린 실제 완성 사진 (2026.12.07)",
+      "source": ""
+    },
     {
       "src": "samples/galicsteak-00.jpg?v=20261207n",
       "credit": "만개의레시피 #6836908 · 아내의식탁 「갈릭스테이크」",
