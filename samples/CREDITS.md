@@ -200,7 +200,8 @@ yukjeon-01.jpg 는 목록 카드의 대표 사진으로 씁니다.
 | 스테이크 | steak-00 (인터넷) | steak-00·01·02·03 (4장) |
 | 야채구이 | photos/yachae-gui (카일 촬영) | + yachaegui-00·01·02 (4장) |
 | 갈릭소스 해산물 버터구이 | photos/garlic-seafood (카일 촬영) | + seafoodbutter-00·01·02 (4장) |
-| 갈비탕 | photos/galbitang-1 (카일 촬영) | + photos/galbitang-2, galbitang-00·01·02 (5장) |
+| 갈비탕 1 | photos/galbitang-1 (카일 촬영) | + photos/galbitang-2, galbitang-00·01·02 (5장) |
+| 갈비탕 2 (2026-12-07 v2026.12.07w 추가) | photos/galbitang-2 (카일 촬영) | + photos/galbitang-1, galbitang-04·03 (4장) |
 | 감바스 | photos/gambas (카일 촬영) | + gambas-00·01·02 (4장) |
 
 | 파일 | 출처 |
@@ -222,8 +223,10 @@ yukjeon-01.jpg 는 목록 카드의 대표 사진으로 씁니다.
 | galbitang-00.jpg | 만개의레시피 #6861803 「집에서 푸~욱 갈비탕 끓이는법」 <https://www.10000recipe.com/recipe/6861803> |
 | galbitang-01.jpg | 만개의레시피 #6972663 「갈비탕 고기는 야들야들 기름기 없이」 <https://www.10000recipe.com/recipe/6972663> |
 | galbitang-02.jpg | 만개의레시피 #6835872 「백주부 갈비탕」 <https://www.10000recipe.com/recipe/6835872> |
+| galbitang-03.jpg | 만개의레시피 #6874823 「깊은맛 시원한 갈비탕 끓이는법」 <https://www.10000recipe.com/recipe/6874823> |
+| galbitang-04.jpg | 만개의레시피 #6880717 「맑은 갈비탕 만들기」 <https://www.10000recipe.com/recipe/6880717> |
 | gambas-00.jpg | 만개의레시피 #6920327 「스페인 새우요리 감바스 만들기」 <https://www.10000recipe.com/recipe/6920327> |
 | gambas-01.jpg | 만개의레시피 #6944643 「간단하게 뚝딱 만드는 감바스」 <https://www.10000recipe.com/recipe/6944643> |
 | gambas-02.jpg | 만개의레시피 #6884805 「감바스 알 아히요 만들기」 <https://www.10000recipe.com/recipe/6884805> |
 
-원본 스캔: `originals/mneul-chip.jpg` · `steak.jpg` · `yachae-gui.jpg` · `galic-seafood.jpg` · `galbitang.jpg`(정리본) · `galbitang-2.jpg`(같은 요리 다른 장) · `gambas.jpg`
+원본 스캔: `originals/mneul-chip.jpg` · `steak.jpg` · `yachae-gui.jpg` · `galic-seafood.jpg` · `galbitang.jpg`(〈갈비탕 1〉) · `galbitang-2.jpg`(〈갈비탕 2〉) · `gambas.jpg`

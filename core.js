@@ -2846,8 +2846,8 @@ var RC_CORE = (function () {
       group: { label: "", color: "pink", lineColor: "purple" },
       items: [
         { text: "마늘", color: "ink", underline: "none", pu: { text: "마늘", color: "green" }, note: "슬라이서로 얇게 — 분량은 원본에 없음", noteColor: "pink" },
-        { text: "기름 (140~150도)", color: "ink", underline: "none", pu: null, note: "작은 냄비에 3~4 정도", noteColor: "pink" },
-        { text: "파마잔 치즈", color: "ink", underline: "none", pu: null, note: "또는 오븐으로 간한다", noteColor: "pink" }
+        { text: "기름 (140~150도)", color: "ink", underline: "none", pu: null, note: "작은 냄비에 ⅓~½ 정도", noteColor: "pink" },
+        { text: "파마잔 치즈", color: "ink", underline: "none", pu: null, note: "또는 소금으로 간한다", noteColor: "pink" }
       ],
       box: { show: false, label: "* 양념", labelColor: "red", lines: [], group: { label: "", color: "pink", lineColor: "purple" } }
     },
@@ -2858,17 +2858,17 @@ var RC_CORE = (function () {
         { no: "", text: "→ 뚜껑 잘 끼고 슬라이서로 밀기", color: "green", underline: "none", pu: null, note: "", bubble: "" },
         { no: "", text: "— 일정한 두께로 썰어야 고르게 튀겨진다", color: "pink", underline: "none", pu: { text: "일정한 두께로", color: "pink" }, note: "", bubble: "" },
         { no: "", text: "→ 냉수에 1시간 이상 담가 두었다가", color: "ink", underline: "none", pu: { text: "1시간 이상", color: "red" }, note: "", bubble: "" },
-        { no: "", text: "체에 건져 물기를 빼다", color: "ink", underline: "none", pu: null, note: "종이에 1~2번 물을 갈아가며", noteColor: "pink", bubble: "" },
+        { no: "", text: "체에 건져 물기를 빼다", color: "ink", underline: "none", pu: null, note: "중간에 1~2번 물을 갈아가며", noteColor: "pink", bubble: "" },
         { no: "2", text: "140~150도의 낮은 온도의 기름에\n적당량의 마늘을 넣고 튀기다가 거품이 없어질 때까지\n기다렸다가 저어가며 튀긴다", color: "ink", underline: "none", pu: { text: "기다렸다가 저어가며", color: "green" }, note: "", bubble: "" },
-        { no: "", text: "→ 연한 갈색이 나면 건져서 식힌다", color: "pink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "→ 옅은 갈색이 나면 건져서 식힌다", color: "pink", underline: "none", pu: null, note: "", bubble: "" },
         { no: "", text: "키친타올에 올려 기름기 제거", color: "pink", underline: "none", pu: null, note: "", bubble: "" },
-        { no: "", text: "(작은 냄비에 기름 3~4 정도 채운 후\n중불에 기름을 달구다가 살짝 갈색이 생기면\n약불로 줄여 3~4번에 나눠 튀긴다)", color: "ink", underline: "none", pu: { text: "중불에", color: "red" }, pu2: { text: "약불로", color: "red" }, note: "", bubble: "" },
-        { no: "3", text: "파마잔 치즈나 오븐으로 간한다", color: "ink", underline: "none", pu: null, note: "", bubble: "" }
+        { no: "", text: "(작은 냄비에 기름 ⅓~½ 정도 채운 후\n중불에 기름을 달구다가 살짝 갈색이 생기면\n약불로 줄여 3~4번에 나눠 튀긴다)", color: "ink", underline: "none", pu: { text: "중불에", color: "red" }, pu2: { text: "약불로", color: "red" }, note: "", bubble: "" },
+        { no: "3", text: "파마잔 치즈나 소금으로 간한다", color: "ink", underline: "none", pu: null, note: "", bubble: "" }
       ],
       tips: [
         { text: "샐러 완전 밀봉 후 냉동보관", color: "green", pu: { text: "완전 밀봉", color: "pink" }, pu2: null },
         { text: "제습제 넣어 지퍼백에 보관", color: "pink", pu: null, pu2: null },
-        { text: "스테이크, 와이언주·토마토 파스타, 우동가 들어가는 샐러드 위에 토핑!", color: "green", pu: null, pu2: null }
+        { text: "스테이크, 와인안주·토마토 파스타, 육류가 들어가는 샐러드 위에 토핑!", color: "green", pu: null, pu2: null }
       ]
     },
     samples: [
@@ -2898,7 +2898,7 @@ var RC_CORE = (function () {
       label: "만들기",
       items: [
         { no: "1", text: "소고기: 키친타올로 핏물제거 후 냉장보관", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
-        { no: "", text: "→ 얇은 고기는 키친타올에 싸 후 밀봉해 냉동보관", color: "ink", underline: "none", pu: { text: "밀봉해 냉동보관", color: "pink" }, note: "사용시 냉장해동", noteColor: "pink", bubble: "" },
+        { no: "", text: "→ 남은 고기는 키친타올에 싼 후 밀봉해 냉동보관", color: "ink", underline: "none", pu: { text: "밀봉해 냉동보관", color: "pink" }, note: "사용시 냉장해동", noteColor: "pink", bubble: "" },
         { no: "2", text: "상온 온도에서 굽기", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
         { no: "", text: "→ 여름: 1시간  겨울: 2시간 정도 미리 상온에 꺼내 놓는다", color: "ink", underline: "green", pu: null, note: "냉장온도로 구우면 겉은 타고 속은 안익는다", noteColor: "green", bubble: "" },
         { no: "", text: "— 허브류·레드와인·오일 순으로 마리네이드 한다", color: "ink", underline: "none", pu: null, note: "소금은 반드시 굽기 전에 뿌린다", noteColor: "green", bubble: "" },
@@ -2941,7 +2941,7 @@ var RC_CORE = (function () {
       items: [
         { no: "1", text: "주키니 · 단호박 · 새송이: 모양대로 0.8cm 두께로 썰고", color: "ink", underline: "none", pu: { text: "0.8cm", color: "pink" }, note: "", bubble: "" },
         { no: "", text: "파프리카: 큼직하게 썰다", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
-        { no: "", text: "아스파라거스: 밑동의 껍질을 벗기고 2~3등분 한다", color: "ink", underline: "none", pu: { text: "2~3등분", color: "pink" }, note: "밑동 제거 · 1/3은 필러로 껍질 제거", noteColor: "pink", bubble: "" },
+        { no: "", text: "아스파라거스: 밑동의 껍질을 벗기고 2~3등분 한다", color: "ink", underline: "none", pu: { text: "2~3등분", color: "pink" }, note: "¼ 밑둥 제거 · ⅓은 필러로 껍질 제거", noteColor: "pink", bubble: "" },
         { no: "2", text: "달군 그릴 팬에 오일을 살짝 바르고", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
         { no: "", text: "→ 센불에 야채를 굽는다", color: "ink", underline: "none", pu: { text: "센불에", color: "red" }, note: "겉면만 그을리게 굽기", noteColor: "green", bubble: "" },
         { no: "", text: "→ 소금 · 후추로 간하다", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
@@ -2968,9 +2968,9 @@ var RC_CORE = (function () {
       items: [
         { text: "1. 버터 2T", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
         { text: "전복 2~3마리", color: "ink", underline: "none", pu: { text: "전복", color: "green" }, note: "", bubble: "" },
-        { text: "(예) 붕어 · 가리비", color: "green", underline: "none", pu: null, note: "", bubble: "" },
+        { text: "(예) 문어 · 가리비", color: "green", underline: "none", pu: null, note: "", bubble: "" },
         { text: "새우 6~8마리", color: "ink", underline: "none", pu: { text: "새우", color: "pink" }, note: "", bubble: "" },
-        { text: "꽃소스로 씨간 3~4개", color: "pink", underline: "none", pu: null, note: "판독 불확실", noteColor: "pink", bubble: "" },
+        { text: "코스트코 21~25 size", color: "pink", underline: "none", pu: null, note: "", bubble: "" },
         { text: "오징어 1마리", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
         { text: "a) 소금", color: "ink", underline: "none", pu: { text: "a)", color: "red" }, note: "", group: true, bubble: "" },
         { text: "후추", color: "ink", underline: "none", pu: null, note: "", group: true, bubble: "" },
@@ -3015,7 +3015,7 @@ var RC_CORE = (function () {
 
   /* ---- 갈비탕 (손글씨 2장 중 정리본을 원본으로) ---- */
   var GALBITANG = {
-    v: 1, title: "갈비탕", head: { text: "", color: "green" },
+    v: 1, title: "갈비탕 1", head: { text: "", color: "green" },
     nation: "한식", kind: "국·찌개", by: "헵번", leaf: true,
     ingredients: {
       label: "재료",
@@ -3050,7 +3050,7 @@ var RC_CORE = (function () {
         { no: "3", text: "냄비에 물과 a)를 넣고 끓으면", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
         { no: "", text: "→ 다시마는 건져 내고 갈비와 잡뼈를 넣고", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
         { no: "", text: "중불에 1시간 끓인다", color: "ink", underline: "none", pu: { text: "중불에", color: "red" }, pu2: { text: "1시간", color: "red" }, note: "", bubble: "" },
-        { no: "", text: "→ 중간에 무는 미리 건져다 30분 지나면", color: "ink", underline: "none", pu: { text: "건져다", color: "pink" }, note: "", bubble: "" },
+        { no: "", text: "→ 중간에 무는 미리 건진다", color: "ink", underline: "none", pu: { text: "건진다", color: "pink" }, note: "30분 지나면", noteColor: "pink", bubble: "" },
         { no: "4", text: "갈비는 따로 건져 기름기를 제거하고 무는 나박 썰고 육수는 면보에 거른다", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
         { no: "", text: "냉장고에 두어 기름기 걷어낸다", color: "pink", underline: "none", pu: null, note: "", bubble: "" },
         { no: "5", text: "냄비에 육수와 청장 · 소금 · 무 · 갈비를 넣고 한소끔 끓인다", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
@@ -3072,9 +3072,78 @@ var RC_CORE = (function () {
     originalScan: "originals/galbitang.jpg"
   };
 
+  /* ---- 갈비탕 2 (같은 요리 다른 장 — 2026-12-07 사용자가 1·2로 나눠 달라고 해 분리) ---- */
+  var GALBITANG_2 = {
+    v: 1, title: "갈비탕 2", head: { text: "", color: "green" },
+    nation: "한식", kind: "국·찌개", by: "헵번", leaf: true,
+    ingredients: {
+      label: "재료",
+      group: { label: "", color: "pink", lineColor: "purple" },
+      items: [
+        { text: "1. 갈비 1.2kg", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { text: "물 4리터", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { text: "a) 무 400g", color: "ink", underline: "none", pu: { text: "a)", color: "red" }, note: "", group: true, bubble: "" },
+        { text: "대파 뿌리 6개", color: "ink", underline: "green", pu: null, note: "", group: true, bubble: "" },
+        { text: "(예) 대파 흰부분 그대로", color: "green", underline: "none", pu: null, note: "", group: true, bubble: "" },
+        { text: "양파 100g", color: "ink", underline: "none", pu: null, note: "", group: true, bubble: "" },
+        { text: "마늘 40g", color: "ink", underline: "none", pu: null, note: "", group: true, bubble: "" },
+        { text: "생강 20g", color: "ink", underline: "none", pu: null, note: "", group: true, bubble: "" },
+        { text: "통후추 40알", color: "ink", underline: "none", pu: null, note: "", group: true, bubble: "" },
+        { text: "2. 다시마 5장", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { text: "b) 추간장", color: "ink", underline: "none", pu: { text: "b)", color: "red" }, note: "", group: true, bubble: "" },
+        { text: "소금", color: "ink", underline: "none", pu: null, note: "", group: true, bubble: "" },
+        { text: "다진마늘", color: "ink", underline: "none", pu: null, note: "", group: true, bubble: "" },
+        { text: "후추", color: "ink", underline: "none", pu: null, note: "약간씩", noteColor: "ink", group: true, bubble: "" },
+        { text: "c) 당면 200g", color: "ink", underline: "none", pu: { text: "c)", color: "red" }, note: "", bubble: "" },
+        { text: "대파 1대", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { text: "청 · 홍고추 1~2개", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { text: "대추 1~2알", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { text: "3. 달걀 3개", color: "ink", underline: "none", pu: null, note: "", bubble: "" }
+      ],
+      box: { show: false, label: "* 양념", labelColor: "red", lines: [], group: { label: "", color: "pink", lineColor: "purple" } }
+    },
+    steps: {
+      label: "만들기",
+      items: [
+        { no: "1", text: "갈비 : 기름기 떼어내고", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "찬물에 담궈 4시간 충분히 핏물 빼기", color: "ink", underline: "green", pu: null, note: "", bubble: "" },
+        { no: "", text: "(중간중간 물 갈아가며 빼주면\n   2시간 정도면 된다)", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "2", text: "우선 고기가 잠길 정도의 물을 붓고 끓여주고", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "센불에서 후루룩 한번 끓여내고", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "팔팔 끓으면 체에 밭쳐 고기 씻고", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "물 버린 후 갈비와 냄비 씻고", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "3", text: "다시 새로 고기양 대비 물 3.5배 붓는다", color: "ink", underline: "none", pu: { text: "3.5배", color: "pink" }, note: "1.5배", noteColor: "pink", bubble: "" },
+        { no: "", text: "→ 센불에서 끓이다", color: "ink", underline: "none", pu: { text: "센불에서", color: "green" }, note: "", bubble: "" },
+        { no: "", text: "(불순물 건어내기)", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "팔팔 끓어 오르면 중약불로 줄여", color: "ink", underline: "none", pu: { text: "중약불로 줄여", color: "green" }, note: "", bubble: "" },
+        { no: "", text: "1시간 정도 푹 끓여 준다", color: "ink", underline: "none", pu: { text: "1시간 정도", color: "green" }, note: "", bubble: "" },
+        { no: "", text: "(→ 중약불로 줄일 때 a) 넣어 끓이기)", color: "ink", underline: "none", pu: { text: "a)", color: "red" }, note: "", bubble: "" },
+        { no: "", text: "더 이상 불순물이 안올라오고\n국물이 깨끗할 때 a) 넣기", color: "pink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "4", text: "고기가 부드부드 해지면 체에 받쳐", color: "ink", underline: "none", pu: { text: "부드부드", color: "pink" }, note: "", bubble: "" },
+        { no: "", text: "고기가 분리될 정도", color: "pink", underline: "pink", pu: null, note: "", bubble: "" },
+        { no: "", text: "고기와 국물 분리하고 (건더기 국물짜기)", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "→ 국물은 찬곳에서 식힌후", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "위에 굳은 기름 걷어내기", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "5", text: "기름 걷어낸 국물에 다시 갈비고기 담고", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "다시마 넣어 한소끔 끓이고", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "6", text: "b) 넣어 간한 후 c) 넣고 후루룩 한소끔 끓여 달걀지단 곁들여 상에 내기", color: "ink", underline: "none", pu: { text: "b)", color: "red" }, pu2: { text: "c)", color: "red" }, note: "", bubble: "" }
+      ],
+      tips: [
+        { text: "→ 갈비맛 좋은 풍성한 갈비탕 끓이려면 이때 새우 · 전복 · 문어 등 해물 넣어주기", color: "ink", pu: null, pu2: null }
+      ]
+    },
+    samples: [
+      { src: "photos/galbitang-2.jpg" + SRC_V, credit: "카일 님이 2026-12-07 MYBOX에 올린 실제 사진 (갈비탕)", source: "" },
+      { src: "photos/galbitang-1.jpg" + SRC_V, credit: "카일 님이 2026-12-07 MYBOX에 올린 실제 사진 (갈비탕)", source: "" },
+      { src: "samples/galbitang-04.jpg" + SRC_V, credit: "만개의레시피 #6880717 「맑은 갈비탕 만들기」", source: "https://www.10000recipe.com/recipe/6880717" },
+      { src: "samples/galbitang-03.jpg" + SRC_V, credit: "만개의레시피 #6874823 「깊은맛 시원한 갈비탕 끓이는법」", source: "https://www.10000recipe.com/recipe/6874823" }
+    ],
+    originalScan: "originals/galbitang-2.jpg"
+  };
+
   /* ---- 감바스 ---- */
   var GAMBAS = {
-    v: 1, title: "감바스", head: { text: "자사 손맛주!", color: "green" },
+    v: 1, title: "감바스", head: { text: "—— 식사·술안주!", color: "green" },
     nation: "양식", kind: "메인요리", by: "헵번", leaf: true,
     ingredients: {
       label: "재료",
@@ -3171,6 +3240,7 @@ var RC_CORE = (function () {
     { id: "yachae-gui", doc: YACHAE_GUI },
     { id: "galic-seafood", doc: GARLIC_SEAFOOD },
     { id: "galbitang", doc: GALBITANG },
+    { id: "galbitang-2", doc: GALBITANG_2 },
     { id: "gambas", doc: GAMBAS }
   ];
   /* 기존 9건은 참고 사진을 4~5장으로 줄인다 (사용자가 찍은 실제 사진은 맨 앞 그대로) */
