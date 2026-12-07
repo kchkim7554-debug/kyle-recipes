@@ -217,6 +217,8 @@
 
   /* ================= 화면 전환 ================= */
   function showView(name) {
+    /* 목록을 떠날 때 보던 위치를 기억했다가 돌아오면 그 자리로 */
+    if (S.view === "list" && name !== "list") LIST_Y = window.pageYOffset || document.documentElement.scrollTop || 0;
     S.view = name;
     $("viewList").hidden = name !== "list";
     $("viewDetail").hidden = name !== "detail";
@@ -224,8 +226,9 @@
     $("viewHistory").hidden = name !== "history";
     $("fabNew").hidden = VIEW_ONLY || name !== "list";
     document.body.classList.toggle("viewonly", VIEW_ONLY);
-    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    if (name !== "list") window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
   }
+  var LIST_Y = 0;
 
   function parseHash() {
     var h = (location.hash || "").replace(/^#\/?/, "");
@@ -246,7 +249,12 @@
     if (VIEW_ONLY && (r.view === "edit" || r.view === "history")) {
       go("#/r/" + encodeURIComponent(r.id)); return;
     }
-    if (r.view === "list") { S.curId = null; showView("list"); renderList(); return; }
+    if (r.view === "list") {
+      var back = S.view !== "list" && LIST_Y > 0;
+      S.curId = null; showView("list"); renderList();
+      if (back) requestAnimationFrame(function () { window.scrollTo(0, LIST_Y); });
+      return;
+    }
     var node = getRecipe(r.id);
     if (!node) {
       if (!S.loaded) { S.curId = r.id; return; }
@@ -573,16 +581,20 @@
           return '<button class="relchip" data-rel="' + C.esc(x.id) + '"><b>〈 ' + C.esc(x.doc.title) + " 〉</b><span>" + C.esc(x.doc.kind) + " · " + C.esc(x.why) + "</span></button>";
         }).join("") + "</div></div>" : "") +
       (d.samples.length ?
-        '<div class="sec"><h3>📷 참고 사진 <span style="color:#8aa8a0;font-weight:700">' + d.samples.length + "장</span></h3>" +
+        '<div class="sec"><h3>📷 참고 사진 <span class="cnt">' + d.samples.length + "장</span></h3>" +
         '<p class="hint">인터넷에서 찾은 참고 사진입니다. 눌러서 크게 보세요.</p>' +
-        '<div class="gal" id="gal">' + d.samples.map(function (s, i) {
-          return '<button data-i="' + i + '"><img src="' + C.esc(s.src) + '" alt="참고 사진 ' + (i + 1) + '" loading="lazy"></button>';
-        }).join("") + "</div></div>" : "") +
+        '<div class="gal' + (d.samples.length > 3 ? " folded" : "") + '" id="gal">' + d.samples.map(function (s, i) {
+          return '<button class="' + (i >= 3 ? "extra" : "") + '" data-i="' + i + '"><img src="' + C.esc(s.src) + '" alt="참고 사진 ' + (i + 1) + '" loading="lazy"></button>';
+        }).join("") + "</div>" +
+        (d.samples.length > 3 ? '<button type="button" class="gmore" id="galMore" aria-expanded="false">사진 더 보기 <b>' + d.samples.length + "장</b></button>" : "") +
+        "</div>" : "") +
       (d.originalScan ?
-        '<div class="sec"><h3>🖋 원본 스캔</h3><div class="orig">' +
+        '<div class="sec scansec"><h3>🖋 원본 스캔 <span class="cnt">손글씨</span></h3>' +
+        '<p class="hint">헵번이 직접 쓴 원본입니다. 눌러서 크게 볼 수 있어요.</p>' +
+        '<button type="button" class="scanbox" id="btnScan" aria-label="원본 스캔 크게 보기">' +
         '<img src="' + C.esc(d.originalScan) + '" alt="원본 손글씨 스캔">' +
-        '<div class="t"><b>헵번이 직접 쓴 원본</b>등록할 때 찍은 사진 그대로입니다. 수정해도 이 사진은 남습니다.<br>' +
-        '<button class="btnline" id="btnScan">원본 스캔 크게 보기</button></div></div></div>' : "") +
+        '<span class="scanzoom">🔍 크게 보기</span></button>' +
+        '<p class="scannote">등록할 때 찍은 사진 그대로입니다. 수정해도 이 사진은 남습니다.</p></div>' : "") +
       '<p class="msg">' + (S.demo ? "오프라인 예시 화면입니다." : (VIEW_ONLY ? "헵번이 친구에게 열어 준 조회 전용 화면입니다. 고칠 수 없습니다." : "같은 링크를 연 사람과 실시간으로 같은 내용을 봅니다.")) + "</p>";
 
     Array.prototype.forEach.call(body.querySelectorAll(".relchip"), function (b) {
@@ -596,6 +608,22 @@
           openLb(d.samples.map(function (s, k) { return { src: s.src, caption: s.credit + " · 참고 사진 " + (k + 1) }; }), i);
         };
       });
+    }
+    /* 참고 사진 접기/펴기 — 처음엔 3장만 */
+    var gm = $("galMore");
+    if (gm && gal) {
+      gm.onclick = function () {
+        var folded = gal.classList.toggle("folded");
+        gm.setAttribute("aria-expanded", folded ? "false" : "true");
+        gm.innerHTML = folded
+          ? "사진 더 보기 <b>" + d.samples.length + "장</b>"
+          : "사진 접기";
+        if (!folded) {
+          /* 펼치면 첫 추가 사진이 보이도록 살짝 내린다 */
+          var first = gal.querySelector("button.extra");
+          if (first) first.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+      };
     }
     var bs = $("btnScan");
     if (bs) bs.onclick = function () { openLb([{ src: d.originalScan, caption: "헵번 손글씨 원본 스캔" }], 0); };
@@ -731,6 +759,8 @@
     $("lbCount").textContent = multi ? (S.lb.i + 1) + " / " + n : "";
     $("lbPrev").hidden = !multi;
     $("lbNext").hidden = !multi;
+    var nav = $("lbNav");
+    if (nav) nav.hidden = !multi;
     Array.prototype.forEach.call(document.querySelectorAll(".lb-tap"), function (el) { el.hidden = !multi; });
     $("lbHint").textContent = multi
       ? "두 손가락으로 확대 · 두 번 탭 확대 · 확대 중엔 끌어서 이동 · 양옆을 눌러 넘기기"
@@ -1322,12 +1352,30 @@
     };
     $("btnHistory").onclick = function () { if (S.curId) go("#/r/" + encodeURIComponent(S.curId) + "/history"); };
     $("btnFav").onclick = function () { if (S.curId) toggleFav(S.curId); };
+    /* 추천 카드·즐겨찾기 칩·목록 카드 — 어느 부분을 눌러도 그 레시피로 간다 */
+    $("recBox").addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a,button")) return;   /* 안쪽 링크·버튼은 그대로 */
+      if (S.rec && S.rec.main) go("#/r/" + encodeURIComponent(S.rec.main.id));
+    });
+    $("favBox").addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a,button")) return;
+      var chip = e.target.closest ? e.target.closest(".favchip") : null;
+      var href = chip && chip.getAttribute("href");
+      if (href) go(href);
+    });
     $("grid").addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest("[data-star]") : null;
-      if (!b) return;
-      e.preventDefault();
-      e.stopPropagation();
-      toggleFav(b.getAttribute("data-star"));
+      if (b) {
+        /* 카드 위에 겹친 하트는 이동하지 않고 토글만 */
+        e.preventDefault();
+        e.stopPropagation();
+        toggleFav(b.getAttribute("data-star"));
+        return;
+      }
+      if (e.target.closest && e.target.closest("a")) return;   /* 카드 링크는 원래대로 */
+      var card = e.target.closest ? e.target.closest(".card") : null;
+      var id = card && card.getAttribute("data-id");
+      if (id) go("#/r/" + encodeURIComponent(id));
     });
     $("btnRestore").onclick = function () { if (S.curId) restoreOriginal(S.curId); };
     $("btnDelete").onclick = deleteCurrent;
