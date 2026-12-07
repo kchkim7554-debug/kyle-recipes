@@ -161,6 +161,26 @@ var RC_CORE = (function () {
     d.steps.tips.forEach(function (t) { out.push(t.text); });
     return out.join(" ").toLowerCase();
   }
+  /* 사이시옷 흡수 — "고추"로 "고춧가루", "잣"으로 "잣가루", "깨"로 "깻잎"이 걸리게.
+     한글 음절의 받침 ㅅ을, 바로 뒤가 또 한글 음절일 때만 떼어 낸다 (고춧가루→고추가루). */
+  var SIOT_JONG = 19;
+  function stripSiot(s) {
+    s = String(s == null ? "" : s);
+    var out = "", i, c, next, idx;
+    for (i = 0; i < s.length; i++) {
+      c = s.charCodeAt(i);
+      next = s.charCodeAt(i + 1);
+      if (c >= 0xAC00 && c <= 0xD7A3) {
+        idx = c - 0xAC00;
+        if ((idx % 28) === SIOT_JONG && next >= 0xAC00 && next <= 0xD7A3) {
+          out += String.fromCharCode(c - SIOT_JONG);
+          continue;
+        }
+      }
+      out += s.charAt(i);
+    }
+    return out;
+  }
   function matches(d, opt) {
     opt = opt || {};
     d = normDoc(d);
@@ -169,7 +189,15 @@ var RC_CORE = (function () {
     var q = str(opt.q).trim().toLowerCase();
     if (!q) return true;
     var hay = plainText(d);
-    return q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+    var words = q.split(/\s+/).filter(function (w) { return w.length; });
+    var hayN = null;
+    return words.every(function (w) {
+      if (hay.indexOf(w) >= 0) return true;
+      var nw = stripSiot(w).replace(/\s+/g, "");
+      if (nw.length < 2) return false;              /* 한 글자 질의는 원문 그대로만 */
+      if (hayN === null) hayN = stripSiot(hay).replace(/\s+/g, "");
+      return hayN.indexOf(nw) >= 0;
+    });
   }
   function sortDocs(list) {
     return list.slice().sort(function (a, b) {
@@ -2803,6 +2831,323 @@ var RC_CORE = (function () {
   "originalScan": "originals/galic-steak.jpg"
 };
 
+  /* =====================================================================
+     2026-12-07 밤 — MYBOX 신규 12장(손글씨 7장 + 음식 사진 5장)에서 옮긴 6건
+     손글씨 7장 중 〈갈비탕〉이 2장이라 레시피는 6건이다.
+     ===================================================================== */
+  var SRC_V = "?v=20261207q";
+
+  /* ---- 마늘칩 만들기 ---- */
+  var GARLIC_CHIP = {
+    v: 1, title: "마늘칩 만들기", head: { text: "", color: "green" },
+    nation: "양식", kind: "튀김", by: "헵번", leaf: true,
+    ingredients: {
+      label: "재료",
+      group: { label: "", color: "pink", lineColor: "purple" },
+      items: [
+        { text: "마늘", color: "ink", underline: "none", pu: { text: "마늘", color: "green" }, note: "슬라이서로 얇게 — 분량은 원본에 없음", noteColor: "pink" },
+        { text: "기름 (140~150도)", color: "ink", underline: "none", pu: null, note: "작은 냄비에 3~4 정도", noteColor: "pink" },
+        { text: "파마잔 치즈", color: "ink", underline: "none", pu: null, note: "또는 오븐으로 간한다", noteColor: "pink" }
+      ],
+      box: { show: false, label: "* 양념", labelColor: "red", lines: [], group: { label: "", color: "pink", lineColor: "purple" } }
+    },
+    steps: {
+      label: "만들기",
+      items: [
+        { no: "1", text: "슬라이서를 이용해 마늘을 얇게 썰어", color: "ink", underline: "none", pu: { text: "슬라이서를 이용해", color: "green" }, note: "", bubble: "" },
+        { no: "", text: "→ 뚜껑 잘 끼고 슬라이서로 밀기", color: "green", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "— 일정한 두께로 썰어야 고르게 튀겨진다", color: "pink", underline: "none", pu: { text: "일정한 두께로", color: "pink" }, note: "", bubble: "" },
+        { no: "", text: "→ 냉수에 1시간 이상 담가 두었다가", color: "ink", underline: "none", pu: { text: "1시간 이상", color: "red" }, note: "", bubble: "" },
+        { no: "", text: "체에 건져 물기를 빼다", color: "ink", underline: "none", pu: null, note: "종이에 1~2번 물을 갈아가며", noteColor: "pink", bubble: "" },
+        { no: "2", text: "140~150도의 낮은 온도의 기름에\n적당량의 마늘을 넣고 튀기다가 거품이 없어질 때까지\n기다렸다가 저어가며 튀긴다", color: "ink", underline: "none", pu: { text: "기다렸다가 저어가며", color: "green" }, note: "", bubble: "" },
+        { no: "", text: "→ 연한 갈색이 나면 건져서 식힌다", color: "pink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "키친타올에 올려 기름기 제거", color: "pink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "(작은 냄비에 기름 3~4 정도 채운 후\n중불에 기름을 달구다가 살짝 갈색이 생기면\n약불로 줄여 3~4번에 나눠 튀긴다)", color: "ink", underline: "none", pu: { text: "중불에", color: "red" }, pu2: { text: "약불로", color: "red" }, note: "", bubble: "" },
+        { no: "3", text: "파마잔 치즈나 오븐으로 간한다", color: "ink", underline: "none", pu: null, note: "", bubble: "" }
+      ],
+      tips: [
+        { text: "• 샐러 완전 밀봉 후 냉동보관", color: "green", pu: { text: "완전 밀봉", color: "pink" }, pu2: null },
+        { text: "— 제습제 넣어 지퍼백에 보관", color: "pink", pu: null, pu2: null },
+        { text: "— 스테이크, 와이언주·토마토 파스타, 우동가 들어가는 샐러드 위에 토핑!", color: "green", pu: null, pu2: null }
+      ]
+    },
+    samples: [
+      { src: "samples/garlicchip-00.jpg" + SRC_V, credit: "만개의레시피 #6886738 「여기저기 쓰기좋은 마늘칩 만들기」", source: "https://www.10000recipe.com/recipe/6886738" },
+      { src: "samples/garlicchip-01.jpg" + SRC_V, credit: "만개의레시피 #7022795 「간단 마늘 후레이크 · 마늘 칩 만드는 법」", source: "https://www.10000recipe.com/recipe/7022795" },
+      { src: "samples/garlicchip-02.jpg" + SRC_V, credit: "만개의레시피 #7022466 「마늘튀김 요리」", source: "https://www.10000recipe.com/recipe/7022466" },
+      { src: "samples/garlicchip-03.jpg" + SRC_V, credit: "만개의레시피 #6926010 「돼지고기 마늘튀김」", source: "https://www.10000recipe.com/recipe/6926010" }
+    ],
+    originalScan: "originals/mneul-chip.jpg"
+  };
+
+  /* ---- 스테이크 ---- */
+  var STEAK = {
+    v: 1, title: "스테이크", head: { text: "", color: "green" },
+    nation: "양식", kind: "메인요리", by: "헵번", leaf: true,
+    ingredients: {
+      label: "재료",
+      group: { label: "", color: "pink", lineColor: "purple" },
+      items: [
+        { text: "소고기", color: "ink", underline: "none", pu: { text: "소고기", color: "green" }, note: "키친타올로 핏물제거 후 냉장보관", noteColor: "ink" },
+        { text: "허브류 · 레드와인 · 오일", color: "ink", underline: "none", pu: null, note: "마리네이드 순서", noteColor: "ink" },
+        { text: "소금 · 후추", color: "ink", underline: "none", pu: null, note: "소금은 굽기 전에", noteColor: "green" }
+      ],
+      box: { show: false, label: "* 양념", labelColor: "red", lines: [], group: { label: "", color: "pink", lineColor: "purple" } }
+    },
+    steps: {
+      label: "만들기",
+      items: [
+        { no: "1", text: "소고기: 키친타올로 핏물제거 후 냉장보관", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "→ 얇은 고기는 키친타올에 싸 후 밀봉해 냉동보관", color: "ink", underline: "none", pu: { text: "밀봉해 냉동보관", color: "pink" }, note: "사용시 냉장해동", noteColor: "pink", bubble: "" },
+        { no: "2", text: "상온 온도에서 굽기", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "→ 여름: 1시간  겨울: 2시간 정도 미리 상온에 꺼내 놓는다", color: "ink", underline: "green", pu: null, note: "냉장온도로 구우면 겉은 타고 속은 안익는다", noteColor: "green", bubble: "" },
+        { no: "", text: "— 허브류·레드와인·오일 순으로 마리네이드 한다", color: "ink", underline: "none", pu: null, note: "소금은 반드시 굽기 전에 뿌린다", noteColor: "green", bubble: "" },
+        { no: "3", text: "팬에서 연기가 날 정도로 팬을 달군 상태에서 굽는다", color: "ink", underline: "none", pu: { text: "팬을 달군 상태", color: "pink" }, note: "최대한 센불", noteColor: "pink", bubble: "" },
+        { no: "", text: "→ 4분 굽고 뒤집어 3분 ┐\n   4분 굽고 뒤집어 2분 ┘", color: "ink", underline: "none", pu: { text: "2분", color: "pink" }, note: "건드리지 말고 그대로 굽기 · 미디엄", noteColor: "pink", bubble: "" },
+        { no: "4", text: "흰접시에 써서 10분간 휴지 시킨다", color: "ink", underline: "none", pu: { text: "10분간", color: "red" }, note: "", bubble: "" },
+        { no: "", text: "→ 뜨거운 상태에서 썰면 육즙이 빠져 나간다", color: "ink", underline: "none", pu: null, note: "", bubble: "" }
+      ],
+      tips: []
+    },
+    samples: [
+      { src: "samples/steak-00.jpg" + SRC_V, credit: "만개의레시피 #6901578 「예사롭지 않은 스테이크」", source: "https://www.10000recipe.com/recipe/6901578" },
+      { src: "samples/steak-01.jpg" + SRC_V, credit: "만개의레시피 #6920743 「스테이크 맛있게 굽기 — 에어프라이어로 완성」", source: "https://www.10000recipe.com/recipe/6920743" },
+      { src: "samples/steak-02.jpg" + SRC_V, credit: "만개의레시피 #6951957 「고든램지 스테이크 맛있게 굽는 법」", source: "https://www.10000recipe.com/recipe/6951957" },
+      { src: "samples/steak-03.jpg" + SRC_V, credit: "만개의레시피 #6880908 「등심스테이크」", source: "https://www.10000recipe.com/recipe/6880908" }
+    ],
+    originalScan: "originals/steak.jpg"
+  };
+
+  /* ---- 야채구이 ---- */
+  var YACHAE_GUI = {
+    v: 1, title: "야채구이", head: { text: "", color: "green" },
+    nation: "양식", kind: "메인요리", by: "헵번", leaf: true,
+    ingredients: {
+      label: "재료",
+      group: { label: "", color: "pink", lineColor: "purple" },
+      items: [
+        { text: "1. 주키니 호박 · 파프리카 · 단호박 · 새송이 버섯 · 아스파라거스 등", color: "ink", underline: "green", pu: null, note: "", bubble: "" },
+        { text: "— 고구마 · 가지\n   양송이 · 파인애플", color: "green", underline: "none", pu: null, note: "", bubble: "" },
+        { text: "— 소금 : 후추", color: "green", underline: "none", pu: null, note: "", bubble: "" }
+      ],
+      box: {
+        show: true, label: "* 발사믹 크림", labelColor: "red",
+        lines: [{ text: "발사믹 크림", color: "ink", underline: "none", pu: null, note: "뿌려서 낸다", noteColor: "pink", group: false }],
+        group: { label: "", color: "pink", lineColor: "purple" }
+      }
+    },
+    steps: {
+      label: "만들기",
+      items: [
+        { no: "1", text: "주키니 · 단호박 · 새송이: 모양대로 0.8cm 두께로 썰고", color: "ink", underline: "none", pu: { text: "0.8cm", color: "pink" }, note: "", bubble: "" },
+        { no: "", text: "파프리카: 큼직하게 썰다", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "아스파라거스: 밑동의 껍질을 벗기고 2~3등분 한다", color: "ink", underline: "none", pu: { text: "2~3등분", color: "pink" }, note: "밑동 제거 · 1/3은 필러로 껍질 제거", noteColor: "pink", bubble: "" },
+        { no: "2", text: "달군 그릴 팬에 오일을 살짝 바르고", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "→ 센불에 야채를 굽는다", color: "ink", underline: "none", pu: { text: "센불에", color: "red" }, note: "겉면만 그을리게 굽기", noteColor: "green", bubble: "" },
+        { no: "", text: "→ 소금 · 후추로 간하다", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "3", text: "접시에 담고 발사믹크림을 뿌려 낸다", color: "ink", underline: "none", pu: { text: "발사믹크림", color: "pink" }, note: "", bubble: "" }
+      ],
+      tips: []
+    },
+    samples: [
+      { src: "photos/yachae-gui.jpg" + SRC_V, credit: "카일 님이 2026-12-07 MYBOX에 올린 실제 사진 (갈릭 스테이크 · 야채구이)", source: "" },
+      { src: "samples/yachaegui-00.jpg" + SRC_V, credit: "만개의레시피 #6918300 「에어프라이어표 버섯채소구이」", source: "https://www.10000recipe.com/recipe/6918300" },
+      { src: "samples/yachaegui-01.jpg" + SRC_V, credit: "만개의레시피 #6935034 「에어프라이어 모둠채소 구이」", source: "https://www.10000recipe.com/recipe/6935034" },
+      { src: "samples/yachaegui-02.jpg" + SRC_V, credit: "만개의레시피 #7028209 「야채 구이 레시피」", source: "https://www.10000recipe.com/recipe/7028209" }
+    ],
+    originalScan: "originals/yachae-gui.jpg"
+  };
+
+  /* ---- 갈릭소스 해산물 버터구이 ---- */
+  var GARLIC_SEAFOOD = {
+    v: 1, title: "갈릭소스 해산물 버터구이", head: { text: "", color: "green" },
+    nation: "양식", kind: "메인요리", by: "헵번", leaf: true,
+    ingredients: {
+      label: "재료",
+      group: { label: "", color: "pink", lineColor: "purple" },
+      items: [
+        { text: "1. 버터 2T", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { text: "전복 2~3마리", color: "ink", underline: "none", pu: { text: "전복", color: "green" }, note: "", bubble: "" },
+        { text: "(예) 붕어 · 가리비", color: "green", underline: "none", pu: null, note: "", bubble: "" },
+        { text: "새우 6~8마리", color: "ink", underline: "none", pu: { text: "새우", color: "pink" }, note: "", bubble: "" },
+        { text: "꽃소스로 씨간 3~4개", color: "pink", underline: "none", pu: null, note: "판독 불확실", noteColor: "pink", bubble: "" },
+        { text: "오징어 1마리", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { text: "a) 소금", color: "ink", underline: "none", pu: { text: "a)", color: "red" }, note: "", group: true, bubble: "" },
+        { text: "후추", color: "ink", underline: "none", pu: null, note: "", group: true, bubble: "" },
+        { text: "2. 레몬 · 베이비 채소", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { text: "노랑 · 빨강 파프리카", color: "ink", underline: "none", pu: null, note: "□ 썰기", noteColor: "pink", bubble: "" }
+      ],
+      box: {
+        show: true, label: "* 갈릭소스", labelColor: "red",
+        lines: [
+          { text: "녹인버터 1T", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+          { text: "마요네즈 5T", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+          { text: "다진마늘 1T", color: "ink", underline: "none", pu: { text: "다진마늘 1T", color: "pink" }, note: "곱게 다지기", noteColor: "pink", bubble: "" },
+          { text: "꿀 1T", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+          { text: "레몬즙 1t", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+          { text: "소금 약간", color: "ink", underline: "none", pu: null, note: "", bubble: "" }
+        ],
+        group: { label: "", color: "pink", lineColor: "purple" }
+      }
+    },
+    steps: {
+      label: "만들기",
+      items: [
+        { no: "1", text: "준비한 해산물: 손질한다", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "전복 · 오징어: 먹기 좋게 썬다", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "→ 수분제거 후 소금 · 후추 뿌린다", color: "ink", underline: "none", pu: { text: "수분제거", color: "pink" }, note: "", bubble: "" },
+        { no: "2", text: "팬에 버터 두르고 해산물을 굽는다", color: "ink", underline: "green", pu: null, note: "(예) 오일스프레이 200도에 굽는다", noteColor: "green", bubble: "" },
+        { no: "3", text: "갈릭소스 · 베이비 채소 · 레몬과 함께 담아낸다", color: "ink", underline: "none", pu: null, note: "", bubble: "" }
+      ],
+      tips: [
+        { text: "• 고운 고춧가루 뿌린다", color: "ink", pu: { text: "고운 고춧가루", color: "pink" }, pu2: null },
+        { text: "— 느끼함 잡아줌", color: "pink", pu: null, pu2: null }
+      ]
+    },
+    samples: [
+      { src: "photos/garlic-seafood.jpg" + SRC_V, credit: "카일 님이 2026-12-07 MYBOX에 올린 실제 사진 (갈릭소스 해산물 버터구이)", source: "" },
+      { src: "samples/seafoodbutter-00.jpg" + SRC_V, credit: "만개의레시피 #6861298 「전복버터구이 만들기」", source: "https://www.10000recipe.com/recipe/6861298" },
+      { src: "samples/seafoodbutter-01.jpg" + SRC_V, credit: "만개의레시피 #6986161 「새우 오징어 고등어 해산물 버터구이」", source: "https://www.10000recipe.com/recipe/6986161" },
+      { src: "samples/seafoodbutter-02.jpg" + SRC_V, credit: "만개의레시피 #6875234 「갈릭버터새우구이」", source: "https://www.10000recipe.com/recipe/6875234" }
+    ],
+    originalScan: "originals/galic-seafood.jpg"
+  };
+
+  /* ---- 갈비탕 (손글씨 2장 중 정리본을 원본으로) ---- */
+  var GALBITANG = {
+    v: 1, title: "갈비탕", head: { text: "", color: "green" },
+    nation: "한식", kind: "국·찌개", by: "헵번", leaf: true,
+    ingredients: {
+      label: "재료",
+      group: { label: "", color: "pink", lineColor: "purple" },
+      items: [
+        { text: "1. 갈비 (찜용) 1kg", color: "ink", underline: "none", pu: { text: "찜용", color: "pink" }, note: "", bubble: "" },
+        { text: "잡뼈 1kg", color: "ink", underline: "none", pu: null, note: "살이 많이 붙어 있는 것은 갈비와 함께 끓여 사용!", noteColor: "pink", bubble: "" },
+        { text: "2. 물 4ℓ", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { text: "a) 다시마 20cm", color: "ink", underline: "none", pu: { text: "a)", color: "red" }, note: "", group: true, bubble: "" },
+        { text: "무 900g", color: "ink", underline: "none", pu: null, note: "", group: true, bubble: "" },
+        { text: "양파 1개", color: "ink", underline: "none", pu: null, note: "", group: true, bubble: "" },
+        { text: "대파 1대", color: "ink", underline: "none", pu: null, note: "", group: true, bubble: "" },
+        { text: "마늘 10개", color: "ink", underline: "none", pu: null, note: "", group: true, bubble: "" },
+        { text: "생강 1톨", color: "ink", underline: "none", pu: null, note: "", group: true, bubble: "" },
+        { text: "통후추 1T", color: "ink", underline: "none", pu: null, note: "", group: true, bubble: "" },
+        { text: "수삼 2뿌리", color: "ink", underline: "none", pu: null, note: "", group: true, bubble: "" },
+        { text: "대추 6~7개", color: "ink", underline: "none", pu: null, note: "", group: true, bubble: "" },
+        { text: "3. 육수 3ℓ", color: "ink", underline: "none", pu: null, note: "부족하면 물로 3ℓ 맞춘다", noteColor: "pink", bubble: "" },
+        { text: "청장 1T", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { text: "소금 1.5T", color: "ink", underline: "green", pu: null, note: "천일염", noteColor: "green", bubble: "" },
+        { text: "4. 불린 당면 · 대파 · 달걀지단", color: "ink", underline: "none", pu: null, note: "", bubble: "" }
+      ],
+      box: { show: false, label: "* 양념", labelColor: "red", lines: [], group: { label: "", color: "pink", lineColor: "purple" } }
+    },
+    steps: {
+      label: "만들기",
+      items: [
+        { no: "1", text: "갈비 · 잡뼈: 냉수에 1시간 담가 핏물을 빼다", color: "ink", underline: "none", pu: { text: "1시간", color: "pink" }, note: "", bubble: "" },
+        { no: "", text: "중간중간 물을 1~2번 갈아준다", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "2", text: "끓는 물에 갈비와 잡뼈를 넣고 데친 후", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "→ 흐르는 물에 씻는다", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "3", text: "냄비에 물과 a)를 넣고 끓으면", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "→ 다시마는 건져 내고 갈비와 잡뼈를 넣고", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "중불에 1시간 끓인다", color: "ink", underline: "none", pu: { text: "중불에", color: "red" }, pu2: { text: "1시간", color: "red" }, note: "", bubble: "" },
+        { no: "", text: "→ 중간에 무는 미리 건져다 30분 지나면", color: "ink", underline: "none", pu: { text: "건져다", color: "pink" }, note: "", bubble: "" },
+        { no: "4", text: "갈비는 따로 건져 기름기를 제거하고 무는 나박 썰고 육수는 면보에 거른다", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "냉장고에 두어 기름기 걷어낸다", color: "pink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "5", text: "냄비에 육수와 청장 · 소금 · 무 · 갈비를 넣고 한소끔 끓인다", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "6", text: "끓는 갈비탕에 불린 당면을 살짝 넣었다가 건져 그릇에 담고", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "→ 갈비탕 · 대파 · 달걀지단을 담아낸다", color: "ink", underline: "none", pu: null, note: "", bubble: "" }
+      ],
+      tips: [
+        { text: "• 그릇을 데워서 사용 — 후춧가루!", color: "green", pu: { text: "데워서", color: "red" }, pu2: null },
+        { text: "• 갈비맛 좋은 풍성한 갈비탕 끓이려면 이때 새우 · 전복 · 문어 등 해물 넣어주기", color: "green", pu: null, pu2: null }
+      ]
+    },
+    samples: [
+      { src: "photos/galbitang-1.jpg" + SRC_V, credit: "카일 님이 2026-12-07 MYBOX에 올린 실제 사진 (갈비탕)", source: "" },
+      { src: "photos/galbitang-2.jpg" + SRC_V, credit: "카일 님이 2026-12-07 MYBOX에 올린 실제 사진 (갈비탕 2)", source: "" },
+      { src: "samples/galbitang-00.jpg" + SRC_V, credit: "만개의레시피 #6861803 「집에서 푸~욱 갈비탕 끓이는법」", source: "https://www.10000recipe.com/recipe/6861803" },
+      { src: "samples/galbitang-01.jpg" + SRC_V, credit: "만개의레시피 #6972663 「갈비탕 고기는 야들야들 기름기 없이」", source: "https://www.10000recipe.com/recipe/6972663" },
+      { src: "samples/galbitang-02.jpg" + SRC_V, credit: "만개의레시피 #6835872 「백주부 갈비탕」", source: "https://www.10000recipe.com/recipe/6835872" }
+    ],
+    originalScan: "originals/galbitang.jpg"
+  };
+
+  /* ---- 감바스 ---- */
+  var GAMBAS = {
+    v: 1, title: "감바스", head: { text: "자사 손맛주!", color: "green" },
+    nation: "양식", kind: "메인요리", by: "헵번", leaf: true,
+    ingredients: {
+      label: "재료",
+      group: { label: "", color: "pink", lineColor: "purple" },
+      items: [
+        { text: "1. 올리브 오일 4T", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { text: "마늘 8~10쪽", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { text: "2. 새우 300g", color: "ink", underline: "none", pu: { text: "새우 300g", color: "pink" }, note: "코스트코 31~41 size", noteColor: "pink", bubble: "해동후 사용" },
+        { text: "a) 페페론치노 3~4개", color: "ink", underline: "none", pu: { text: "a)", color: "red" }, note: "", group: true, bubble: "" },
+        { text: "화이트와인 1T", color: "ink", underline: "none", pu: null, note: "", group: true, bubble: "" },
+        { text: "(예) 청주", color: "green", underline: "none", pu: null, note: "", group: true, bubble: "" },
+        { text: "소금 ⅓작은술", color: "ink", underline: "none", pu: null, note: "", group: true, bubble: "" },
+        { text: "3. 파슬리 약간", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { text: "바게트 적당량", color: "ink", underline: "none", pu: null, note: "", bubble: "" }
+      ],
+      box: { show: false, label: "* 양념", labelColor: "red", lines: [], group: { label: "", color: "pink", lineColor: "purple" } }
+    },
+    steps: {
+      label: "만들기",
+      items: [
+        { no: "1", text: "마늘: 꽁지 떼어낸다", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "새우: a)에 재운다", color: "ink", underline: "none", pu: { text: "a)", color: "red" }, note: "", bubble: "" },
+        { no: "2", text: "팬에 올리브유를 두르고", color: "ink", underline: "none", pu: null, note: "법랑이!", noteColor: "pink", bubble: "" },
+        { no: "", text: "→ 마늘을 넣고", color: "pink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "중불에 익힌다", color: "pink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "→ 노릇하게 색이 나면", color: "ink", underline: "none", pu: { text: "노릇하게 색이 나면", color: "pink" }, note: "", bubble: "" },
+        { no: "", text: "새우를 넣고 익힌다", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "→ 파슬리를 뿌린다", color: "pink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "3", text: "바게트를 구워 같이 낸다", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "한번에 버터 발라 굽기", color: "pink", underline: "none", pu: { text: "한번에 버터 발라", color: "pink" }, note: "200도에 6분", noteColor: "pink", bubble: "" },
+        { no: "", text: "(예) 프라이팬 구워도 ok!", color: "green", underline: "none", pu: null, note: "", bubble: "" }
+      ],
+      tips: []
+    },
+    samples: [
+      { src: "photos/gambas.jpg" + SRC_V, credit: "카일 님이 2026-12-07 MYBOX에 올린 실제 사진 (감바스)", source: "" },
+      { src: "samples/gambas-00.jpg" + SRC_V, credit: "만개의레시피 #6920327 「스페인 새우요리 감바스 만들기」", source: "https://www.10000recipe.com/recipe/6920327" },
+      { src: "samples/gambas-01.jpg" + SRC_V, credit: "만개의레시피 #6944643 「간단하게 뚝딱 만드는 감바스」", source: "https://www.10000recipe.com/recipe/6944643" },
+      { src: "samples/gambas-02.jpg" + SRC_V, credit: "만개의레시피 #6884805 「감바스 알 아히요 만들기」", source: "https://www.10000recipe.com/recipe/6884805" }
+    ],
+    originalScan: "originals/gambas.jpg"
+  };
+
+  /* ---- 기존 9건 참고 사진 4~5장으로 정리 (2026-12-07 사용자 요청) ---- */
+  var KEEP_SAMPLES = {
+    "hwangtae-jangajji": ["samples/hwangtae-02", "samples/hwangtae-03", "samples/hwangtae-04", "samples/hwangtae-05", "samples/hwangtae-08"],
+    "damari-ganjang": ["samples/damari-01", "samples/damari-03", "samples/damari-04", "samples/damari-05", "samples/damari-07"],
+    "yukjeon": ["samples/yukjeon-01", "samples/yukjeon-02", "samples/yukjeon-03", "samples/yukjeon-06", "samples/yukjeon-08"],
+    "gimbap-bap": ["samples/gimbap-00", "samples/gimbap-01", "samples/gimbap-04", "samples/gimbap-06", "samples/gimbap-09"],
+    "gaji-denbura": ["photos/gaji-denbura", "samples/gaji-denbura-00", "samples/gaji-denbura-02", "samples/gaji-denbura-03"],
+    "gaji-oven": ["photos/gaji-oven", "samples/gaji-oven-00", "samples/gaji-oven-02", "samples/gaji-oven-06"],
+    "yaksik": ["photos/yaksik", "samples/yaksik-01", "samples/yaksik-02", "samples/yaksik-03"],
+    "beef-steak-ganjang": ["photos/beef-steak", "samples/beefsteak-01", "samples/beefsteak-02", "samples/beefsteak-05"],
+    "galic-steak": ["photos/galic-steak", "photos/yachae-gui", "samples/galicsteak-01", "samples/galicsteak-00", "samples/galicsteak-08"]
+  };
+  var EXTRA_USER_PHOTO = {
+    "galic-steak": { src: "photos/yachae-gui.jpg" + SRC_V, credit: "카일 님이 2026-12-07 MYBOX에 올린 실제 사진 (갈릭 스테이크 · 야채구이)", source: "" }
+  };
+  function trimSamples(id, doc) {
+    var keep = KEEP_SAMPLES[id];
+    if (!keep) return doc;
+    var byPath = {};
+    (doc.samples || []).forEach(function (s) { byPath[String(s.src).split("?")[0]] = s; });
+    var out = [];
+    keep.forEach(function (p) {
+      var hit = byPath[p];
+      if (hit) out.push(hit);
+      else if (EXTRA_USER_PHOTO[id] && p === String(EXTRA_USER_PHOTO[id].src).split("?")[0]) out.push(EXTRA_USER_PHOTO[id]);
+    });
+    doc.samples = out;
+    return doc;
+  }
+
   var SEED_ID = "hwangtae-jangajji";
   var DAMARI_ID = "damari-ganjang";
   var YUKJEON_ID = "yukjeon";
@@ -2815,8 +3160,16 @@ var RC_CORE = (function () {
     { id: "gaji-oven", doc: GAJI_OVEN },
     { id: "yaksik", doc: YAKSIK },
     { id: "beef-steak-ganjang", doc: BEEF_STEAK },
-    { id: "galic-steak", doc: GALIC_STEAK }
+    { id: "galic-steak", doc: GALIC_STEAK },
+    { id: "mneul-chip", doc: GARLIC_CHIP },
+    { id: "steak", doc: STEAK },
+    { id: "yachae-gui", doc: YACHAE_GUI },
+    { id: "galic-seafood", doc: GALIC_SEAFOOD },
+    { id: "galbitang", doc: GALBITANG },
+    { id: "gambas", doc: GAMBAS }
   ];
+  /* 기존 9건은 참고 사진을 4~5장으로 줄인다 (사용자가 찍은 실제 사진은 맨 앞 그대로) */
+  SEEDS.forEach(function (s) { trimSamples(s.id, s.doc); });
 
   /* =====================================================================
      오늘의 추천 — 날씨·계절·시간대·종류·키워드·조회수 가중치
@@ -3022,7 +3375,7 @@ var RC_CORE = (function () {
     COLOR_LABEL: COLOR_LABEL, COLOR_HEX: COLOR_HEX,
     esc: esc, str: str,
     blankDoc: blankDoc, blankLine: blankLine, blankStep: blankStep,
-    normDoc: normDoc, matches: matches, sortDocs: sortDocs, plainText: plainText,
+    normDoc: normDoc, matches: matches, sortDocs: sortDocs, plainText: plainText, stripSiot: stripSiot,
     inlineHtml: inlineHtml, lineClass: lineClass, underlineClass: underlineClass,
     groupRuns: groupRuns, fmtTime: fmtTime, histKey: histKey,
     seasonOf: seasonOf, bandOf: bandOf, skyLabel: skyLabel, moodOf: moodOf,

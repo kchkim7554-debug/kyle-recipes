@@ -22,7 +22,7 @@
 <script>
 /* 설치 창(beforeinstallprompt)을 가장 먼저 잡아 둔다 — pwa.js 가 늦게 떠도 놓치지 않게 */
 window.__RC_BIP__ = null;
-window.RC_APP_VERSION = "20261207p";
+window.RC_APP_VERSION = "20261207q";
 window.addEventListener("beforeinstallprompt", function (e) {
   try { e.preventDefault(); } catch (err) {}
   window.__RC_BIP__ = e;
@@ -130,33 +130,56 @@ a.card{text-decoration:none;color:inherit}
 @media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
 @media(min-width:920px){.grid{grid-template-columns:1fr 1fr 1fr}}
 /* =====================================================================
-   레시피 목록 카드 — A안(기본): 1열 리스트
-   왼쪽 정사각 사진 · 오른쪽 제목(한 줄)과 메타 · 오른쪽 끝 하트
+   목록 — 500장을 한 화면에 10~12개: 한 줄 56~58px
+   사진 44px · 음식명(가장 크게) · 분류(작게) · 조회수(더 옅게) · 하트
    ===================================================================== */
-#grid{display:flex;flex-direction:column;gap:8px}
-@media(min-width:620px){#grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}}
-#grid .card{
-  flex-direction:row;align-items:center;gap:10px;padding:8px;border-radius:14px;
+.lsort{
+  display:grid;grid-template-columns:44px minmax(0,1fr) 66px 34px 28px;gap:8px;align-items:center;
+  padding:0 8px 3px;border-bottom:1px solid var(--line);margin:0 0 1px;
 }
-#grid .card .cardlink{flex:1 1 auto;flex-direction:row;align-items:center;gap:11px;min-width:0;height:auto}
-#grid .card .thumb{flex:0 0 auto;width:92px;height:92px;aspect-ratio:auto;border-radius:13px}
+.lsort .sh{
+  border:0;background:none;padding:2px 0;margin:0;font:inherit;font-size:11px;font-weight:800;
+  color:#7d918c;display:flex;align-items:center;gap:3px;letter-spacing:-.02em;
+}
+.lsort .sh[data-sort="title"]{grid-column:2}
+.lsort .sh[data-sort="category"]{grid-column:3}
+.lsort .sh[data-sort="views"]{grid-column:4;justify-content:flex-end}
+.lsort .sh.on{color:var(--mint2)}
+.lsort .sh .ar{font-size:9px;opacity:.8;font-weight:700}
+#grid{display:flex;flex-direction:column;gap:0}
+@media(min-width:620px){#grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}
+#grid .card{
+  flex-direction:row;align-items:center;gap:4px;padding:6px 8px;border:0;border-radius:0;
+  border-bottom:1px solid #edf2f0;background:none;box-shadow:none;
+}
+#grid .card .cardlink{
+  display:grid;grid-template-columns:44px minmax(0,1fr) 66px 34px;align-items:center;gap:8px;
+  flex:1 1 auto;min-width:0;height:auto;
+}
+#grid .card .thumb{flex:0 0 auto;width:44px;height:44px;aspect-ratio:auto;border-radius:10px;background:#eef7f3}
+#grid .card .thumb img{width:100%;height:100%;object-fit:cover}
 #grid .card .thumb .tag{display:none}
-#grid .card .body{padding:0;gap:4px;min-width:0;justify-content:center}
-#grid .card h3{font-size:22px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#grid .card .meta{font-size:10.5px}
 #grid .card .prev{display:none}
-#grid .cstar{position:static;flex:0 0 auto;width:34px;height:34px;background:#f3fbf8;color:#9fb5ae;box-shadow:none}
-#grid .cstar.on{color:#e0457b;background:#fff1f6}
+#grid .card .body{padding:0}
+#grid .card h3{
+  margin:0;font-size:18px;line-height:1.15;font-weight:700;font-family:var(--hand);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);letter-spacing:0;
+}
+#grid .card .cat{font-size:11px;line-height:1.2;color:#7d918c;font-weight:700;letter-spacing:-.03em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#grid .card .vw{font-size:10.5px;color:#a8b8b3;font-weight:700;text-align:right;white-space:nowrap}
+#grid .cstar{position:static;flex:0 0 auto;width:28px;height:28px;background:none;color:#b9c9c3;box-shadow:none;font-size:15px}
+#grid .cstar.on{color:#e0457b;background:none}
 /* =====================================================================
    목록 카드 B안(비교용): 2열 카드 — 사진 위 · 제목 아래(2줄)
    body.list-b 를 붙이면 이 배치로 바뀜
    ===================================================================== */
 body.list-b #grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-body.list-b #grid .card{flex-direction:column;align-items:stretch;gap:0;padding:0;border-radius:var(--r)}
-body.list-b #grid .card .cardlink{flex-direction:column;align-items:stretch;gap:0}
-body.list-b #grid .card .thumb{width:auto;height:auto;aspect-ratio:4/3;border-radius:0}
-body.list-b #grid .card .thumb .tag{display:inline-block}
-body.list-b #grid .card .body{padding:8px 10px 10px;gap:3px}
+body.list-b .lsort{display:none}
+body.list-b #grid .card{flex-direction:column;align-items:stretch;gap:0;padding:0;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+body.list-b #grid .card .cardlink{grid-template-columns:1fr;gap:2px;padding:8px 10px 10px}
+body.list-b #grid .card .thumb{width:100%;height:auto;aspect-ratio:4/3;border-radius:10px;margin-bottom:4px}
+body.list-b #grid .card .vw{display:none}
 body.list-b #grid .card h3{
   font-size:19px;line-height:1.18;white-space:normal;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
@@ -572,7 +595,7 @@ body.viewonly .edit-only{display:none!important}
     <section id="viewList">
       <div class="searchwrap">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="제목·재료로 찾기 (예: 황태, 고추장)" autocomplete="off">
+        <input id="q" type="search" placeholder="음식명·분류로 찾기 (예: 육전, 튀김)" autocomplete="off">
         <button class="clr" id="qClear" hidden aria-label="지우기">✕</button>
       </div>
       <div class="filters">
@@ -585,6 +608,7 @@ body.viewonly .edit-only{display:none!important}
         </div>
       </div>
       <p class="count" id="count"></p>
+      <div class="lsort" id="lsort" aria-label="정렬"></div>
       <div class="grid" id="grid"></div>
       <div class="empty" id="empty" hidden><span class="big">🍲</span>아직 담긴 레시피가 없어요.<br>아래 <b>＋ 새 레시피</b>로 첫 장을 올려 주세요.</div>
       <!-- 오늘의 추천·많이 본 즐겨찾기는 목록 아래로 -->
@@ -668,8 +692,8 @@ body.viewonly .edit-only{display:none!important}
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
-<script src="core.js?v=20261207p"></script>
-<script src="pwa.js?v=20261207p"></script>
-<script src="app.js?v=20261207p"></script>
+<script src="core.js?v=20261207q"></script>
+<script src="pwa.js?v=20261207q"></script>
+<script src="app.js?v=20261207q"></script>
 </body>
 </html>

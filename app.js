@@ -29,8 +29,55 @@
     db: null, connected: false, loaded: false, demo: false,
     recipes: {}, trash: {}, favs: {}, q: "", nation: "전체", kind: "전체",
     curId: null, draft: null, draftId: null, restored: false,
-    lb: { items: [], i: 0 }, view: "list", weather: null, rec: null
+    lb: { items: [], i: 0 }, view: "list", weather: null, rec: null,
+    sort: { key: "title", dir: 1 }, shown: 50, listCache: []
   };
+
+  /* ---------- 정렬 (엑셀처럼 머리글을 눌러 오름/내림) ---------- */
+  var SORT_KEY = "rc_sort_v2";
+  function loadSort() {
+    try {
+      var raw = localStorage.getItem(SORT_KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && (o.key === "title" || o.key === "category" || o.key === "views")) {
+        S.sort = { key: o.key, dir: (o.dir === -1 ? -1 : 1) };
+      }
+    } catch (e) {}
+  }
+  function saveSort() {
+    try { localStorage.setItem(SORT_KEY, JSON.stringify(S.sort)); } catch (e) {}
+  }
+  function catKey(d) { return String(d.nation || "") + String(d.kind || ""); }
+  function sortList(list) {
+    var k = S.sort.key, dir = S.sort.dir;
+    return list.slice().sort(function (a, b) {
+      var r = 0;
+      if (k === "views") r = (+a.views || 0) - (+b.views || 0);
+      else if (k === "category") r = catKey(a).localeCompare(catKey(b), "ko");
+      if (!r) r = String(a.title || "").localeCompare(String(b.title || ""), "ko");
+      return r * dir;
+    });
+  }
+  function renderSortHead() {
+    var box = $("lsort");
+    if (!box) return;
+    var cols = [["title", "음식명"], ["category", "분류"], ["views", "조회"]];
+    box.innerHTML = cols.map(function (c) {
+      var on = S.sort.key === c[0];
+      var ar = on ? (S.sort.dir === 1 ? "▲" : "▼") : "↕";
+      return '<button type="button" class="sh' + (on ? " on" : "") + '" data-sort="' + c[0] + '">' +
+        C.esc(c[1]) + '<span class="ar">' + ar + "</span></button>";
+    }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll("[data-sort]"), function (b) {
+      b.onclick = function () {
+        var k = b.getAttribute("data-sort");
+        if (S.sort.key === k) S.sort.dir = S.sort.dir === 1 ? -1 : 1;
+        else S.sort = { key: k, dir: 1 };
+        saveSort(); renderSortHead(); renderList();
+      };
+    });
+  }
 
   function $(id) { return document.getElementById(id); }
   function nowIso() { return new Date().toISOString(); }
@@ -374,6 +421,37 @@
     favBox.hidden = !fh;
     favBox.innerHTML = fh;
   }
+  /* 한 줄 = 썸네일 44 · 음식명 · 분류 · 조회 · 하트 — 500장까지 촘촘하게 보이도록 */
+  function rowHtml(d) {
+    var t = thumbOf(d);
+    var v = +d.views || 0;
+    return '<div class="card" data-id="' + C.esc(d.id) + '">' +
+      '<a class="cardlink" href="#/r/' + encodeURIComponent(d.id) + '">' +
+      '<span class="thumb' + (t && t === d.originalScan ? " scan" : "") + '">' + (t ? '<img src="' + C.esc(t) + '" alt="" loading="lazy">' : "") + "</span>" +
+      '<h3>〈 ' + C.esc(d.title) + " 〉</h3>" +
+      '<span class="cat">' + C.esc(d.nation) + "·" + C.esc(d.kind) + "</span>" +
+      '<span class="vw">' + (v ? v + "회" : "") + "</span>" +
+      "</a>" +
+      '<button type="button" class="cstar edit-only' + (d.fav ? " on" : "") + '" data-star="' + C.esc(d.id) + '" title="' +
+      (d.fav ? "즐겨찾기에서 빼기" : "즐겨찾기에 담기") + '" aria-label="' + (d.fav ? "즐겨찾기에서 빼기" : "즐겨찾기에 담기") + '">' +
+      (d.fav ? "♥" : "♡") + "</button></div>";
+  }
+  function appendRows() {
+    var grid = $("grid");
+    var list = S.listCache || [];
+    var next = list.slice(S.shown, S.shown + 50);
+    if (!next.length) return;
+    S.shown += next.length;
+    grid.insertAdjacentHTML("beforeend", next.map(rowHtml).join(""));
+  }
+  function onScrollMore() {
+    if (S.view !== "list") return;
+    if (window.innerHeight + window.pageYOffset < document.body.offsetHeight - 500) return;
+    if (S.shown >= (S.listCache || []).length) return;
+    appendRows();
+  }
+  window.addEventListener("scroll", onScrollMore, { passive: true });
+
   function renderList() {
     if (S.view !== "list") return;
     var all = recipesArray();
@@ -384,27 +462,14 @@
       $("count").textContent = "";
       return;
     }
-    var list = C.sortDocs(all.filter(function (d) {
+    var list = sortList(all.filter(function (d) {
       return C.matches(d, { q: S.q, nation: S.nation, kind: S.kind });
     }));
+    S.listCache = list;
     var grid = $("grid");
-    grid.innerHTML = list.map(function (d) {
-      var t = thumbOf(d);
-      var first = d.ingredients.items.map(function (x) { return x.text; }).join(" · ");
-      var v = +d.views || 0;
-      return '<div class="card" data-id="' + C.esc(d.id) + '">' +
-        '<a class="cardlink" href="#/r/' + encodeURIComponent(d.id) + '">' +
-        '<span class="thumb' + (t && t === d.originalScan ? " scan" : "") + '">' + (t ? '<img src="' + C.esc(t) + '" alt="" loading="lazy">' : "") +
-        (d.samples && d.samples.length ? '<span class="tag">사진 ' + d.samples.length + "장</span>" : "") + "</span>" +
-        '<span class="body"><h3>〈 ' + C.esc(d.title) + " 〉</h3>" +
-        '<span class="meta">' + C.esc(d.nation) + " · " + C.esc(d.kind) +
-        (v ? ' · <span class="meta-v">조회 ' + v + "회</span>" : "") + "</span>" +
-        '<span class="prev">' + C.esc(first || d.steps.items.map(function (s) { return s.text; }).join(" ").slice(0, 60)) + "</span>" +
-        "</span></a>" +
-        '<button type="button" class="cstar edit-only' + (d.fav ? " on" : "") + '" data-star="' + C.esc(d.id) + '" title="' +
-        (d.fav ? "즐겨찾기에서 빼기" : "즐겨찾기에 담기") + '" aria-label="' + (d.fav ? "즐겨찾기에서 빼기" : "즐겨찾기에 담기") + '">' +
-        (d.fav ? "♥" : "♡") + "</button></div>";
-    }).join("");
+    S.shown = 50;
+    grid.innerHTML = "";
+    appendRows();
     renderHeroArea();
     $("empty").hidden = list.length > 0;
     if (!list.length && all.length) {
@@ -582,7 +647,7 @@
         }).join("") + "</div></div>" : "") +
       (d.samples.length ?
         '<div class="sec"><h3>📷 참고 사진 <span class="cnt">' + d.samples.length + "장</span></h3>" +
-        '<p class="hint">인터넷에서 찾은 참고 사진입니다. 눌러서 크게 보세요.</p>' +
+        '<p class="hint">직접 찍은 실제 사진과 인터넷 참고 사진입니다. 눌러서 크게 보세요.</p>' +
         '<div class="gal' + (d.samples.length > 3 ? " folded" : "") + '" id="gal">' + d.samples.map(function (s, i) {
           return '<button class="' + (i >= 3 ? "extra" : "") + '" data-i="' + i + '"><img src="' + C.esc(s.src) + '" alt="참고 사진 ' + (i + 1) + '" loading="lazy"></button>';
         }).join("") + "</div>" +
@@ -1340,6 +1405,8 @@
     /* 목록 카드 배치 비교용 — 주소에 ?list=b 를 붙이면 2열 카드(B안)로 보인다 */
     if (/[?&]list=b(?:&|$)/.test(location.search)) document.body.classList.add("list-b");
     $("subline").textContent = VIEW_ONLY ? "친구에게 공유된 조회 전용 화면" : "손글씨 레시피 보물함";
+    loadSort();
+    renderSortHead();
     renderFilters();
     bindEditor();
 
