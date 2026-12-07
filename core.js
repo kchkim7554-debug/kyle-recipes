@@ -3164,7 +3164,7 @@ var RC_CORE = (function () {
     { id: "mneul-chip", doc: GARLIC_CHIP },
     { id: "steak", doc: STEAK },
     { id: "yachae-gui", doc: YACHAE_GUI },
-    { id: "galic-seafood", doc: GALIC_SEAFOOD },
+    { id: "galic-seafood", doc: GARLIC_SEAFOOD },
     { id: "galbitang", doc: GALBITANG },
     { id: "gambas", doc: GAMBAS }
   ];
