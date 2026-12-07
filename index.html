@@ -22,7 +22,7 @@
 <script>
 /* 설치 창(beforeinstallprompt)을 가장 먼저 잡아 둔다 — pwa.js 가 늦게 떠도 놓치지 않게 */
 window.__RC_BIP__ = null;
-window.RC_APP_VERSION = "20261207w";
+window.RC_APP_VERSION = "20261207x";
 window.addEventListener("beforeinstallprompt", function (e) {
   try { e.preventDefault(); } catch (err) {}
   window.__RC_BIP__ = e;
@@ -151,6 +151,7 @@ a.card{text-decoration:none;color:inherit}
 #grid .card{
   flex-direction:row;align-items:center;gap:4px;padding:6px 8px;border:0;border-radius:0;
   border-bottom:1px solid #edf2f0;background:none;box-shadow:none;
+  min-height:56px;height:auto;            /* 짧은 음식명은 56px 촘촘하게, 긴 이름만 2줄로 늘어난다 */
 }
 #grid .card .cardlink{
   display:grid;grid-template-columns:44px minmax(0,1fr) 66px 34px;align-items:center;gap:8px;
@@ -162,8 +163,9 @@ a.card{text-decoration:none;color:inherit}
 #grid .card .prev{display:none}
 #grid .card .body{padding:0}
 #grid .card h3{
-  margin:0;font-size:16.5px;line-height:1.2;font-weight:800;font-family:inherit;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);letter-spacing:-.02em;
+  margin:0;font-size:16.5px;font-weight:800;font-family:inherit;color:var(--ink);letter-spacing:-.02em;
+  /* 음식명은 절대 잘리지 않게 — 넘치면 2줄로 끝까지 보여 준다 */
+  white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.28;
 }
 #grid .card .cat{font-size:11px;line-height:1.2;color:#7d918c;font-weight:700;letter-spacing:-.03em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -692,8 +694,8 @@ body.viewonly .edit-only{display:none!important}
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
-<script src="core.js?v=20261207w"></script>
-<script src="pwa.js?v=20261207w"></script>
-<script src="app.js?v=20261207w"></script>
+<script src="core.js?v=20261207x"></script>
+<script src="pwa.js?v=20261207x"></script>
+<script src="app.js?v=20261207x"></script>
 </body>
 </html>

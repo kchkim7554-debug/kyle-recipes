@@ -3187,6 +3187,1046 @@ var RC_CORE = (function () {
     originalScan: "originals/gambas.jpg"
   };
 
+  /* =====================================================================
+     2026-12-07 밤 — 사용자가 보낸 손글씨 3장 더 (스트라치아텔라 · 잔 멸치 마늘 볶음 · 미나리 곰탕 토핑)
+     ===================================================================== */
+  var STRACCHIATELLA = {
+  "v": 1,
+  "title": "스트라치아텔라",
+  "head": {
+    "text": "— 김영빈 · 수라재",
+    "color": "green"
+  },
+  "nation": "양식",
+  "kind": "메인요리",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "items": [
+      {
+        "text": "1. 생모짜렐라 1개 200g",
+        "color": "ink",
+        "underline": "none",
+        "pu": {
+          "text": "생모짜렐라 1개",
+          "color": "pink"
+        },
+        "note": "원형",
+        "bubble": "",
+        "noteColor": "pink"
+      },
+      {
+        "text": "마스카포네 치즈 80~120g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "text": "생크림 50~100ml",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "text": "소금 3~4꼬집",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      }
+    ],
+    "box": {
+      "show": false,
+      "label": "* 양념",
+      "labelColor": "red",
+      "lines": [],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "text": "모짜렐라를 체에 밭쳐",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "유청에서 꺼내 수분을 제거한다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "text": "모짜렐라를 손이나 가위로 찢어",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "작시 쪼개어준다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "3",
+        "text": "마스카포네 치즈는 그릇에 담고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "부드럽게 풀어놓다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "4",
+        "text": "생크림을 넣어서",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "농도를 원하는 대로 조정시킨",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "소금으로 간을 맞춘다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "5",
+        "text": "냉장에서 1~2시간 숙성하면",
+        "color": "ink",
+        "underline": "none",
+        "pu": {
+          "text": "1~2시간",
+          "color": "pink"
+        },
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "지방이 굳고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "모짜렐라의 섬유 구조가",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "유청을 품어면서",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "스트라치아텔라가 완성여진다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "* 뻑뻑한 농도 원하시면",
+        "color": "ink",
+        "pu": {
+          "text": "뻑뻑한 농도",
+          "color": "green"
+        },
+        "pu2": null
+      },
+      {
+        "text": "퍼지지 않고 몽우리지고",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "마스카포네 치즈를 넣고",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "생크림 양은 줄인다.",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "* 부드러운 상태를 좋아하면",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "마스카포네는 적고",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "생크림은 외에로 넣어준다",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "samples/stracchiatella-04.jpg + SRC_V",
+      "credit": "만개의레시피 #6984313 「부라타치즈, 집에서 뚝딱 만들어부렸다」",
+      "source": "https://www.10000recipe.com/recipe/6984313"
+    },
+    {
+      "src": "samples/stracchiatella-06.jpg + SRC_V",
+      "credit": "만개의레시피 #7078194 「부라타치즈 먹는 법」",
+      "source": "https://www.10000recipe.com/recipe/7078194"
+    },
+    {
+      "src": "samples/stracchiatella-02.jpg + SRC_V",
+      "credit": "위키미디어 공용 「Stracciatella di Bufala, with tomatoes」 CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Stracciatella_di_Bufala,_with_tomatoes.jpg"
+    },
+    {
+      "src": "samples/stracchiatella-03.jpg + SRC_V",
+      "credit": "위키미디어 공용 「Pomodoro con stracciatella」 CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pomodoro_con_stracciatella_(cropped).jpg"
+    }
+  ],
+  "originalScan": "originals/strachiatella.jpg"
+};
+
+  var MYEOLCHI_MAREUL = {
+  "v": 1,
+  "title": "잔 멸치 마늘 볶음",
+  "head": {
+    "text": "— 김영빈 · 수라재",
+    "color": "green"
+  },
+  "nation": "한식",
+  "kind": "밑반찬",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "items": [
+      {
+        "text": "1. 잔 멸치 50g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "text": "2. 식용유 2~3T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "text": "마늘 반 줌",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "text": "소금 약간",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "text": "3. 물엿 2~3T",
+        "color": "ink",
+        "underline": "green",
+        "pu": null,
+        "note": "",
+        "bubble": "",
+        "group": true
+      },
+      {
+        "text": "예) 올리고당 2~3T",
+        "color": "green",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": "",
+        "group": true
+      },
+      {
+        "text": "예) 설탕 1T",
+        "color": "green",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": "",
+        "group": true
+      },
+      {
+        "text": "맛술 2T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": "",
+        "group": true
+      },
+      {
+        "text": "물 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": "",
+        "group": true
+      },
+      {
+        "text": "4. 통깨 · 참기름",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      }
+    ],
+    "box": {
+      "show": false,
+      "label": "* 양념",
+      "labelColor": "red",
+      "lines": [],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "text": "멸치 : 지저분한 것을 골라내고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "씻어 내린다",
+        "color": "ink",
+        "underline": "none",
+        "pu": {
+          "text": "씻어",
+          "color": "pink"
+        },
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "(잔 멸치의 잔 가시·간 등을 씨에 씨켜야",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "깨끗한 멸치 볶음을 만들 수 있다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "→ 이 불순물이 볶음에 타서",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "타서 없애고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "익지저해는 볶음을 대상고 못 해",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "방해된다)",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "text": "마늘 : 편썰기",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "적당하게 편으로 썰어 편썰다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "3",
+        "text": "팬에 오일은 약간 두르고",
+        "color": "ink",
+        "underline": "none",
+        "pu": {
+          "text": "약간",
+          "color": "red"
+        },
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "약간 정도의 불에 향을 올리다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "(워 세면 향이 바로가 정에 오일에 타서",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "강한 향이 남고 풍미도 남지 않는다)",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "4",
+        "text": "마늘향이 충분히 우러나면",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "마늘에서 오일은 없져 난다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "5",
+        "text": "다시 잔멸치를 넣고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "중불로 볶아 낸다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "6",
+        "text": "충격에서 갑자기 불리내면은 타서",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "익사가지 고생신다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "(생강·마늘·콩 등을 원리에 넣어",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "따라서 팬 자체가 열이 너무 많으면 뒤",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "가열에 붙어서 자주 비게 되면 뒤",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "명지에 생아줘야)",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "7",
+        "text": "깨와 참기름을 부쳐 고루 섞은 뒤",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "그릇 접시에 옮겨서",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "재빨리 냉각한 뒤",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "완전히 식으면 밀폐용기에 넣어 보관한다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "Tip : 간은 마늘에만 살짝 · 멸치는 단맛만",
+        "color": "green",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "Tip : 중요한건 불 · 중불에서 중약불로 은은하게 볶는다",
+        "color": "green",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "* 마늘향이 베인 오일을",
+        "color": "ink",
+        "pu": {
+          "text": "마늘향이 베인 오일",
+          "color": "green"
+        },
+        "pu2": null
+      },
+      {
+        "text": "간편하게 고르게 코팅해야",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "타지 않거나 눌어붙지 않는다",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "이때 마늘을 적으면 마늘향이",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "오일에 코팅에 맞춰 볶는다",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "자세히 볶으면 센 불에",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "계속하면 마늘 가루가 타일 것만",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "골고루 섞어 볶아",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "* 볶음 요리 후 윤기를 오래 유지 하려면",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "마늘이 있는 팬에 두면",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "전혀 안된다",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "켜져있는 동안 마늘이",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "미열에 놓아버리기 때문에",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "자꾸 더 오래 두면서 살아지고",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "완전히 시커멓게 변합니다",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "samples/myeolchi-mareul-00.jpg + SRC_V",
+      "credit": "만개의레시피 #6876863 「갈릭 잔멸치볶음 — 청양고추도 팍팍 넣어 고소 칼칼하게」",
+      "source": "https://www.10000recipe.com/recipe/6876863"
+    },
+    {
+      "src": "samples/myeolchi-mareul-01.jpg + SRC_V",
+      "credit": "만개의레시피 #6948854 「들기름 듬뿍 넣어 촉촉한 잔멸치 볶음 만들기」",
+      "source": "https://www.10000recipe.com/recipe/6948854"
+    },
+    {
+      "src": "samples/myeolchi-mareul-04.jpg + SRC_V",
+      "credit": "만개의레시피 #6909512 「잔멸치볶음」",
+      "source": "https://www.10000recipe.com/recipe/6909512"
+    },
+    {
+      "src": "samples/myeolchi-mareul-02.jpg + SRC_V",
+      "credit": "만개의레시피 #6839837 「잔멸치볶음 · 호두멸치볶음 맛있게 만드는 법」",
+      "source": "https://www.10000recipe.com/recipe/6839837"
+    }
+  ],
+  "originalScan": "originals/myeolchi-mareul-bokkeum.jpg"
+};
+
+  var MINARI_TOPPING = {
+  "v": 1,
+  "title": "미나리 곰탕 토핑",
+  "head": {
+    "text": "— 김영빈 · 수라재",
+    "color": "green"
+  },
+  "nation": "한식",
+  "kind": "밑반찬",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "items": [
+      {
+        "text": "1. 미나리 200g",
+        "color": "ink",
+        "underline": "green",
+        "pu": null,
+        "note": "예) 부추",
+        "bubble": "",
+        "noteColor": "green"
+      },
+      {
+        "text": "2. 볶은 통 들깨 50g (기호에 따라 가감)",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      }
+    ],
+    "box": {
+      "show": true,
+      "label": "* 양념",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "멸치액젓 20g",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "note": "삼게 멸치액젓 구매",
+          "noteColor": "pink",
+          "bubble": ""
+        },
+        {
+          "text": "간장 10g",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "note": "샘표 501",
+          "noteColor": "pink",
+          "bubble": ""
+        },
+        {
+          "text": "설탕 2g",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "note": "백설탕 ★",
+          "noteColor": "green",
+          "bubble": ""
+        }
+      ],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "준비단계 · 만들기",
+    "items": [
+      {
+        "no": "준비 1",
+        "text": "미나리 : 뿌리와 잎, 줄기를 제거하고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "흐르는 물에 3회 세척",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "→ 깨끗이 씻어 물기를 탈탈히 제거해 준비",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "(미나리가 짧으면 어슷썰어서 사용해도 좋음 · 볶음시간이 짧지만 부드러운 식감을 위해 데치는 시간이 긴 것을 사용한다)",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "1",
+        "text": "미나리 : 끓는 물에 짧게 데쳐낸다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "(끓는 물에 5초간)",
+        "bubble": "",
+        "noteColor": "pink"
+      },
+      {
+        "no": "2",
+        "text": "양념을 미리 섞는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "(양념이 충분한 것이 아니라",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "양념이 묻은 듯 맺힌 정도가 point)",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "→ 깨가 없이 없으면",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "양념의 맺힌 임자로",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "씹힐 때 올라",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "양념은 적당히 보들보들한 상태 /",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      },
+      {
+        "no": "3",
+        "text": "그릇에 옮겨 담아 통깨 뿌려낸다.",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "note": "",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "* 양념이 살짝만 미나리를 감싼 정도 !!",
+        "color": "pink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "생미나리 생생한 향이 남으면 그 정도가 좋다",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "* 웬만하면 자기 나온 양념은 쓴다",
+        "color": "pink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "특히 설탕은 백설탕 !!",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "samples/minari-topping-00.jpg + SRC_V",
+      "credit": "만개의레시피 #6863267 「향긋한 미나리무침 만들기」",
+      "source": "https://www.10000recipe.com/recipe/6863267"
+    },
+    {
+      "src": "samples/minari-topping-02.jpg + SRC_V",
+      "credit": "만개의레시피 #6953605 「미나리 무침 — 향긋한 봄내음 가득한 봄미나리 무침」",
+      "source": "https://www.10000recipe.com/recipe/6953605"
+    },
+    {
+      "src": "samples/minari-topping-03.jpg + SRC_V",
+      "credit": "만개의레시피 #6885907 「미나리무침 입안 향기가득」",
+      "source": "https://www.10000recipe.com/recipe/6885907"
+    },
+    {
+      "src": "samples/minari-topping-01.jpg + SRC_V",
+      "credit": "만개의레시피 #6910277 「미나리무침 만들기 — 향긋한 봄나물 반찬」",
+      "source": "https://www.10000recipe.com/recipe/6910277"
+    }
+  ],
+  "originalScan": "originals/minari-gomtang-topping.jpg"
+};
+
   /* ---- 기존 9건 참고 사진 4~5장으로 정리 (2026-12-07 사용자 요청) ---- */
   var KEEP_SAMPLES = {
     "hwangtae-jangajji": ["samples/hwangtae-02", "samples/hwangtae-03", "samples/hwangtae-04", "samples/hwangtae-05", "samples/hwangtae-08"],
@@ -3241,7 +4281,10 @@ var RC_CORE = (function () {
     { id: "galic-seafood", doc: GARLIC_SEAFOOD },
     { id: "galbitang", doc: GALBITANG },
     { id: "galbitang-2", doc: GALBITANG_2 },
-    { id: "gambas", doc: GAMBAS }
+    { id: "gambas", doc: GAMBAS },
+    { id: "strachiatella", doc: STRACCHIATELLA },
+    { id: "myeolchi-mareul-bokkeum", doc: MYEOLCHI_MAREUL },
+    { id: "minari-gomtang-topping", doc: MINARI_TOPPING }
   ];
   /* 기존 9건은 참고 사진을 4~5장으로 줄인다 (사용자가 찍은 실제 사진은 맨 앞 그대로) */
   SEEDS.forEach(function (s) { trimSamples(s.id, s.doc); });

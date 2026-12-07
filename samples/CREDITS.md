@@ -229,4 +229,28 @@ yukjeon-01.jpg 는 목록 카드의 대표 사진으로 씁니다.
 | gambas-01.jpg | 만개의레시피 #6944643 「간단하게 뚝딱 만드는 감바스」 <https://www.10000recipe.com/recipe/6944643> |
 | gambas-02.jpg | 만개의레시피 #6884805 「감바스 알 아히요 만들기」 <https://www.10000recipe.com/recipe/6884805> |
 
+### 2026-12-07 밤 추가 3건 (김영빈 · 수라재 손글씨)
+| 레시피 | 대표사진 | 참고 사진 |
+| --- | --- | --- |
+| 스트라치아텔라 | stracchiatella-04 (인터넷) | stracchiatella-04·06, 02·03 (4장) |
+| 잔 멸치 마늘 볶음 | myeolchi-mareul-00 (인터넷) | myeolchi-mareul-00·01·04·02 (4장) |
+| 미나리 곰탕 토핑 | minari-topping-00 (인터넷) | minari-topping-00·02·03·01 (4장) |
+
+| 파일 | 출처 |
+| --- | --- |
+| stracchiatella-04.jpg | 만개의레시피 #6984313 「부라타치즈, 집에서 뚝딱 만들어부렸다」 <https://www.10000recipe.com/recipe/6984313> |
+| stracchiatella-06.jpg | 만개의레시피 #7078194 「부라타치즈 먹는 법」 <https://www.10000recipe.com/recipe/7078194> |
+| stracchiatella-02.jpg | 위키미디어 공용 「Stracciatella di Bufala, with tomatoes」 CC BY-SA 3.0 <https://commons.wikimedia.org/wiki/File:Stracciatella_di_Bufala,_with_tomatoes.jpg> |
+| stracchiatella-03.jpg | 위키미디어 공용 「Pomodoro con stracciatella」 CC BY-SA 3.0 <https://commons.wikimedia.org/wiki/File:Pomodoro_con_stracciatella_(cropped).jpg> |
+| myeolchi-mareul-00.jpg | 만개의레시피 #6876863 「갈릭 잔멸치볶음 — 청양고추도 팍팍 넣어 고소 칼칼하게」 <https://www.10000recipe.com/recipe/6876863> |
+| myeolchi-mareul-01.jpg | 만개의레시피 #6948854 「들기름 듬뿍 넣어 촉촉한 잔멸치 볶음 만들기」 <https://www.10000recipe.com/recipe/6948854> |
+| myeolchi-mareul-04.jpg | 만개의레시피 #6909512 「잔멸치볶음」 <https://www.10000recipe.com/recipe/6909512> |
+| myeolchi-mareul-02.jpg | 만개의레시피 #6839837 「잔멸치볶음 · 호두멸치볶음 맛있게 만드는 법」 <https://www.10000recipe.com/recipe/6839837> |
+| minari-topping-00.jpg | 만개의레시피 #6863267 「향긋한 미나리무침 만들기」 <https://www.10000recipe.com/recipe/6863267> |
+| minari-topping-01.jpg | 만개의레시피 #6910277 「미나리무침 만들기 — 향긋한 봄나물 반찬」 <https://www.10000recipe.com/recipe/6910277> |
+| minari-topping-02.jpg | 만개의레시피 #6953605 「미나리 무침 — 향긋한 봄내음 가득한 봄미나리 무침」 <https://www.10000recipe.com/recipe/6953605> |
+| minari-topping-03.jpg | 만개의레시피 #6885907 「미나리무침 입안 향기가득」 <https://www.10000recipe.com/recipe/6885907> |
+
+원본 스캔: `originals/strachiatella.jpg` · `myeolchi-mareul-bokkeum.jpg` · `minari-gomtang-topping.jpg`
+
 원본 스캔: `originals/mneul-chip.jpg` · `steak.jpg` · `yachae-gui.jpg` · `galic-seafood.jpg` · `galbitang.jpg`(〈갈비탕 1〉) · `galbitang-2.jpg`(〈갈비탕 2〉) · `gambas.jpg`

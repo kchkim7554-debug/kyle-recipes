@@ -761,6 +761,7 @@
   var LB = {
     lockY: 0, drag: null, settle: null,
     z: 1, px: 0, py: 0,                       /* 확대 배율 · 이동량 */
+    pushed: false,                            /* 라이트박스용으로 쌓은 히스토리 칸이 있는지 */
     ptrs: {}, pinch: null,                    /* 손가락 추적 */
     tapAt: 0, tapX: 0, tapY: 0, tapTimer: null
   };
@@ -861,8 +862,15 @@
   function openLb(items, i) {
     S.lb.items = items || []; S.lb.i = i || 0;
     if (!S.lb.items.length) return;
-    if (!lbOpen()) lbLockScroll();
+    var wasOpen = lbOpen();
+    if (!wasOpen) lbLockScroll();
     $("lightbox").hidden = false;
+    /* 안드로이드 뒤로가기가 상세 화면까지 함께 닫아 버리지 않도록 히스토리를 한 칸 쌓는다.
+       라이트박스 안에서 사진을 넘길 때는 이미 쌓인 칸을 그대로 쓴다. */
+    if (!wasOpen) {
+      try { history.pushState({ rcLb: 1 }, ""); LB.pushed = true; }
+      catch (e) { LB.pushed = false; }
+    }
     drawLb(0);
     lbPreload();
   }
@@ -909,13 +917,19 @@
     lbPreload();
   }
 
-  function closeLb() {
+  function closeLb(fromPop) {
     if (!lbOpen()) return;
     LB.drag = null;
     if (LB.settle) { clearTimeout(LB.settle); LB.settle = null; }
     $("lightbox").hidden = true;
     lbImgReset();
     lbUnlockScroll();
+    /* 화면에서 직접 닫았으면(× · 배경 · 가운데 탭 · Esc) 쌓아 둔 칸을 되돌려
+       다음 뒤로가기가 정상적으로 목록/상세를 오가게 한다. */
+    if (!fromPop && LB.pushed) {
+      LB.pushed = false;
+      try { history.back(); } catch (e) {}
+    }
   }
 
   /* 탭으로 닫으면 그 탭이 뒤에 있는 썸네일까지 눌러 버리는 일이 없게, 바로 뒤따라오는 클릭 한 번을 삼킨다 */
@@ -1527,7 +1541,7 @@
     });
     $("qClear").onclick = function () { q.value = ""; S.q = ""; $("qClear").hidden = true; renderList(); q.focus(); };
 
-    $("lbClose").onclick = closeLb;
+    $("lbClose").onclick = function () { closeLb(false); };
     $("lbPrev").onclick = function (e) { e.stopPropagation(); lbStep(-1); };
     $("lbNext").onclick = function (e) { e.stopPropagation(); lbStep(1); };
     bindLbGestures();
@@ -1539,6 +1553,10 @@
     });
 
     window.addEventListener("hashchange", route);
+    /* 라이트박스가 열려 있을 때의 뒤로가기(안드로이드 하단 버튼 포함)는 라이트박스만 닫는다 */
+    window.addEventListener("popstate", function () {
+      if (lbOpen()) { LB.pushed = false; closeLb(true); }
+    });
     window.RC_TOAST = toast;
     route();
     startFirebase();
