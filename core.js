@@ -3441,22 +3441,22 @@ var RC_CORE = (function () {
   },
   "samples": [
     {
-      "src": "samples/stracchiatella-04.jpg + SRC_V",
+      "src": "samples/stracchiatella-04.jpg" + SRC_V,
       "credit": "만개의레시피 #6984313 「부라타치즈, 집에서 뚝딱 만들어부렸다」",
       "source": "https://www.10000recipe.com/recipe/6984313"
     },
     {
-      "src": "samples/stracchiatella-06.jpg + SRC_V",
+      "src": "samples/stracchiatella-06.jpg" + SRC_V,
       "credit": "만개의레시피 #7078194 「부라타치즈 먹는 법」",
       "source": "https://www.10000recipe.com/recipe/7078194"
     },
     {
-      "src": "samples/stracchiatella-02.jpg + SRC_V",
+      "src": "samples/stracchiatella-02.jpg" + SRC_V,
       "credit": "위키미디어 공용 「Stracciatella di Bufala, with tomatoes」 CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Stracciatella_di_Bufala,_with_tomatoes.jpg"
     },
     {
-      "src": "samples/stracchiatella-03.jpg + SRC_V",
+      "src": "samples/stracchiatella-03.jpg" + SRC_V,
       "credit": "위키미디어 공용 「Pomodoro con stracciatella」 CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Pomodoro_con_stracciatella_(cropped).jpg"
     }
@@ -3953,22 +3953,22 @@ var RC_CORE = (function () {
   },
   "samples": [
     {
-      "src": "samples/myeolchi-mareul-00.jpg + SRC_V",
+      "src": "samples/myeolchi-mareul-00.jpg" + SRC_V,
       "credit": "만개의레시피 #6876863 「갈릭 잔멸치볶음 — 청양고추도 팍팍 넣어 고소 칼칼하게」",
       "source": "https://www.10000recipe.com/recipe/6876863"
     },
     {
-      "src": "samples/myeolchi-mareul-01.jpg + SRC_V",
+      "src": "samples/myeolchi-mareul-01.jpg" + SRC_V,
       "credit": "만개의레시피 #6948854 「들기름 듬뿍 넣어 촉촉한 잔멸치 볶음 만들기」",
       "source": "https://www.10000recipe.com/recipe/6948854"
     },
     {
-      "src": "samples/myeolchi-mareul-04.jpg + SRC_V",
+      "src": "samples/myeolchi-mareul-04.jpg" + SRC_V,
       "credit": "만개의레시피 #6909512 「잔멸치볶음」",
       "source": "https://www.10000recipe.com/recipe/6909512"
     },
     {
-      "src": "samples/myeolchi-mareul-02.jpg + SRC_V",
+      "src": "samples/myeolchi-mareul-02.jpg" + SRC_V,
       "credit": "만개의레시피 #6839837 「잔멸치볶음 · 호두멸치볶음 맛있게 만드는 법」",
       "source": "https://www.10000recipe.com/recipe/6839837"
     }
@@ -4204,22 +4204,22 @@ var RC_CORE = (function () {
   },
   "samples": [
     {
-      "src": "samples/minari-topping-00.jpg + SRC_V",
+      "src": "samples/minari-topping-00.jpg" + SRC_V,
       "credit": "만개의레시피 #6863267 「향긋한 미나리무침 만들기」",
       "source": "https://www.10000recipe.com/recipe/6863267"
     },
     {
-      "src": "samples/minari-topping-02.jpg + SRC_V",
+      "src": "samples/minari-topping-02.jpg" + SRC_V,
       "credit": "만개의레시피 #6953605 「미나리 무침 — 향긋한 봄내음 가득한 봄미나리 무침」",
       "source": "https://www.10000recipe.com/recipe/6953605"
     },
     {
-      "src": "samples/minari-topping-03.jpg + SRC_V",
+      "src": "samples/minari-topping-03.jpg" + SRC_V,
       "credit": "만개의레시피 #6885907 「미나리무침 입안 향기가득」",
       "source": "https://www.10000recipe.com/recipe/6885907"
     },
     {
-      "src": "samples/minari-topping-01.jpg + SRC_V",
+      "src": "samples/minari-topping-01.jpg" + SRC_V,
       "credit": "만개의레시피 #6910277 「미나리무침 만들기 — 향긋한 봄나물 반찬」",
       "source": "https://www.10000recipe.com/recipe/6910277"
     }
