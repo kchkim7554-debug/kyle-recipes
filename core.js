@@ -507,7 +507,7 @@ var RC_CORE = (function () {
       }
     ],
     "group": {
-      "label": "",
+      "label": "입자가 고운 쌀은\n양 줄여서",
       "color": "pink",
       "lineColor": "purple"
     },
@@ -1979,8 +1979,8 @@ var RC_CORE = (function () {
       },
       {
         "no": "",
-        "lead": "",
-        "text": "소금을 뿌려 굽는다",
+        "lead": "소금을 뿌려 굽는다",
+        "text": "",
         "color": "ink",
         "underline": "none",
         "pu": null,
@@ -2640,8 +2640,8 @@ var RC_CORE = (function () {
       },
       {
         "no": "4",
-        "lead": "",
-        "text": "달군 팬에 소고기를 올리고 스테이크시즈닝을 뿌려 굽는다",
+        "lead": "달군 팬에 소고기를 올리고 스테이크시즈닝을 뿌려 굽는다",
+        "text": "",
         "color": "ink",
         "underline": "none",
         "pu": null,
