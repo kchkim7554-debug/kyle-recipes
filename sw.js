@@ -4,7 +4,7 @@
    새 워커는 waiting 으로 남고, 화면의 [🆕 지금 업데이트] 가
    SKIP_WAITING 을 보낼 때만 넘겨받는다(자동 새로고침 없음).
    ========================================================= */
-const VERSION = "20261207o";
+const VERSION = "20261207p";
 
 self.addEventListener("install", function () {});
 
