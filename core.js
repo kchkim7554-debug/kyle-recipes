@@ -3143,7 +3143,7 @@ var RC_CORE = (function () {
 
   /* ---- 감바스 ---- */
   var GAMBAS = {
-    v: 1, title: "감바스", head: { text: "—— 식사·술안주!", color: "green" },
+    v: 1, title: "감바스", head: { text: "식사·술안주!", color: "green" },
     nation: "양식", kind: "메인요리", by: "헵번", leaf: true,
     ingredients: {
       label: "재료",
@@ -3194,7 +3194,7 @@ var RC_CORE = (function () {
   "v": 1,
   "title": "스트라치아텔라",
   "head": {
-    "text": "— 김영빈 · 수라재",
+    "text": "김영빈 · 수라재",
     "color": "green"
   },
   "nation": "양식",
@@ -3468,7 +3468,7 @@ var RC_CORE = (function () {
   "v": 1,
   "title": "잔 멸치 마늘 볶음",
   "head": {
-    "text": "— 김영빈 · 수라재",
+    "text": "김영빈 · 수라재",
     "color": "green"
   },
   "nation": "한식",
@@ -3980,7 +3980,7 @@ var RC_CORE = (function () {
   "v": 1,
   "title": "미나리 곰탕 토핑",
   "head": {
-    "text": "— 김영빈 · 수라재",
+    "text": "김영빈 · 수라재",
     "color": "green"
   },
   "nation": "한식",
