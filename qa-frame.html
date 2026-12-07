@@ -20,7 +20,7 @@
   var f = document.getElementById("f");
   f.width = w; f.height = h;
   f.style.width = w + "px"; f.style.height = h + "px";
-  f.src = "./?t=qa" + (mode ? "&mode=" + mode : "") + (q.get("list") ? "&list=" + q.get("list") : "") + (hsh ? "#" + hsh : "");
+  f.src = "./?t=qa" + Date.now() + (mode ? "&mode=" + mode : "") + (q.get("list") ? "&list=" + q.get("list") : "") + (hsh ? "#" + hsh : "");
   f.onload = function () {
     try { var d = f.contentDocument; if (!d) return; d.documentElement.style.setProperty("--qa", "1"); } catch (e) {}
   };
