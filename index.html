@@ -22,7 +22,7 @@
 <script>
 /* 설치 창(beforeinstallprompt)을 가장 먼저 잡아 둔다 — pwa.js 가 늦게 떠도 놓치지 않게 */
 window.__RC_BIP__ = null;
-window.RC_APP_VERSION = "20261207s";
+window.RC_APP_VERSION = "20261207t";
 window.addEventListener("beforeinstallprompt", function (e) {
   try { e.preventDefault(); } catch (err) {}
   window.__RC_BIP__ = e;
@@ -162,8 +162,8 @@ a.card{text-decoration:none;color:inherit}
 #grid .card .prev{display:none}
 #grid .card .body{padding:0}
 #grid .card h3{
-  margin:0;font-size:18px;line-height:1.15;font-weight:700;font-family:var(--hand);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);letter-spacing:0;
+  margin:0;font-size:16.5px;line-height:1.2;font-weight:800;font-family:inherit;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);letter-spacing:-.02em;
 }
 #grid .card .cat{font-size:11px;line-height:1.2;color:#7d918c;font-weight:700;letter-spacing:-.03em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -692,8 +692,8 @@ body.viewonly .edit-only{display:none!important}
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
-<script src="core.js?v=20261207s"></script>
-<script src="pwa.js?v=20261207s"></script>
-<script src="app.js?v=20261207s"></script>
+<script src="core.js?v=20261207t"></script>
+<script src="pwa.js?v=20261207t"></script>
+<script src="app.js?v=20261207t"></script>
 </body>
 </html>

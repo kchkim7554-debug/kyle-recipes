@@ -2835,7 +2835,7 @@ var RC_CORE = (function () {
      2026-12-07 밤 — MYBOX 신규 12장(손글씨 7장 + 음식 사진 5장)에서 옮긴 6건
      손글씨 7장 중 〈갈비탕〉이 2장이라 레시피는 6건이다.
      ===================================================================== */
-  var SRC_V = "?v=20261207s";
+  var SRC_V = "?v=20261207t";
 
   /* ---- 마늘칩 만들기 ---- */
   var GARLIC_CHIP = {
@@ -2866,9 +2866,9 @@ var RC_CORE = (function () {
         { no: "3", text: "파마잔 치즈나 오븐으로 간한다", color: "ink", underline: "none", pu: null, note: "", bubble: "" }
       ],
       tips: [
-        { text: "• 샐러 완전 밀봉 후 냉동보관", color: "green", pu: { text: "완전 밀봉", color: "pink" }, pu2: null },
-        { text: "— 제습제 넣어 지퍼백에 보관", color: "pink", pu: null, pu2: null },
-        { text: "— 스테이크, 와이언주·토마토 파스타, 우동가 들어가는 샐러드 위에 토핑!", color: "green", pu: null, pu2: null }
+        { text: "샐러 완전 밀봉 후 냉동보관", color: "green", pu: { text: "완전 밀봉", color: "pink" }, pu2: null },
+        { text: "제습제 넣어 지퍼백에 보관", color: "pink", pu: null, pu2: null },
+        { text: "스테이크, 와이언주·토마토 파스타, 우동가 들어가는 샐러드 위에 토핑!", color: "green", pu: null, pu2: null }
       ]
     },
     samples: [
@@ -3000,8 +3000,8 @@ var RC_CORE = (function () {
         { no: "3", text: "갈릭소스 · 베이비 채소 · 레몬과 함께 담아낸다", color: "ink", underline: "none", pu: null, note: "", bubble: "" }
       ],
       tips: [
-        { text: "• 고운 고춧가루 뿌린다", color: "ink", pu: { text: "고운 고춧가루", color: "pink" }, pu2: null },
-        { text: "— 느끼함 잡아줌", color: "pink", pu: null, pu2: null }
+        { text: "고운 고춧가루 뿌린다", color: "ink", pu: { text: "고운 고춧가루", color: "pink" }, pu2: null },
+        { text: "느끼함 잡아줌", color: "pink", pu: null, pu2: null }
       ]
     },
     samples: [
@@ -3058,8 +3058,8 @@ var RC_CORE = (function () {
         { no: "", text: "→ 갈비탕 · 대파 · 달걀지단을 담아낸다", color: "ink", underline: "none", pu: null, note: "", bubble: "" }
       ],
       tips: [
-        { text: "• 그릇을 데워서 사용 — 후춧가루!", color: "green", pu: { text: "데워서", color: "red" }, pu2: null },
-        { text: "• 갈비맛 좋은 풍성한 갈비탕 끓이려면 이때 새우 · 전복 · 문어 등 해물 넣어주기", color: "green", pu: null, pu2: null }
+        { text: "그릇을 데워서 사용 — 후춧가루!", color: "green", pu: { text: "데워서", color: "red" }, pu2: null },
+        { text: "갈비맛 좋은 풍성한 갈비탕 끓이려면 이때 새우 · 전복 · 문어 등 해물 넣어주기", color: "green", pu: null, pu2: null }
       ]
     },
     samples: [
