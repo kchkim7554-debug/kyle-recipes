@@ -209,6 +209,7 @@
       if (!VIEW_ONLY && !S.seeding) seed();
       /* 참고 사진 4~5장 정리(schema 2) — 기존 9건도 같은 목록으로 맞춘다. 조회수·즐겨찾기는 그대로. */
       if (!VIEW_ONLY && !S.migrating && (+v.schema || 1) < 2) migrateSamples();
+      if (!VIEW_ONLY && !S.docFixing && (+v.schema || 1) === 2) { S.docFixing = true; fixNewDocs(); }
       renderCurrent();
     }, function () { startDemo("읽기 실패"); });
     setTimeout(function () { if (!S.loaded) startDemo("응답 없음"); }, 9000);
@@ -236,6 +237,28 @@
       migrating = false; S.migrating = false;
       if (changed) toast("참고 사진을 레시피마다 4~5장으로 정리했습니다");
     }, function () { migrating = false; S.migrating = false; });
+  }
+
+  /* schema 3 : 새로 올린 6건의 글자 다듬기 (불릿 겹침·'판독 불확실' 표시 제거) */
+  function fixNewDocs() {
+    if (!S.db) return;
+    var id = "galic-seafood";
+    var node = S.recipes[id];
+    if (!node || !node.current || !node.current.doc) { fbSet(PATH + "/schema", 3); return; }
+    var d = C.normDoc(node.current.doc);
+    var changed = false;
+    d.steps.tips = d.steps.tips.map(function (t) {
+      if (t.text === "— 느끼함 잡아줌") { t.text = "느끼함 잡아줌"; changed = true; }
+      return t;
+    });
+    d.ingredients.items = d.ingredients.items.map(function (l) {
+      if (l.text === "꽃소스로 씨간 3~4개" && l.note === "판독 불확실") { l.note = ""; changed = true; }
+      return l;
+    });
+    var chain = changed ? pushHistory(id, node.current.doc, "문구 정리").then(function () {
+      return fbSet(PATH + "/recipes/" + id + "/current", { doc: d, at: Date.now(), by: "헵번" });
+    }) : Promise.resolve(true);
+    chain.then(function () { return fbSet(PATH + "/schema", 3); });
   }
 
   function startDemo(reason) {
