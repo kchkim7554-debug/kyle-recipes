@@ -602,7 +602,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "* 2가지 이상의 김밥은 만들 때",
+        "text": "2가지 이상의 김밥은 만들 때",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -620,7 +620,7 @@ var RC_CORE = (function () {
         "pu2": null
       },
       {
-        "text": "* 일반김밥 5~9줄",
+        "text": "일반김밥 5~9줄",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -999,7 +999,7 @@ var RC_CORE = (function () {
         "pu2": null
       },
       {
-        "text": "* 덴다시 — 다마리간장 1T · 가쓰오다시 3T",
+        "text": "덴다시 — 다마리간장 1T · 가쓰오다시 3T",
         "color": "red",
         "pu": null,
         "pu2": null
@@ -2191,7 +2191,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "* 고기 두께에 따라",
+        "text": "고기 두께에 따라",
         "color": "green",
         "pu": null,
         "pu2": null
@@ -3393,7 +3393,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "* 뻑뻑한 농도 원하시면",
+        "text": "뻑뻑한 농도 원하시면",
         "color": "ink",
         "pu": {
           "text": "뻑뻑한 농도",
@@ -3420,7 +3420,7 @@ var RC_CORE = (function () {
         "pu2": null
       },
       {
-        "text": "* 부드러운 상태를 좋아하면",
+        "text": "부드러운 상태를 좋아하면",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -3857,7 +3857,7 @@ var RC_CORE = (function () {
         "pu2": null
       },
       {
-        "text": "* 마늘향이 베인 오일을",
+        "text": "마늘향이 베인 오일을",
         "color": "ink",
         "pu": {
           "text": "마늘향이 베인 오일",
@@ -3908,7 +3908,7 @@ var RC_CORE = (function () {
         "pu2": null
       },
       {
-        "text": "* 볶음 요리 후 윤기를 오래 유지 하려면",
+        "text": "볶음 요리 후 윤기를 오래 유지 하려면",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -4177,7 +4177,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "* 양념이 살짝만 미나리를 감싼 정도 !!",
+        "text": "양념이 살짝만 미나리를 감싼 정도 !!",
         "color": "pink",
         "pu": null,
         "pu2": null
@@ -4189,7 +4189,7 @@ var RC_CORE = (function () {
         "pu2": null
       },
       {
-        "text": "* 웬만하면 자기 나온 양념은 쓴다",
+        "text": "웬만하면 자기 나온 양념은 쓴다",
         "color": "pink",
         "pu": null,
         "pu2": null
