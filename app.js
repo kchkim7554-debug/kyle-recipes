@@ -207,9 +207,35 @@
       setSync();
       /* 새 시드가 추가되면 그것만 채운다 — 이미 있는 레시피 노드·조회수·즐겨찾기는 건드리지 않는다 */
       if (!VIEW_ONLY && !S.seeding) seed();
+      /* 참고 사진 4~5장 정리(schema 2) — 기존 9건도 같은 목록으로 맞춘다. 조회수·즐겨찾기는 그대로. */
+      if (!VIEW_ONLY && !S.migrating && (+v.schema || 1) < 2) migrateSamples();
       renderCurrent();
     }, function () { startDemo("읽기 실패"); });
     setTimeout(function () { if (!S.loaded) startDemo("응답 없음"); }, 9000);
+  }
+
+  /* schema 1 → 2 : 예전 10~11장짜리 참고 사진을 4~5장으로 줄인다 (사진만 바꾸고 나머지는 그대로) */
+  var migrating = false;
+  function migrateSamples() {
+    if (migrating || !S.db) return;
+    migrating = true; S.migrating = true;
+    var chain = Promise.resolve(true);
+    var changed = 0;
+    C.SEEDS.forEach(function (sd) {
+      var want = C.SAMPLE_Q && C.SAMPLE_Q[sd.id];
+      var node = S.recipes[sd.id];
+      if (!want || !want.length || !node || !node.current || !node.current.doc) return;
+      var cur = C.normDoc(node.current.doc);
+      if ((cur.samples || []).length === want.length) return;
+      changed++;
+      chain = chain.then(function () { return pushHistory(sd.id, cur, "사진 정리"); })
+        .then(function () { return fbSet(PATH + "/recipes/" + sd.id + "/current/doc/samples", want); })
+        .then(function () { return fbSet(PATH + "/recipes/" + sd.id + "/original/doc/samples", want); });
+    });
+    chain.then(function () { return fbSet(PATH + "/schema", 2); }).then(function () {
+      migrating = false; S.migrating = false;
+      if (changed) toast("참고 사진을 레시피마다 4~5장으로 정리했습니다");
+    }, function () { migrating = false; S.migrating = false; });
   }
 
   function startDemo(reason) {
@@ -247,7 +273,7 @@
     if (!todo.length) return;
     seeding = true;
     var ts = Date.now();
-    var chain = fbSet(PATH + "/schema", 1);
+    var chain = Promise.resolve(true);
     todo.forEach(function (s) {
       var doc = C.normDoc(s.doc);
       var base = PATH + "/recipes/" + s.id;

@@ -2835,7 +2835,7 @@ var RC_CORE = (function () {
      2026-12-07 밤 — MYBOX 신규 12장(손글씨 7장 + 음식 사진 5장)에서 옮긴 6건
      손글씨 7장 중 〈갈비탕〉이 2장이라 레시피는 6건이다.
      ===================================================================== */
-  var SRC_V = "?v=20261207t";
+  var SRC_V = "?v=20261207u";
 
   /* ---- 마늘칩 만들기 ---- */
   var GARLIC_CHIP = {
@@ -3133,20 +3133,25 @@ var RC_CORE = (function () {
   var EXTRA_USER_PHOTO = {
     "galic-steak": { src: "photos/yachae-gui.jpg" + SRC_V, credit: "카일 님이 2026-12-07 MYBOX에 올린 실제 사진 (갈릭 스테이크 · 야채구이)", source: "" }
   };
+  function pathKey(p) {
+    p = String(p || "").split("?")[0];
+    return /\.(jpg|jpeg|png|webp|gif)$/i.test(p) ? p : p + ".jpg";
+  }
   function trimSamples(id, doc) {
     var keep = KEEP_SAMPLES[id];
     if (!keep) return doc;
     var byPath = {};
-    (doc.samples || []).forEach(function (s) { byPath[String(s.src).split("?")[0]] = s; });
+    (doc.samples || []).forEach(function (s) { byPath[pathKey(s.src)] = s; });
     var out = [];
     keep.forEach(function (p) {
-      var hit = byPath[p];
-      if (hit) out.push(hit);
-      else if (EXTRA_USER_PHOTO[id] && p === String(EXTRA_USER_PHOTO[id].src).split("?")[0]) out.push(EXTRA_USER_PHOTO[id]);
+      var key = pathKey(p);
+      if (byPath[key]) out.push(byPath[key]);
+      else if (EXTRA_USER_PHOTO[id] && key === pathKey(EXTRA_USER_PHOTO[id].src)) out.push(EXTRA_USER_PHOTO[id]);
     });
-    doc.samples = out;
+    if (out.length) doc.samples = out;
     return doc;
   }
+
 
   var SEED_ID = "hwangtae-jangajji";
   var DAMARI_ID = "damari-ganjang";
@@ -3170,6 +3175,9 @@ var RC_CORE = (function () {
   ];
   /* 기존 9건은 참고 사진을 4~5장으로 줄인다 (사용자가 찍은 실제 사진은 맨 앞 그대로) */
   SEEDS.forEach(function (s) { trimSamples(s.id, s.doc); });
+  /* 사진을 4~5장으로 줄인 결과 — Firebase 쪽 기존 문서에도 같은 목록을 반영할 때 쓴다 */
+  var SAMPLE_Q = {};
+  SEEDS.forEach(function (s) { SAMPLE_Q[s.id] = (s.doc.samples || []).slice(); });
 
   /* =====================================================================
      오늘의 추천 — 날씨·계절·시간대·종류·키워드·조회수 가중치
@@ -3382,7 +3390,7 @@ var RC_CORE = (function () {
     recommend: recommend, scoreDoc: scoreDoc, hash01: hash01,
     summary: summary, HWANGTAE: HWANGTAE, SEED_ID: SEED_ID,
     DAMARI: DAMARI, DAMARI_ID: DAMARI_ID,
-    YUKJEON: YUKJEON, YUKJEON_ID: YUKJEON_ID, SEEDS: SEEDS
+    YUKJEON: YUKJEON, YUKJEON_ID: YUKJEON_ID, SEEDS: SEEDS, SAMPLE_Q: SAMPLE_Q
   };
 })();
 if (typeof window !== "undefined") window.RC_CORE = RC_CORE;
