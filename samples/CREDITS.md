@@ -170,3 +170,60 @@ yukjeon-01.jpg 는 목록 카드의 대표 사진으로 씁니다.
 | galicsteak-07.jpg | 만개의레시피 #1572462 · 낙서 「마늘 많이 먹기 갈릭 스테이크」 <https://www.10000recipe.com/recipe/1572462> |
 | galicsteak-08.jpg | 만개의레시피 #7057214 · 뿡씨스터즈 「간편 밀키트 갈릭 스테이크」 <https://www.10000recipe.com/recipe/7057214> |
 | galicsteak-09.jpg | 만개의레시피 #6959738 · 스마일로즈의건강밥상 「전기밥솥으로 만드는 한그릇밥 갈릭스테이크」 <https://www.10000recipe.com/recipe/6959738> |
+
+## 2026-12-07 밤 — 참고 사진을 레시피마다 4~5장으로 (임수연 님 요청)
+"음식사진 가져온거 맘에 안든다 / 다른데서 이쁜거 많아도 말고 / 다다익선이 아니고 / 예쁜거 4,5장 원한다"는 요청에 따라
+레시피마다 참고 사진을 **4~5장**만 남겼습니다. 고른 기준은 밝기·구도·음식이 잘 보이는지·접시와 색감입니다.
+카일 님이 직접 찍어 올린 사진(`photos/`)은 언제나 `samples` 맨 앞(대표사진)에 둡니다.
+파일은 지우지 않고 `samples/` 에 그대로 두었습니다(옛 수정 이력에서 사진이 깨지지 않게). 문서·Firebase 의 `samples` 배열에만 4~5장이 들어갑니다.
+
+### 줄인 결과 (기존 9건)
+| 레시피 | 남긴 사진 |
+| --- | --- |
+| 황태 장아찌 | hwangtae-02·03·04·05·08 (5장) |
+| 다마리 간장 | damari-01·03·04·05·07 (5장) |
+| 육전 | yukjeon-01·02·03·06·08 (5장) |
+| 김밥 밥짓기 | gimbap-00·01·04·06·09 (5장) |
+| 가지 덴부라 | photos/gaji-denbura + gaji-denbura-00·02·03 (4장) |
+| 가지 오븐구이 | photos/gaji-oven + gaji-oven-00·02·06 (4장) |
+| 간단 약식 | photos/yaksik + yaksik-01·02·03 (4장) |
+| 간장소스 비프스테이크 | photos/beef-steak + beefsteak-01·02·05 (4장) |
+| 갈릭 스테이크 | photos/galic-steak + photos/yachae-gui + galicsteak-01·00·08 (5장) |
+
+### 2026-12-07 밤 신규 6건 (MYBOX 19:08~19:19)
+카일 님이 MYBOX에 올린 12장 중 7장이 손글씨 스캔(`originals/`), 5장이 실제 음식 사진(`photos/`)입니다.
+손글씨 7장 가운데 〈갈비탕〉이 2장이라 레시피는 6건입니다.
+
+| 레시피 | 대표사진 | 참고 사진 |
+| --- | --- | --- |
+| 마늘칩 만들기 | garlicchip-00 (인터넷) | garlicchip-00·01·02·03 (4장) |
+| 스테이크 | steak-00 (인터넷) | steak-00·01·02·03 (4장) |
+| 야채구이 | photos/yachae-gui (카일 촬영) | + yachaegui-00·01·02 (4장) |
+| 갈릭소스 해산물 버터구이 | photos/garlic-seafood (카일 촬영) | + seafoodbutter-00·01·02 (4장) |
+| 갈비탕 | photos/galbitang-1 (카일 촬영) | + photos/galbitang-2, galbitang-00·01·02 (5장) |
+| 감바스 | photos/gambas (카일 촬영) | + gambas-00·01·02 (4장) |
+
+| 파일 | 출처 |
+| --- | --- |
+| garlicchip-00.jpg | 만개의레시피 #6886738 「여기저기 쓰기좋은 마늘칩 만들기」 <https://www.10000recipe.com/recipe/6886738> |
+| garlicchip-01.jpg | 만개의레시피 #7022795 「간단 마늘 후레이크 · 마늘 칩 만드는 법」 <https://www.10000recipe.com/recipe/7022795> |
+| garlicchip-02.jpg | 만개의레시피 #7022466 「마늘튀김 요리」 <https://www.10000recipe.com/recipe/7022466> |
+| garlicchip-03.jpg | 만개의레시피 #6926010 「돼지고기 마늘튀김」 <https://www.10000recipe.com/recipe/6926010> |
+| steak-00.jpg | 만개의레시피 #6901578 「예사롭지 않은 스테이크」 <https://www.10000recipe.com/recipe/6901578> |
+| steak-01.jpg | 만개의레시피 #6920743 「스테이크 맛있게 굽기 — 에어프라이어」 <https://www.10000recipe.com/recipe/6920743> |
+| steak-02.jpg | 만개의레시피 #6951957 「고든램지 스테이크 맛있게 굽는 법」 <https://www.10000recipe.com/recipe/6951957> |
+| steak-03.jpg | 만개의레시피 #6880908 「등심스테이크」 <https://www.10000recipe.com/recipe/6880908> |
+| yachaegui-00.jpg | 만개의레시피 #6918300 「에어프라이어표 버섯채소구이」 <https://www.10000recipe.com/recipe/6918300> |
+| yachaegui-01.jpg | 만개의레시피 #6935034 「에어프라이어 모둠채소 구이」 <https://www.10000recipe.com/recipe/6935034> |
+| yachaegui-02.jpg | 만개의레시피 #7028209 「야채 구이 레시피」 <https://www.10000recipe.com/recipe/7028209> |
+| seafoodbutter-00.jpg | 만개의레시피 #6861298 「전복버터구이 만들기」 <https://www.10000recipe.com/recipe/6861298> |
+| seafoodbutter-01.jpg | 만개의레시피 #6986161 「새우 오징어 고등어 해산물 버터구이」 <https://www.10000recipe.com/recipe/6986161> |
+| seafoodbutter-02.jpg | 만개의레시피 #6875234 「갈릭버터새우구이」 <https://www.10000recipe.com/recipe/6875234> |
+| galbitang-00.jpg | 만개의레시피 #6861803 「집에서 푸~욱 갈비탕 끓이는법」 <https://www.10000recipe.com/recipe/6861803> |
+| galbitang-01.jpg | 만개의레시피 #6972663 「갈비탕 고기는 야들야들 기름기 없이」 <https://www.10000recipe.com/recipe/6972663> |
+| galbitang-02.jpg | 만개의레시피 #6835872 「백주부 갈비탕」 <https://www.10000recipe.com/recipe/6835872> |
+| gambas-00.jpg | 만개의레시피 #6920327 「스페인 새우요리 감바스 만들기」 <https://www.10000recipe.com/recipe/6920327> |
+| gambas-01.jpg | 만개의레시피 #6944643 「간단하게 뚝딱 만드는 감바스」 <https://www.10000recipe.com/recipe/6944643> |
+| gambas-02.jpg | 만개의레시피 #6884805 「감바스 알 아히요 만들기」 <https://www.10000recipe.com/recipe/6884805> |
+
+원본 스캔: `originals/mneul-chip.jpg` · `steak.jpg` · `yachae-gui.jpg` · `galic-seafood.jpg` · `galbitang.jpg`(정리본) · `galbitang-2.jpg`(같은 요리 다른 장) · `gambas.jpg`
