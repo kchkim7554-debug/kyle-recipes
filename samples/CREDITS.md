@@ -60,3 +60,113 @@ damari-01.jpg 는 목록 카드의 대표 사진으로 씁니다(음식 사진�
 yukjeon-01.jpg 는 목록 카드의 대표 사진으로 씁니다.
 
 사진의 권리는 각 원 게시자(제품사·촬영자)에게 있으며, 위키미디어 공용 사진은 표시된 CC 라이선스 조건(출처 표시)을 따릅니다. 이 앱은 집안 레시피를 보관하는 개인용 화면입니다.
+
+## 2026-12-07 추가 6건 (김밥 밥짓기 · 가지 덴부라 · 가지 오븐구이 · 간단 약식 · 간장소스 비프스테이크 · 갈릭 스테이크)
+카일 님이 MYBOX에 올린 사진 11장 중 6장이 헵번의 손글씨 스캔(`originals/`), 5장이 실제로 만든 음식 사진(`photos/`)입니다.
+음식 사진이 있는 레시피는 그 사진을 `samples` 배열 맨 앞에 두어 목록 카드·오늘의 추천 카드의 대표 사진으로 씁니다.
+나머지 참고 사진은 만개의레시피에 실제로 그 요리를 만든 집들의 완성 사진이고, 파일은 가로 1400px을 넘지 않게 줄여 JPEG q82로 저장했습니다.
+
+### 김밥 (김밥 밥짓기)
+
+| 파일 | 출처 |
+| --- | --- |
+| gimbap-00.jpg | 만개의레시피 #6843418 · 곰이언니 「생생정보통 황금레시피-김밥만들기」 <https://www.10000recipe.com/recipe/6843418> |
+| gimbap-01.jpg | 만개의레시피 #6946691 · 쿠킹숙 「눈물나게 맛있는 김밥 만들기」 <https://www.10000recipe.com/recipe/6946691> |
+| gimbap-02.jpg | 만개의레시피 #6876144 · 주부9단요리톡톡 「예쁜김밥 세가지 한번 해봐요~~^^」 <https://www.10000recipe.com/recipe/6876144> |
+| gimbap-03.jpg | 만개의레시피 #6845310 · 먹깨비레시피 「김밥 맛있게 싸는법 - 아이도시락 사랑김밥」 <https://www.10000recipe.com/recipe/6845310> |
+| gimbap-04.jpg | 만개의레시피 #6935820 · 밥차리라 「계란,어묵,당근 만 넣은 간단 김밥」 <https://www.10000recipe.com/recipe/6935820> |
+| gimbap-05.jpg | 만개의레시피 #6851844 · 팬이맘 「참치김밥만들기 ♡ 너무 예쁘당~~」 <https://www.10000recipe.com/recipe/6851844> |
+| gimbap-06.jpg | 만개의레시피 #6978273 · 썬쿡♡ 「밥 없는 다이어트 김밥 (키토 김밥)」 <https://www.10000recipe.com/recipe/6978273> |
+| gimbap-07.jpg | 만개의레시피 #6988381 · 김진옥요리가좋다 「김밥10줄 정확하게 만드는법/김밥말기/김밥싸기/김진옥요리가좋다」 <https://www.10000recipe.com/recipe/6988381> |
+| gimbap-08.jpg | 만개의레시피 #6833719 · 꽃청춘이주부 「참치김밥 황금레시피 참치김밥 만드는 법」 <https://www.10000recipe.com/recipe/6833719> |
+| gimbap-09.jpg | 만개의레시피 #6884680 · 만개의노하우 「김밥 아직도 옆구리 터뜨려? 김밥싸는법 제대로 알기!」 <https://www.10000recipe.com/recipe/6884680> |
+
+### 가지 덴부라
+| 파일 | 출처 |
+| --- | --- |
+| gaji-denbura.jpg | 카일 님이 2026-12-07 MYBOX에 올린 실제 완성 사진(사진 인화본 촬영) |
+
+| 파일 | 출처 |
+| --- | --- |
+| gaji-denbura-00.jpg | 만개의레시피 #6857320 · 달콤한꿀호떡 「가지 튀김 만들기 , 가지 - 튀겨먹어도 맛있어요 :D」 <https://www.10000recipe.com/recipe/6857320> |
+| gaji-denbura-01.jpg | 만개의레시피 #6083407 · 헤이맨 「가지튀김」 <https://www.10000recipe.com/recipe/6083407> |
+| gaji-denbura-02.jpg | 만개의레시피 #6874646 · 아랄랄라 「(집에서 즐기는 술안주) 가지튀김 - 백종원 가지튀김」 <https://www.10000recipe.com/recipe/6874646> |
+| gaji-denbura-03.jpg | 만개의레시피 #6854140 · 불량엄마소자매마미 「고구마튀김보다 맛있는 바삭바삭 가지 튀김~!」 <https://www.10000recipe.com/recipe/6854140> |
+| gaji-denbura-04.jpg | 만개의레시피 #6916029 · 지안맘쩡뮈 「가지 안먹는 아이를 위한 반찬 &quot; 가지튀김 &quot;」 <https://www.10000recipe.com/recipe/6916029> |
+| gaji-denbura-05.jpg | 만개의레시피 #6913743 · 행복한윤블리네 「♥[신혼밥상] 가지튀김 &amp; 가지양념강정」 <https://www.10000recipe.com/recipe/6913743> |
+| gaji-denbura-06.jpg | 만개의레시피 #6835825 · 포크앤나이프 「가지도 색다르게 가지튀김~~」 <https://www.10000recipe.com/recipe/6835825> |
+| gaji-denbura-07.jpg | 만개의레시피 #6939411 · 열려라쿡 「말복엔 바삭한 가지 튀김 / 가지 탕수육 만들기」 <https://www.10000recipe.com/recipe/6939411> |
+| gaji-denbura-08.jpg | 만개의레시피 #6853036 · 숑하우스 「[집밥] 백종원 가지튀김 # 가지요리」 <https://www.10000recipe.com/recipe/6853036> |
+| gaji-denbura-09.jpg | 만개의레시피 #6916349 · 가루씨 「가지튀김 레시피, 탕수육 소스와 한 끼 색다르게」 <https://www.10000recipe.com/recipe/6916349> |
+
+### 가지 오븐구이
+| 파일 | 출처 |
+| --- | --- |
+| gaji-oven.jpg | 카일 님이 2026-12-07 MYBOX에 올린 실제 완성 사진(사진 인화본 촬영) |
+
+| 파일 | 출처 |
+| --- | --- |
+| gaji-oven-00.jpg | 만개의레시피 #6830298 · 시크릿로즈 「고소한 치즈 듬뿍 가지치즈구이」 <https://www.10000recipe.com/recipe/6830298> |
+| gaji-oven-01.jpg | 만개의레시피 #6070410 · 과일짱 「가지오븐구이 만들기」 <https://www.10000recipe.com/recipe/6070410> |
+| gaji-oven-02.jpg | 만개의레시피 #6874951 · 랄리구라스 「반건조 가지 오븐구이」 <https://www.10000recipe.com/recipe/6874951> |
+| gaji-oven-03.jpg | 만개의레시피 #1448022 · 프리 「가지오븐구이」 <https://www.10000recipe.com/recipe/1448022> |
+| gaji-oven-04.jpg | 만개의레시피 #6875635 · 랄리구라스 「채식 가지 오븐구이」 <https://www.10000recipe.com/recipe/6875635> |
+| gaji-oven-05.jpg | 만개의레시피 #6899006 · 애티 「바질페스토를 활용한 가지오븐구이」 <https://www.10000recipe.com/recipe/6899006> |
+| gaji-oven-06.jpg | 만개의레시피 #6848842 · CJ 제일제당 「모짜렐라 치즈 가지 오븐구이」 <https://www.10000recipe.com/recipe/6848842> |
+| gaji-oven-07.jpg | 만개의레시피 #3946160 · 과일짱 「표고버섯가루품은 가지오븐구이」 <https://www.10000recipe.com/recipe/3946160> |
+| gaji-oven-08.jpg | 만개의레시피 #6980812 · 57할미 「맛있는가지오븐구이 고소한 통가지 버터 구이 만들기」 <https://www.10000recipe.com/recipe/6980812> |
+| gaji-oven-09.jpg | 만개의레시피 #6889191 · 재미마미 「가지치즈구이/가지오븐구이(초간단)」 <https://www.10000recipe.com/recipe/6889191> |
+
+### 간단 약식
+| 파일 | 출처 |
+| --- | --- |
+| yaksik.jpg | 카일 님이 2026-12-07 MYBOX에 올린 실제 완성 사진(사진 인화본 촬영) |
+
+| 파일 | 출처 |
+| --- | --- |
+| yaksik-00.jpg | 만개의레시피 #6920944 · 백합엄마 「전기밥솥 약식 만드는 방법」 <https://www.10000recipe.com/recipe/6920944> |
+| yaksik-01.jpg | 만개의레시피 #6906549 · 요리하는아내 「약밥 만드는법 부모님 생신 약식 케이크 만들기」 <https://www.10000recipe.com/recipe/6906549> |
+| yaksik-02.jpg | 만개의레시피 #6896191 · 뽀유TV 「명절음식 약밥 전기압력밥솥으로 쉽게 만들기」 <https://www.10000recipe.com/recipe/6896191> |
+| yaksik-03.jpg | 만개의레시피 #6857481 · 샤인 「최고 쉽고 맛있게 만드는 약밥~ 이건 꼭 알아야 해!」 <https://www.10000recipe.com/recipe/6857481> |
+| yaksik-04.jpg | 만개의레시피 #6904099 · 815요리사랑 「전기밥솥으로 약식 실패없이 만드는 법」 <https://www.10000recipe.com/recipe/6904099> |
+| yaksik-05.jpg | 만개의레시피 #4271732 · 과일짱 「약밥 만들기」 <https://www.10000recipe.com/recipe/4271732> |
+| yaksik-06.jpg | 만개의레시피 #6876164 · 815요리사랑 「약식 / 전기밥솥 약식 만들기」 <https://www.10000recipe.com/recipe/6876164> |
+| yaksik-07.jpg | 만개의레시피 #6951349 · 맘스쿠킹다이어리 「전기압력밥솥 버튼 하나로 달달하고 쫀득한 약밥 만들기!」 <https://www.10000recipe.com/recipe/6951349> |
+| yaksik-08.jpg | 만개의레시피 #6876921 · 쿡따라 「압력밥솥으로 만드는 간단 영양간식/약식,약밥」 <https://www.10000recipe.com/recipe/6876921> |
+| yaksik-09.jpg | 만개의레시피 #6896551 · 달콤스윗맘 「간단하게 밥하듯이~ &quot;약밥&quot;만들기」 <https://www.10000recipe.com/recipe/6896551> |
+
+### 간장소스 비프스테이크
+| 파일 | 출처 |
+| --- | --- |
+| beef-steak.jpg | 카일 님이 2026-12-07 MYBOX에 올린 실제 완성 사진(사진 인화본 촬영) |
+
+| 파일 | 출처 |
+| --- | --- |
+| beefsteak-00.jpg | 만개의레시피 #4419089 · cookking 「집에서 근사하게 즐기는 비프스테이크」 <https://www.10000recipe.com/recipe/4419089> |
+| beefsteak-01.jpg | 만개의레시피 #6926532 · 만개의레시피 「등심스테이크 | 기념일에 빠져서는 안되는 스테이크 레시피」 <https://www.10000recipe.com/recipe/6926532> |
+| beefsteak-02.jpg | 만개의레시피 #6890775 · 엘린84 「등심스테이크 만드는법 버터 하나로 해결」 <https://www.10000recipe.com/recipe/6890775> |
+| beefsteak-03.jpg | 만개의레시피 #6914942 · 깨쟁이마켓 「척아이롤 하우스비프스테이크굽기 술안주」 <https://www.10000recipe.com/recipe/6914942> |
+| beefsteak-04.jpg | 만개의레시피 #6837902 · 프랑스아줌마 「발사믹 소스 비프 스테이크」 <https://www.10000recipe.com/recipe/6837902> |
+| beefsteak-05.jpg | 만개의레시피 #6849126 · CJ 제일제당 「버터소스를 곁들인 비프스테이크&amp;칠리빈」 <https://www.10000recipe.com/recipe/6849126> |
+| beefsteak-06.jpg | 만개의레시피 #7062054 · 좋아좋아3 「토시살 비프스테이크 깔끔한 맛」 <https://www.10000recipe.com/recipe/7062054> |
+| beefsteak-07.jpg | 만개의레시피 #1826671 · 마이드림 「소고기 맛 그 자체를 즐길 수 있는 비프 스테이크」 <https://www.10000recipe.com/recipe/1826671> |
+| beefsteak-08.jpg | 만개의레시피 #7084575 · Tina소울푸드 「채끝살과 안심으로 ~ 고급 비프 스테이크 만드는법」 <https://www.10000recipe.com/recipe/7084575> |
+| beefsteak-09.jpg | 만개의레시피 #6836852 · 슈밍콩 「한우채끝스테이크만들기」 <https://www.10000recipe.com/recipe/6836852> |
+
+### 갈릭 스테이크
+| 파일 | 출처 |
+| --- | --- |
+| galic-steak.jpg | 카일 님이 2026-12-07 MYBOX에 올린 실제 완성 사진(사진 인화본 촬영) |
+
+| 파일 | 출처 |
+| --- | --- |
+| galicsteak-00.jpg | 만개의레시피 #6836908 · 아내의식탁 「갈릭스테이크」 <https://www.10000recipe.com/recipe/6836908> |
+| galicsteak-01.jpg | 만개의레시피 #3408911 · ε淚♡多З 「홈메이드 갈릭스테이크」 <https://www.10000recipe.com/recipe/3408911> |
+| galicsteak-02.jpg | 만개의레시피 #1718642 · 짱구맘 「갈릭스테이크」 <https://www.10000recipe.com/recipe/1718642> |
+| galicsteak-03.jpg | 만개의레시피 #2608244 · 과일짱 「갈릭 스테이크」 <https://www.10000recipe.com/recipe/2608244> |
+| galicsteak-04.jpg | 만개의레시피 #7045146 · 좋아좋아3 「채끝스테이크」 <https://www.10000recipe.com/recipe/7045146> |
+| galicsteak-05.jpg | 만개의레시피 #6962286 · 아린파덜 「갈릭 스테이크」 <https://www.10000recipe.com/recipe/6962286> |
+| galicsteak-06.jpg | 만개의레시피 #6840760 · 스토리+The story 「홈파티음식 갈릭스테이크 만들기」 <https://www.10000recipe.com/recipe/6840760> |
+| galicsteak-07.jpg | 만개의레시피 #1572462 · 낙서 「마늘 많이 먹기 갈릭 스테이크」 <https://www.10000recipe.com/recipe/1572462> |
+| galicsteak-08.jpg | 만개의레시피 #7057214 · 뿡씨스터즈 「간편 밀키트 갈릭 스테이크」 <https://www.10000recipe.com/recipe/7057214> |
+| galicsteak-09.jpg | 만개의레시피 #6959738 · 스마일로즈의건강밥상 「전기밥솥으로 만드는 한그릇밥 갈릭스테이크」 <https://www.10000recipe.com/recipe/6959738> |
