@@ -112,7 +112,9 @@ a.card{text-decoration:none;color:inherit}
   width:24px;height:24px;border-radius:999px;font-size:13px;line-height:1}
 .filters{display:flex;flex-direction:column;gap:0;margin:0 0 8px}
 /* 나라별·종류별을 한 줄로 합쳤다 — 좌우로 밀어서 고른다 */
-.fline{display:flex;align-items:center;gap:5px;overflow-x:auto;padding:1px 0 3px;scrollbar-width:none}
+.fline{display:flex;align-items:center;gap:5px;overflow-x:auto;padding:1px 0 3px;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 20px),transparent 100%);
+  mask-image:linear-gradient(to right,#000 calc(100% - 20px),transparent 100%)}
 .fline::-webkit-scrollbar{display:none}
 .fglabel{flex:0 0 auto;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:-.02em;padding:0 1px 0 2px}
 .fgroup{display:flex;gap:5px;flex:0 0 auto}
