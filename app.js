@@ -205,7 +205,8 @@
       S.loaded = true;
       S.demo = false;
       setSync();
-      if (!Object.keys(S.recipes).length && !VIEW_ONLY && !S.seeding) seed();
+      /* 새 시드가 추가되면 그것만 채운다 — 이미 있는 레시피 노드·조회수·즐겨찾기는 건드리지 않는다 */
+      if (!VIEW_ONLY && !S.seeding) seed();
       renderCurrent();
     }, function () { startDemo("읽기 실패"); });
     setTimeout(function () { if (!S.loaded) startDemo("응답 없음"); }, 9000);
@@ -238,7 +239,11 @@
   var seeding = false;
   function seed() {
     if (seeding || VIEW_ONLY || !S.db) return;
-    var todo = C.SEEDS.filter(function (s) { return !(S.recipes[s.id] && S.recipes[s.id].original); });
+    var todo = C.SEEDS.filter(function (s) {
+      if (S.recipes[s.id] && S.recipes[s.id].original) return false;   /* 이미 등록됨 */
+      if (S.trash && S.trash[s.id]) return false;                      /* 사용자가 지운 것은 되살리지 않는다 */
+      return true;
+    });
     if (!todo.length) return;
     seeding = true;
     var ts = Date.now();
@@ -467,7 +472,7 @@
     }));
     S.listCache = list;
     var grid = $("grid");
-    S.shown = 50;
+    S.shown = 0;
     grid.innerHTML = "";
     appendRows();
     renderHeroArea();
