@@ -210,6 +210,8 @@
       /* 참고 사진 4~5장 정리(schema 2) — 기존 9건도 같은 목록으로 맞춘다. 조회수·즐겨찾기는 그대로. */
       if (!VIEW_ONLY && !S.migrating && (+v.schema || 1) < 2) migrateSamples();
       if (!VIEW_ONLY && !S.docFixing && (+v.schema || 1) === 2) { S.docFixing = true; fixNewDocs(); }
+      /* schema 3 → 4 : 손글씨 원본 대조 교정 (2026-12-08) */
+      if (!VIEW_ONLY && !S.proofing && (+v.schema || 1) < 4) applyProofread();
       renderCurrent();
     }, function () { startDemo("읽기 실패"); });
     setTimeout(function () { if (!S.loaded) startDemo("응답 없음"); }, 9000);
@@ -259,6 +261,44 @@
       return fbSet(PATH + "/recipes/" + id + "/current", { doc: d, at: Date.now(), by: "헵번" });
     }) : Promise.resolve(true);
     chain.then(function () { return fbSet(PATH + "/schema", 3); });
+  }
+
+  /* schema 4 : 손글씨 원본과 한 줄씩 대조해 잘못 읽은 곳을 바로잡는다 (2026-12-08)
+     시드(core.js)만 고치면 이미 Firebase에 들어간 문서는 그대로이므로,
+     대조 교정한 레시피만 현재 본을 새 시드로 바꾼다. 수정 전 본은 기록(history)에 남는다. */
+  var PROOFREAD_IDS = [
+    "gaji-oven", "gimbap-bap", "yaksik", "beef-steak-ganjang", "galic-steak",
+    "gambas", "galic-seafood", "galbitang", "strachiatella", "yachae-gui",
+    "myeolchi-mareul-bokkeum", "minari-gomtang-topping"
+  ];
+  var proofing = false;
+  function applyProofread() {
+    if (proofing || !S.db) return;
+    proofing = true; S.proofing = true;
+    var want = {};
+    C.SEEDS.forEach(function (s) { want[s.id] = s.doc; });
+    var chains = [];
+    var changed = 0;
+    PROOFREAD_IDS.forEach(function (id) {
+      var node = S.recipes[id];
+      if (!node || !node.current || !node.current.doc || !want[id]) return;
+      var cur = C.normDoc(node.current.doc);
+      var next = C.normDoc(want[id]);
+      if (JSON.stringify(cur) === JSON.stringify(next)) return;   /* 이미 반영됨 */
+      changed++;
+      chains.push(pushHistory(id, cur, "원본 대조 교정").then(function () {
+        return fbSet(PATH + "/recipes/" + id + "/current", { doc: next, at: Date.now(), by: "헵번" });
+      }).then(function () {
+        return fbSet(PATH + "/recipes/" + id + "/updatedAt", Date.now());
+      }));
+    });
+    Promise.all(chains).then(function () {
+      return fbSet(PATH + "/schema", 4);
+    }).then(function () {
+      proofing = false; S.proofing = false;
+      if (changed) toast("손글씨 원본과 대조해 " + changed + "건을 바로잡았습니다");
+      renderCurrent();
+    }, function () { proofing = false; S.proofing = false; });
   }
 
   function startDemo(reason) {

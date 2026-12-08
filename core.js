@@ -524,7 +524,7 @@ var RC_CORE = (function () {
         "group": true
       },
       {
-        "text": "참기름 1큰T",
+        "text": "참기름 1½T",
         "color": "ink",
         "underline": "none",
         "pu": null,
@@ -557,7 +557,7 @@ var RC_CORE = (function () {
       {
         "no": "1",
         "lead": "",
-        "text": "쌀 2번 씻어 30분 불다",
+        "text": "쌀 : 씻어 30분 불려",
         "color": "ink",
         "underline": "none",
         "pu": {
@@ -602,7 +602,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "2가지 이상의 김밥은 만들 때",
+        "text": "2가지 이상의 김밥을 만들때",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -1098,6 +1098,39 @@ var RC_CORE = (function () {
         "group": false
       },
       {
+        "text": "a) 소금",
+        "color": "ink",
+        "underline": "none",
+        "pu": {
+          "text": "a)",
+          "color": "red"
+        },
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "후추",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "— 올리브 오일",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
         "text": "2. 토마토소스",
         "color": "ink",
         "underline": "none",
@@ -1113,8 +1146,8 @@ var RC_CORE = (function () {
         "underline": "none",
         "pu": null,
         "pu2": null,
-        "note": "예) 파마산 치즈가루",
-        "noteColor": "green",
+        "note": "",
+        "noteColor": "pink",
         "group": false
       },
       {
@@ -1176,7 +1209,7 @@ var RC_CORE = (function () {
         "underline": "none",
         "pu": null,
         "pu2": null,
-        "note": "살록 두께가 안정한 것 (속재 제거 하지x)",
+        "note": "잘록 두께가 안정한 것 (속재 제거 하지x)",
         "noteColor": "pink",
         "bubble": ""
       },
@@ -1535,7 +1568,7 @@ var RC_CORE = (function () {
       {
         "no": "",
         "lead": "",
-        "text": "대추 : 돌려깍기 하여 적당히 썬다",
+        "text": "대추 : 돌려깎기 하여 적당히 썬다",
         "color": "ink",
         "underline": "none",
         "pu": null,
@@ -1954,7 +1987,7 @@ var RC_CORE = (function () {
       {
         "no": "",
         "lead": "",
-        "text": "→ 겉절 볶겨 4~5분",
+        "text": "→ 겉껍질 벗겨 4등분",
         "color": "ink",
         "underline": "none",
         "pu": null,
@@ -2015,7 +2048,7 @@ var RC_CORE = (function () {
         "pu2": null,
         "note": "팬에 연기가 날 정도로 달군 상태",
         "noteColor": "pink",
-        "bubble": "반드시 끓이져에 부리기"
+        "bubble": "반드시 굽기전에 뿌리기"
       },
       {
         "no": "",
@@ -2512,23 +2545,23 @@ var RC_CORE = (function () {
           "group": false
         },
         {
-          "text": "B) 레드와인 ½C",
+          "text": "레드와인 ½C",
           "color": "ink",
           "underline": "none",
-          "pu": {
-            "text": "B)",
-            "color": "red"
-          },
+          "pu": null,
           "pu2": null,
           "note": "",
           "noteColor": "pink",
           "group": false
         },
         {
-          "text": "꿀 3T",
+          "text": "B) 꿀 3T",
           "color": "ink",
           "underline": "none",
-          "pu": null,
+          "pu": {
+            "text": "B)",
+            "color": "red"
+          },
           "pu2": null,
           "note": "",
           "noteColor": "pink",
@@ -2941,7 +2974,7 @@ var RC_CORE = (function () {
       items: [
         { no: "1", text: "주키니 · 단호박 · 새송이: 모양대로 0.8cm 두께로 썰고", color: "ink", underline: "none", pu: { text: "0.8cm", color: "pink" }, note: "", bubble: "" },
         { no: "", text: "파프리카: 큼직하게 썰다", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
-        { no: "", text: "아스파라거스: 밑동의 껍질을 벗기고 2~3등분 한다", color: "ink", underline: "none", pu: { text: "2~3등분", color: "pink" }, note: "¼ 밑둥 제거 · ⅓은 필러로 껍질 제거", noteColor: "pink", bubble: "" },
+        { no: "", text: "아스파라거스: 밑동의 껍질을 벗기고 2~3등분 한다", color: "ink", underline: "none", pu: { text: "2~3등분", color: "pink" }, note: "½ 밑동 제거 · ⅓은 필러로 껍질 제거", noteColor: "pink", bubble: "" },
         { no: "2", text: "달군 그릴 팬에 오일을 살짝 바르고", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
         { no: "", text: "→ 센불에 야채를 굽는다", color: "ink", underline: "none", pu: { text: "센불에", color: "red" }, note: "겉면만 그을리게 굽기", noteColor: "green", bubble: "" },
         { no: "", text: "→ 소금 · 후추로 간하다", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
@@ -3001,7 +3034,7 @@ var RC_CORE = (function () {
       ],
       tips: [
         { text: "고운 고춧가루 뿌린다", color: "ink", pu: { text: "고운 고춧가루", color: "pink" }, pu2: null },
-        { text: "느끼함 잡아줌", color: "pink", pu: null, pu2: null }
+        { text: "느끼함 잡아준다", color: "pink", pu: null, pu2: null }
       ]
     },
     samples: [
@@ -3058,8 +3091,7 @@ var RC_CORE = (function () {
         { no: "", text: "→ 갈비탕 · 대파 · 달걀지단을 담아낸다", color: "ink", underline: "none", pu: null, note: "", bubble: "" }
       ],
       tips: [
-        { text: "그릇을 데워서 사용 — 후춧가루!", color: "green", pu: { text: "데워서", color: "red" }, pu2: null },
-        { text: "갈비맛 좋은 풍성한 갈비탕 끓이려면 이때 새우 · 전복 · 문어 등 해물 넣어주기", color: "green", pu: null, pu2: null }
+        { text: "그릇을 데워서 사용 — 후춧가루!", color: "green", pu: { text: "데워서", color: "red" }, pu2: null }
       ]
     },
     samples: [
@@ -3170,7 +3202,7 @@ var RC_CORE = (function () {
         { no: "", text: "→ 마늘을 넣고", color: "pink", underline: "none", pu: null, note: "", bubble: "" },
         { no: "", text: "중불에 익힌다", color: "pink", underline: "none", pu: null, note: "", bubble: "" },
         { no: "", text: "→ 노릇하게 색이 나면", color: "ink", underline: "none", pu: { text: "노릇하게 색이 나면", color: "pink" }, note: "", bubble: "" },
-        { no: "", text: "새우를 넣고 익힌다", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
+        { no: "", text: "새우를 넣고 볶는다", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
         { no: "", text: "→ 파슬리를 뿌린다", color: "pink", underline: "none", pu: null, note: "", bubble: "" },
         { no: "3", text: "바게트를 구워 같이 낸다", color: "ink", underline: "none", pu: null, note: "", bubble: "" },
         { no: "", text: "한번에 버터 발라 굽기", color: "pink", underline: "none", pu: { text: "한번에 버터 발라", color: "pink" }, note: "200도에 6분", noteColor: "pink", bubble: "" },
@@ -3383,7 +3415,7 @@ var RC_CORE = (function () {
       },
       {
         "no": "",
-        "text": "스트라치아텔라가 완성여진다",
+        "text": "스트라치아텔라가 만들어진다",
         "color": "ink",
         "underline": "none",
         "pu": null,
@@ -3402,13 +3434,7 @@ var RC_CORE = (function () {
         "pu2": null
       },
       {
-        "text": "퍼지지 않고 몽우리지고",
-        "color": "ink",
-        "pu": null,
-        "pu2": null
-      },
-      {
-        "text": "마스카포네 치즈를 넣고",
+        "text": "마스카포네 치즈를 늘리고",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -3727,7 +3753,7 @@ var RC_CORE = (function () {
       },
       {
         "no": "",
-        "text": "마늘에서 오일은 없져 난다",
+        "text": "마늘에서 오일이 우러 난다",
         "color": "ink",
         "underline": "none",
         "pu": null,
@@ -4037,7 +4063,7 @@ var RC_CORE = (function () {
           "bubble": ""
         },
         {
-          "text": "설탕 2g",
+          "text": "설탕 5g",
           "color": "ink",
           "underline": "none",
           "pu": null,
