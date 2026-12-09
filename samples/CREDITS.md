@@ -254,3 +254,12 @@ yukjeon-01.jpg 는 목록 카드의 대표 사진으로 씁니다.
 원본 스캔: `originals/strachiatella.jpg` · `myeolchi-mareul-bokkeum.jpg` · `minari-gomtang-topping.jpg`
 
 원본 스캔: `originals/mneul-chip.jpg` · `steak.jpg` · `yachae-gui.jpg` · `galic-seafood.jpg` · `galbitang.jpg`(〈갈비탕 1〉) · `galbitang-2.jpg`(〈갈비탕 2〉) · `gambas.jpg`
+
+## 2026-12-09 추가 1건 (감자 샐러드)
+카일 님이 2026-12-09 저녁에 보낸 헵번 손글씨 스캔 1장과 완성 사진 1장입니다. 완성 사진은 인터넷 참고 사진이 아니라 카일 님이 보낸 사진이라 `samples` 맨 앞에 두어 대표 사진으로 씁니다.
+
+| 파일 | 출처 |
+| --- | --- |
+| potato-salad.jpg (`photos/`) | 카일 님이 2026-12-09에 보낸 완성 사진 |
+
+원본 스캔: `originals/potato-salad.jpg` — 카일 님이 보낸 헵번 손글씨 원본입니다.

@@ -4253,6 +4253,59 @@ var RC_CORE = (function () {
   "originalScan": "originals/minari-gomtang-topping.jpg"
 };
 
+  /* ---------- 시드: 〈감자 샐러드〉 (2026-12-09 카일 님이 보낸 스캔) ---------- */
+  var POTATO_SALAD = {
+    v: 1,
+    title: "감자 샐러드",
+    nation: "한식",
+    kind: "밑반찬",
+    by: "헵번",
+    leaf: true,
+    ingredients: {
+      label: "재료",
+      items: [
+        /* '감자'에 초록 밑줄, 그 아래 초록 글씨 '수미감자' */
+        { text: "1. 감자 5개", color: "ink", underline: "none", pu: { text: "감자", color: "green" }, note: "수미감자", noteColor: "green", group: false },
+        /* 설탕·소금 두 줄은 빨간 꺾쇠로 묶여 있다 */
+        { text: "a) 설탕 1T", color: "ink", underline: "none", pu: { text: "a)", color: "red" }, note: "", noteColor: "pink", group: true },
+        { text: "소금 ½t", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: true },
+        { text: "2. 계란 2개", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: false }
+      ],
+      group: { label: "", color: "pink", lineColor: "purple" },
+      box: {
+        show: true,
+        label: "* 소스", labelColor: "red",
+        lines: [
+          { text: "마요네즈 6T", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: false },
+          { text: "레몬즙 1T", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: false },
+          { text: "연유 3.5T", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: false },
+          { text: "소금 약간", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: false },
+          { text: "파슬리 약간", color: "ink", underline: "none", pu: null, note: "", noteColor: "pink", group: false }
+        ],
+        group: { label: "", color: "pink", lineColor: "purple" }
+      }
+    },
+    steps: {
+      label: "만들기",
+      items: [
+        /* 분홍 밑줄 밑에 분홍 글씨 주석이 두 군데라, 주석이 붙는 자리마다 줄을 나눴다 */
+        { no: "1", lead: "", text: "감자 : 깍뚝썰기 해서", color: "ink", underline: "none", pu: { text: "깍뚝썰기", color: "pink" }, pu2: null, note: "4등분", noteColor: "pink", bubble: "" },
+        { no: "", lead: "", text: "포실하게 삶고", color: "ink", underline: "none", pu: { text: "포실하게 삶고", color: "pink" }, pu2: null, note: "마지막에 수분 날려준다", noteColor: "pink", bubble: "" },
+        { no: "", lead: "", text: "계란 : 완숙으로 삶는다", color: "ink", underline: "none", pu: null, pu2: null, note: "", noteColor: "pink", bubble: "" },
+        { no: "", lead: "", text: "→ 뜨거울 때 a) 넣고 으깬다", color: "ink", underline: "none", pu: { text: "a)", color: "red" }, pu2: null, note: "", noteColor: "pink", bubble: "" },
+        { no: "2", lead: "", text: "소스 넣어 버무린다", color: "ink", underline: "none", pu: null, pu2: null, note: "", noteColor: "pink", bubble: "" }
+      ],
+      tips: [
+        { text: "사과, 오이 넣어도 좋다!", color: "ink", pu: { text: "사과", color: "green" }, pu2: { text: "오이", color: "green" } },
+        { text: "사과는 다져서 섞기 · 오이는 절였다 꼭 짜서", color: "green", pu: null, pu2: null }
+      ]
+    },
+    samples: [
+      { src: "photos/potato-salad.jpg" + SRC_V, credit: "카일 님이 2026-12-09에 보낸 완성 사진", source: "" }
+    ],
+    originalScan: "originals/potato-salad.jpg"
+  };
+
   /* ---- 기존 9건 참고 사진 4~5장으로 정리 (2026-12-07 사용자 요청) ---- */
   var KEEP_SAMPLES = {
     "hwangtae-jangajji": ["samples/hwangtae-02", "samples/hwangtae-03", "samples/hwangtae-04", "samples/hwangtae-05", "samples/hwangtae-08"],
@@ -4310,7 +4363,8 @@ var RC_CORE = (function () {
     { id: "gambas", doc: GAMBAS },
     { id: "strachiatella", doc: STRACCHIATELLA },
     { id: "myeolchi-mareul-bokkeum", doc: MYEOLCHI_MAREUL },
-    { id: "minari-gomtang-topping", doc: MINARI_TOPPING }
+    { id: "minari-gomtang-topping", doc: MINARI_TOPPING },
+    { id: "potato-salad", doc: POTATO_SALAD }
   ];
   /* 기존 9건은 참고 사진을 4~5장으로 줄인다 (사용자가 찍은 실제 사진은 맨 앞 그대로) */
   SEEDS.forEach(function (s) { trimSamples(s.id, s.doc); });
