@@ -5539,7 +5539,7 @@ var RC_CORE = (function () {
   "by": "헵번",
   "leaf": true,
   "head": {
-    "text": "— 도시락 반찬",
+    "text": "도시락 반찬",
     "color": "green"
   },
   "ingredients": {
