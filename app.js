@@ -214,6 +214,8 @@
       if (!VIEW_ONLY && !S.proofing && (+v.schema || 1) < 4) applyProofread();
       /* schema 4 → 5 : 〈감자 샐러드〉에 참고 사진 4장을 더한다 (2026-12-09) */
       if (!VIEW_ONLY && !S.patching && (+v.schema || 1) < 5) applySamplePatch();
+      /* schema 5 → 6 : 2026-12-09 등록한 8종의 손글씨 오독 교정 (2026-12-09 밤) */
+      if (!VIEW_ONLY && !S.proofing8 && (+v.schema || 1) < 6) applyProofread8();
       renderCurrent();
     }, function () { startDemo("읽기 실패"); });
     setTimeout(function () { if (!S.loaded) startDemo("응답 없음"); }, 9000);
@@ -334,6 +336,45 @@
       if (changed) toast("감자 샐러드에 참고 사진을 더했습니다");
       renderCurrent();
     }, function () { patching = false; S.patching = false; });
+  }
+
+  /* schema 5 → 6 : 2026-12-09 에 등록한 8종의 손글씨 오독을 바로잡는다 (2026-12-09 밤)
+     화면에 보이는 current 와 ↺ 원본 복원의 기준인 original 을 모두 교정본으로 맞춘다.
+     수정 전 본은 history 에 남는다. */
+  var PROOFREAD8_IDS = [
+    "gamja-chae-jeon", "gamja-tang", "gang-doenjang", "gaeseong-jangtteok",
+    "dureup-saewoo-salad", "gyeongwa-ssamjang", "goguma-yeongyang-bap", "gochu-doenjang-muchim"
+  ];
+  var proofing8 = false;
+  function applyProofread8() {
+    if (proofing8 || !S.db) return;
+    proofing8 = true; S.proofing8 = true;
+    var want = {};
+    C.SEEDS.forEach(function (s) { want[s.id] = s.doc; });
+    var chains = [];
+    var changed = 0;
+    PROOFREAD8_IDS.forEach(function (id) {
+      var node = S.recipes[id];
+      if (!node || !node.current || !node.current.doc || !want[id]) return;
+      var cur = C.normDoc(node.current.doc);
+      var next = C.normDoc(want[id]);
+      if (JSON.stringify(cur) === JSON.stringify(next)) return;   /* 이미 반영됨 */
+      changed++;
+      chains.push(pushHistory(id, cur, "원본 대조 교정").then(function () {
+        return fbSet(PATH + "/recipes/" + id + "/current", { doc: next, at: Date.now(), by: "헵번" });
+      }).then(function () {
+        return fbSet(PATH + "/recipes/" + id + "/original", { doc: next, at: Date.now(), note: "손글씨 원본 대조 교정본" });
+      }).then(function () {
+        return fbSet(PATH + "/recipes/" + id + "/updatedAt", Date.now());
+      }));
+    });
+    Promise.all(chains).then(function () {
+      return fbSet(PATH + "/schema", 6);
+    }).then(function () {
+      proofing8 = false; S.proofing8 = false;
+      if (changed) toast("손글씨 원본과 대조해 " + changed + "건을 바로잡았습니다");
+      renderCurrent();
+    }, function () { proofing8 = false; S.proofing8 = false; });
   }
 
   function startDemo(reason) {
