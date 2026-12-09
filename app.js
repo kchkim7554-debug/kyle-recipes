@@ -212,6 +212,8 @@
       if (!VIEW_ONLY && !S.docFixing && (+v.schema || 1) === 2) { S.docFixing = true; fixNewDocs(); }
       /* schema 3 → 4 : 손글씨 원본 대조 교정 (2026-12-08) */
       if (!VIEW_ONLY && !S.proofing && (+v.schema || 1) < 4) applyProofread();
+      /* schema 4 → 5 : 〈감자 샐러드〉에 참고 사진 4장을 더한다 (2026-12-09) */
+      if (!VIEW_ONLY && !S.patching && (+v.schema || 1) < 5) applySamplePatch();
       renderCurrent();
     }, function () { startDemo("읽기 실패"); });
     setTimeout(function () { if (!S.loaded) startDemo("응답 없음"); }, 9000);
@@ -299,6 +301,39 @@
       if (changed) toast("손글씨 원본과 대조해 " + changed + "건을 바로잡았습니다");
       renderCurrent();
     }, function () { proofing = false; S.proofing = false; });
+  }
+
+  /* schema 4 → 5 : 이미 들어간 레시피의 참고 사진만 새 시드 목록으로 맞춘다 (2026-12-09)
+     〈감자 샐러드〉는 사진 1장으로 등록했으므로, 나머지 4장을 더한다. 수정 전 본은 history 에 남는다. */
+  var SAMPLE_PATCH_IDS = ["potato-salad"];
+  var patching = false;
+  function applySamplePatch() {
+    if (patching || !S.db) return;
+    patching = true; S.patching = true;
+    var want = C.SAMPLE_Q || {};
+    var chains = [];
+    var changed = 0;
+    SAMPLE_PATCH_IDS.forEach(function (id) {
+      var node = S.recipes[id];
+      if (!node || !node.current || !node.current.doc || !want[id] || !want[id].length) return;
+      var cur = C.normDoc(node.current.doc);
+      if (JSON.stringify(cur.samples) === JSON.stringify(want[id])) return;   /* 이미 반영됨 */
+      changed++;
+      chains.push(pushHistory(id, cur, "참고 사진 보강").then(function () {
+        return fbSet(PATH + "/recipes/" + id + "/current/doc/samples", want[id]);
+      }).then(function () {
+        return fbSet(PATH + "/recipes/" + id + "/original/doc/samples", want[id]);
+      }).then(function () {
+        return fbSet(PATH + "/recipes/" + id + "/updatedAt", Date.now());
+      }));
+    });
+    Promise.all(chains).then(function () {
+      return fbSet(PATH + "/schema", 5);
+    }).then(function () {
+      patching = false; S.patching = false;
+      if (changed) toast("감자 샐러드에 참고 사진을 더했습니다");
+      renderCurrent();
+    }, function () { patching = false; S.patching = false; });
   }
 
   function startDemo(reason) {
