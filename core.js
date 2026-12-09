@@ -4292,7 +4292,7 @@ var RC_CORE = (function () {
         { no: "1", lead: "", text: "감자 : 깍뚝썰기 해서", color: "ink", underline: "none", pu: { text: "깍뚝썰기", color: "pink" }, pu2: null, note: "4등분", noteColor: "pink", bubble: "" },
         { no: "", lead: "", text: "포실하게 삶고", color: "ink", underline: "none", pu: { text: "포실하게 삶고", color: "pink" }, pu2: null, note: "마지막에 수분 날려준다", noteColor: "pink", bubble: "" },
         { no: "", lead: "", text: "계란 : 완숙으로 삶는다", color: "ink", underline: "none", pu: null, pu2: null, note: "", noteColor: "pink", bubble: "" },
-        { no: "", lead: "", text: "→ 뜨거울 때 a) 넣고 으깬다", color: "ink", underline: "none", pu: { text: "a)", color: "red" }, pu2: null, note: "", noteColor: "pink", bubble: "" },
+        { no: "", lead: "", text: "→ 뜨거울 때 a) 넣고 으깨준다", color: "ink", underline: "none", pu: { text: "a)", color: "red" }, pu2: null, note: "", noteColor: "pink", bubble: "" },
         { no: "2", lead: "", text: "소스 넣어 버무린다", color: "ink", underline: "none", pu: null, pu2: null, note: "", noteColor: "pink", bubble: "" }
       ],
       tips: [
