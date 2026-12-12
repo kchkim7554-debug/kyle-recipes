@@ -521,7 +521,7 @@ var RC_ROULETTE = (function () {
     if (go1) go1.onclick = function () { if (R.mode === "dart") dartThrow(); else spinWheel(); };
     /* 과녁을 눌러도 다트가 날아간다 (돌림판 모드에서는 판을 눌러도 돌린다) */
     var tap = $("wheelTap");
-    if (tap) tap.onclick = function () { if (R.mode === "dart") dartThrow(); else spinWheel(); };
+    if (tap) tap.onclick = function () { if (R.mode === "dart") dartThrow(); };
     var cl = $("roulClear");
     if (cl) cl.onclick = function () {
       if (!R.picks.length) { toast("비울 당첨 메뉴가 없습니다"); return; }
