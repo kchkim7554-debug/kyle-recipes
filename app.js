@@ -379,7 +379,9 @@
 
   function startDemo(reason) {
     if (S.demo) return;
-    S.demo = true; S.loaded = true; S.db = null;
+    /* 연결이 늦어 예시 화면으로 떨어져도 S.db 는 그대로 둔다 —
+       뒤늦게 Firebase 가 붙으면 그때부터 저장(즐겨찾기·수정·당첨 횟수)이 다시 된다 */
+    S.demo = true; S.loaded = true;
     var d = C.normDoc(C.HWANGTAE); d.id = C.SEED_ID;
     S.recipes[C.SEED_ID] = { current: { doc: d, at: Date.now() }, original: { doc: d, at: Date.now() }, createdAt: Date.now(), updatedAt: Date.now() };
     setSync(reason);
