@@ -614,12 +614,13 @@ body.viewonly .edit-only{display:none!important}
 @media(min-width:720px){.rstage{grid-template-columns:minmax(0,1fr) 212px;align-items:start}}
 .rleft{min-width:0;display:flex;flex-direction:column;align-items:center}
 
-.wheelstage{position:relative;width:min(88vw,352px);aspect-ratio:1;margin:3px auto 0;touch-action:manipulation}
-.wspinner,.wspin{position:absolute;inset:0}
-.wspin{transition:none;will-change:transform}
+.wheelstage{position:relative;width:min(88vw,352px);aspect-ratio:1;margin:3px auto 0}
+/* 회전하는 바퀴는 이 칸 안에서만 그린다 — 회전한 사각형이 페이지를 밀어 가로 스크롤을 만들지 않게 */
+.wframe{position:absolute;inset:0;overflow:hidden;border-radius:14px}
+.wspin{position:absolute;inset:6px;transition:none;will-change:transform}
 .wspin .wsvg{display:block;width:100%;height:100%;filter:drop-shadow(0 9px 18px rgba(13,46,82,.16))}
 .wpointer{
-  position:absolute;top:-3px;left:50%;transform:translateX(-50%);z-index:6;width:0;height:0;
+  position:absolute;top:-8px;left:50%;transform:translateX(-50%);z-index:8;width:0;height:0;
   border-left:9px solid transparent;border-right:9px solid transparent;border-top:15px solid #c1272d;
   filter:drop-shadow(0 2px 2px rgba(0,0,0,.28));
 }
@@ -627,17 +628,17 @@ body.viewonly .edit-only{display:none!important}
   content:"";position:absolute;left:-9px;top:-15px;width:18px;height:18px;border-radius:50%;
   background:#c1272d;box-shadow:0 1px 3px rgba(0,0,0,.25);
 }
-.wtap{position:absolute;inset:0;z-index:4;border:0;background:transparent;border-radius:50%;padding:0}
+.wtap{position:absolute;inset:0;z-index:4;border:0;background:transparent;border-radius:50%;padding:0;touch-action:manipulation}
 .wtap:focus-visible{outline:3px solid rgba(18,184,134,.5);outline-offset:-4px}
 .wempty{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
+  position:absolute;inset:6px;display:flex;align-items:center;justify-content:center;text-align:center;
   flex-direction:column;gap:6px;border:2px dashed var(--line);border-radius:50%;
   color:var(--muted);font-size:12.5px;line-height:1.5;padding:18% 12%;background:#f7fffc;
 }
 .wempty span{font-size:30px;line-height:1}
 .wheelstage.empty .wpointer{display:none}
 
-.dartlayer{position:absolute;inset:0;z-index:5;pointer-events:none}
+.dartlayer{position:absolute;inset:6px;z-index:5;pointer-events:none}
 .dartlayer .dart{position:absolute;width:0;height:0;transform-origin:0 0}
 .dartlayer .dart svg{position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
 .dartlayer .hitmark{
@@ -785,10 +786,12 @@ body.viewonly .edit-only{display:none!important}
       <div class="rstage">
         <div class="rleft">
           <div class="wheelstage" id="wheelStage">
+            <div class="wframe">
+              <div class="wspin" id="wheelSpin"></div>
+              <div class="dartlayer" id="dartLayer" aria-hidden="true"></div>
+              <button class="wtap" id="wheelTap" type="button" aria-label="돌림판 돌리기"></button>
+            </div>
             <div class="wpointer" aria-hidden="true"></div>
-            <div class="wspin" id="wheelSpin"></div>
-            <button class="wtap" id="wheelTap" type="button" aria-label="돌림판 돌리기"></button>
-            <div class="dartlayer" id="dartLayer" aria-hidden="true"></div>
           </div>
           <div class="rshot" id="roulResult" hidden></div>
           <button class="rgo" id="roulGo" type="button">돌려!</button>
