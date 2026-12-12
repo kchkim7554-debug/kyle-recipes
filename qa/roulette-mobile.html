@@ -13,8 +13,34 @@
 </head>
 <body>
 <figure><figcaption>390×844 (일반 휴대폰)</figcaption>
-  <iframe src="../index.html#/roulette"></iframe></figure>
+  <iframe id="f1" src="../index.html#/roulette"></iframe></figure>
 <figure><figcaption>360×740 (작은 휴대폰)</figcaption>
-  <iframe class="small" src="../index.html#/roulette"></iframe></figure>
+  <iframe id="f2" class="small" src="../index.html#/roulette"></iframe></figure>
+<script>
+/* QA 전용 — 이 미리보기 서버에서는 Firebase 가 막혀 레시피가 1건(예시)만 보이므로,
+   실제 앱의 28건과 같은 제목·분류를 주입해 돌림판이 꽉 찬 상태를 확인한다. */
+var LIST = [["beef-steak-ganjang","간장소스 비프스테이크","양식","메인요리"],["damari-ganjang","다마리 간장","한식","양념·소스"],["dureup-saewoo-salad","겨자 들깨 드레싱 두릅 새우 샐러드","양식","메인요리"],["gaeseong-jangtteok","개성장떡","한식","전·부침"],["gaji-denbura","가지 덴부라","한식","튀김"],["gaji-oven","가지 오븐구이","한식","밑반찬"],["galbitang","갈비탕 1","한식","국·찌개"],["galbitang-2","갈비탕 2","한식","국·찌개"],["galic-seafood","갈릭소스 해산물 버터구이","양식","메인요리"],["galic-steak","갈릭 스테이크","양식","메인요리"],["gambas","감바스","양식","메인요리"],["gamja-chae-jeon","감자채전","한식","전·부침"],["gamja-tang","감자탕","한식","국·찌개"],["gang-doenjang","강된장","한식","밑반찬"],["gimbap-bap","김밥 밥짓기","한식","밥·죽"],["gochu-doenjang-muchim","고추 된장무침","한식","밑반찬"],["goguma-yeongyang-bap","고구마 들깨 영양밥","한식","밥·죽"],["gyeongwa-ssamjang","견과류 쌈장","한식","양념·소스"],["hwangtae-jangajji","황태 장아찌","한식","장아찌·절임"],["minari-gomtang-topping","미나리 곰탕 토핑","한식","밑반찬"],["mneul-chip","마늘칩 만들기","양식","튀김"],["myeolchi-mareul-bokkeum","잔 멸치 마늘 볶음","한식","밑반찬"],["potato-salad","감자 샐러드","한식","밑반찬"],["steak","스테이크","양식","메인요리"],["strachiatella","스트라치아텔라","양식","메인요리"],["yachae-gui","야채구이","양식","메인요리"],["yaksik","간단 약식","한식","간식·기타"],["yukjeon","육전","한식","전·부침"]];
+
+function inject(fr){
+  var w = fr.contentWindow;
+  if (!w || !w.RC_APP || !w.RC_CORE) return false;
+  var S = w.RC_APP.S, C = w.RC_CORE;
+  LIST.forEach(function (r) {
+    var d = JSON.parse(JSON.stringify(C.HWANGTAE));
+    d.title = r[1]; d.nation = r[2]; d.kind = r[3];
+    S.recipes[r[0]] = { current: { doc: d, at: Date.now() }, original: { doc: d, at: Date.now() } };
+  });
+  w.RC_ROULETTE.render();
+  return true;
+}
+["f1", "f2"].forEach(function (id) {
+  var fr = document.getElementById(id);
+  var t = 0;
+  var tick = setInterval(function () {
+    t++;
+    if (inject(fr) || t > 60) clearInterval(tick);
+  }, 500);
+});
+</script>
 </body>
 </html>
