@@ -126,10 +126,15 @@ var RC_ROULETTE = (function () {
       }
     }
     /* 이름 — 바퀴 중심에서 바깥으로 읽히게 (왼쪽 반은 뒤집어 세운다) */
-    var fs = n <= 5 ? 15 : n <= 8 ? 13.5 : n <= 12 ? 12 : n <= 18 ? 10.6 : n <= 26 ? 9.4 : 8.4;
+    var fs = n <= 5 ? 15 : n <= 8 ? 13.5 : n <= 12 ? 12 : n <= 18 ? 10.8 : n <= 26 ? 9.9 : 9.0;
     var avail = 128;
     var mid = 0.62 * RAD;
-    for (var j = 0; j < n; j++) {
+    if (n === 1) {   /* 한 조각뿐일 때는 가로로 크게 */
+      out.push('<text x="200" y="300" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="800"' +
+        ' fill="' + (winId ? "#7a4a00" : "#20323a") + '" style="pointer-events:none">' +
+        C.esc(fitLabel(list[0].title, 16, 200)) + "</text>");
+    }
+    for (var j = 0; j < n && n > 1; j++) {
       var m = -90 + (j + 0.5) * step;
       var mm = ((m % 360) + 360) % 360;
       var right = mm < 90 || mm > 270;
@@ -209,10 +214,10 @@ var RC_ROULETTE = (function () {
       if (p && p.id) {
         var alive = S && S.recipes && S.recipes[p.id];
         var t = (alive && alive.current && alive.current.doc && alive.current.doc.title) || p.title || p.id;
-        rows.push('<li class="' + (i === 0 ? "top" : "") + '" data-id="' + C.esc(p.id) + '" role="button" tabindex="0">' +
+        rows.push('<li class="' + (i === 0 ? "cur" : "") + '" data-id="' + C.esc(p.id) + '" role="button" tabindex="0">' +
           '<span class="no">' + (i + 1) + '</span><span class="nm">' + C.esc(t) + '</span><span class="arw">›</span></li>');
       } else {
-        rows.push('<li class="empty"><span class="no">' + (i + 1) + '</span><span class="nm mut">—</span></li>');
+        rows.push('<li class="blank"><span class="no">' + (i + 1) + '</span><span class="nm mut">—</span></li>');
       }
     }
     ol.innerHTML = rows.join("");
