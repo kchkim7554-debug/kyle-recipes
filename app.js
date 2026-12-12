@@ -1694,6 +1694,8 @@
       if (lbOpen()) { LB.pushed = false; closeLb(true); }
     });
     window.RC_TOAST = toast;
+    /* 라우터보다 먼저 노출 — 첫 화면이 #/roulette 로 바로 열려도 돌림판이 그려지도록 */
+    window.RC_APP = { S: S, C: C, seed: seed, saveDraft: saveDraft, route: route, shareUrl: shareUrl };
     route();
     startFirebase();
     loadWeather();
@@ -1701,7 +1703,6 @@
       if (document.visibilityState === "visible") loadWeather();
     });
     if (VIEW_ONLY) setSync();
-    window.RC_APP = { S: S, C: C, seed: seed, saveDraft: saveDraft, route: route, shareUrl: shareUrl };
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
