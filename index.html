@@ -22,7 +22,7 @@
 <script>
 /* 설치 창(beforeinstallprompt)을 가장 먼저 잡아 둔다 — pwa.js 가 늦게 떠도 놓치지 않게 */
 window.__RC_BIP__ = null;
-window.RC_APP_VERSION = "20261209c";
+window.RC_APP_VERSION = "20261212a";
 window.addEventListener("beforeinstallprompt", function (e) {
   try { e.preventDefault(); } catch (err) {}
   window.__RC_BIP__ = e;
@@ -570,6 +570,147 @@ html.lb-lock,body.lb-lock{overflow:hidden!important;height:100%;overscroll-behav
 body.viewonly .edit-only{display:none!important}
 .msg{font-size:11.5px;color:var(--muted);line-height:1.6;margin:6px 2px 0}
 .msg.err{color:#a3341f}
+
+/* =====================================================================
+   🎯 먹고싶은 음식 당첨 돌림판 (2026-12-12)
+   ===================================================================== */
+.roul-entry{
+  display:flex;align-items:center;gap:9px;width:100%;margin:0 0 9px;border:0;border-radius:15px;
+  padding:10px 13px;text-align:left;color:#fff;
+  background:linear-gradient(135deg,#0f9d76 0%,#12b886 52%,#f0a63c 100%);
+  box-shadow:0 7px 18px rgba(18,184,134,.28);
+}
+.roul-entry:active{transform:scale(.99)}
+.roul-entry .em{flex:0 0 auto;font-size:21px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.22))}
+.roul-entry .tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.roul-entry .tx b{font-size:14.5px;font-weight:900;letter-spacing:-.02em;line-height:1.2}
+.roul-entry .tx i{font-style:normal;font-size:10px;font-weight:700;color:#eafff7;opacity:.92;line-height:1.25}
+.roul-entry .ar{flex:0 0 auto;font-size:20px;font-weight:800;opacity:.8}
+
+.roul-title{
+  font-family:var(--hand);font-size:21.5px;line-height:1.25;margin:2px 0 7px;color:var(--navy);
+  text-align:center;letter-spacing:.01em;word-break:keep-all;
+}
+.modebar{
+  display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:4px;margin:0 auto 9px;max-width:340px;box-shadow:var(--shadow);
+}
+.modebtn{
+  flex:1 1 0;min-width:0;border:0;background:transparent;color:var(--ink2);
+  font-size:12.5px;font-weight:800;padding:8px 2px;border-radius:999px;white-space:nowrap;
+}
+.modebtn.on{background:var(--mint);color:#fff;box-shadow:0 2px 8px rgba(18,184,134,.3)}
+.modebtn:active{transform:scale(.98)}
+
+.rchips{display:flex;gap:5px;overflow-x:auto;padding:1px 0 4px;margin:0 0 5px;
+  scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent 100%);
+  mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent 100%)}
+.rchips::-webkit-scrollbar{display:none}
+.rchips .fchip{flex:0 0 auto}
+.rchips .fchip.rall b{color:inherit;opacity:.72;font-size:10px;font-weight:800;margin-left:1px}
+.rchips .rdiv{flex:0 0 auto;width:1px;height:17px;background:var(--line);margin:6px 3px 0}
+
+.rstage{display:grid;gap:10px}
+@media(min-width:720px){.rstage{grid-template-columns:minmax(0,1fr) 212px;align-items:start}}
+.rleft{min-width:0;display:flex;flex-direction:column;align-items:center}
+
+.wheelstage{position:relative;width:min(86vw,332px);aspect-ratio:1;margin:3px auto 0;touch-action:manipulation}
+.wspinner,.wspin{position:absolute;inset:0}
+.wspin{transition:none;will-change:transform}
+.wspin .wsvg{display:block;width:100%;height:100%;filter:drop-shadow(0 9px 18px rgba(13,46,82,.16))}
+.wpointer{
+  position:absolute;top:-3px;left:50%;transform:translateX(-50%);z-index:6;width:0;height:0;
+  border-left:9px solid transparent;border-right:9px solid transparent;border-top:15px solid #c1272d;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.28));
+}
+.wpointer::after{
+  content:"";position:absolute;left:-9px;top:-15px;width:18px;height:18px;border-radius:50%;
+  background:#c1272d;box-shadow:0 1px 3px rgba(0,0,0,.25);
+}
+.wtap{position:absolute;inset:0;z-index:4;border:0;background:transparent;border-radius:50%;padding:0}
+.wtap:focus-visible{outline:3px solid rgba(18,184,134,.5);outline-offset:-4px}
+.wempty{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
+  flex-direction:column;gap:6px;border:2px dashed var(--line);border-radius:50%;
+  color:var(--muted);font-size:12.5px;line-height:1.5;padding:18% 12%;background:#f7fffc;
+}
+.wempty span{font-size:30px;line-height:1}
+.wheelstage.empty .wpointer{display:none}
+
+.dartlayer{position:absolute;inset:0;z-index:5;pointer-events:none}
+.dartlayer .dart{position:absolute;width:0;height:0;transform-origin:0 0}
+.dartlayer .dart svg{position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
+.dartlayer .hitmark{
+  position:absolute;width:0;height:0;display:block;
+}
+.dartlayer .hitmark.on::after{
+  content:"";position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;
+  border:3px solid rgba(255,209,102,.9);animation:hitpulse .55s ease-out 1;
+}
+@keyframes hitpulse{from{transform:scale(.35);opacity:.95}to{transform:scale(1.6);opacity:0}}
+
+.rshot{margin:10px 0 0;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.35;max-width:100%}
+.rshot .t{
+  display:block;font-family:var(--hand);font-size:23px;line-height:1.15;color:var(--navy);
+  margin-top:1px;word-break:keep-all;
+}
+.rshot .ex{font-size:10.5px;font-weight:800;color:var(--mint2);margin-left:4px}
+
+.rgo{
+  margin:11px 0 2px;min-width:196px;border:0;border-radius:999px;padding:13px 26px;
+  font-size:16px;font-weight:900;letter-spacing:-.01em;color:#fff;
+  background:linear-gradient(135deg,#12b886 0%,#0d9f76 100%);box-shadow:0 9px 20px rgba(18,184,134,.32);
+}
+.rgo:active:not(:disabled){transform:scale(.97)}
+.rgo:disabled{opacity:.5;box-shadow:none}
+
+.rprize{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+  padding:9px 10px 8px;min-width:0;
+}
+.rprizehead{display:flex;align-items:center;gap:6px;margin:0 0 6px;padding:0 2px}
+.rprizehead b{font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:-.02em}
+.rclear{
+  margin-left:auto;border:1px solid var(--line);background:#f6fdfa;color:var(--muted);
+  font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 8px;
+}
+#roulPicks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+#roulPicks li{
+  display:flex;align-items:center;gap:7px;min-height:31px;padding:2px 3px;border-radius:9px;
+}
+#roulPicks li[data-id]{cursor:pointer}
+#roulPicks li[data-id]:active{background:#f2fbf7}
+#roulPicks .no{
+  flex:0 0 auto;width:18px;height:18px;border-radius:999px;background:var(--mintsoft);color:var(--mint2);
+  font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1;
+}
+#roulPicks li.top .no{background:var(--mint);color:#fff}
+#roulPicks .nm{
+  flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;line-height:1.25;color:var(--ink);
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all;
+}
+#roulPicks .nm.mut{color:var(--dim);font-weight:600}
+#roulPicks .arw{flex:0 0 auto;font-size:14px;color:var(--dim);line-height:1}
+#roulPicks li.top .nm{font-weight:900}
+@media(min-width:720px){#roulPicks .nm{font-size:12px}}
+
+.rrank{
+  margin:14px 0 0;background:#fff;border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:11px 12px 9px;
+}
+.rrank h3{margin:0 0 7px;font-size:12.5px;font-weight:900;color:var(--navy);display:flex;align-items:center;gap:5px;letter-spacing:-.02em}
+.rankrow{
+  display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:8px;align-items:center;
+  padding:7px 2px;border-top:1px solid var(--line2);cursor:pointer;
+}
+.rankrow:first-child{border-top:0}
+.rankrow:active{background:#f7fdfa}
+.rankrow .rk{font-size:11px;font-weight:900;color:var(--mint2);letter-spacing:-.02em}
+.rankrow .rk.g1{color:#b8860b}.rankrow .rk.g2{color:#6f7d88}.rankrow .rk.g3{color:#a2653f}
+.rankrow .nm{font-size:13px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rankrow .ct{font-size:12px;font-weight:900;color:var(--mint2);white-space:nowrap}
+.rnone{font-size:11.5px;color:var(--muted);line-height:1.6;margin:2px 1px 3px}
+.rmore{font-size:10.5px;color:var(--dim);margin:7px 2px 0;text-align:right}
 </style>
 </head>
 <body>
@@ -600,6 +741,11 @@ body.viewonly .edit-only{display:none!important}
         <input id="q" type="search" placeholder="음식명·분류로 찾기 (예: 육전, 튀김)" autocomplete="off">
         <button class="clr" id="qClear" hidden aria-label="지우기">✕</button>
       </div>
+      <button class="roul-entry" id="btnRoulette" type="button">
+        <span class="em">🎯</span>
+        <span class="tx"><b>먹고싶은 음식 당첨 돌림판</b><i>오늘 뭐 먹지? 돌려서 뽑기 · 다트 던지기</i></span>
+        <span class="ar">›</span>
+      </button>
       <div class="filters">
         <div class="fline">
           <span class="fglabel">나라</span>
@@ -621,6 +767,41 @@ body.viewonly .edit-only{display:none!important}
         헵번의 손글씨를 그대로 옮겨 두는 집안 레시피 보물함 · <span id="footCount">0</span>장<br>
         이 화면은 검색에 나오지 않습니다 · <a href="?mode=view" id="footShare">친구 공유용 링크</a>
       </div>
+    </section>
+
+    <!-- 🎯 먹고싶은 음식 당첨 돌림판 -->
+    <section id="viewRoulette" hidden>
+      <div class="backrow">
+        <button class="backbtn" id="btnRoulBack">← 목록</button>
+        <span class="sp"></span>
+      </div>
+      <h2 class="roul-title">🎯 먹고싶은 음식 당첨 돌림판</h2>
+      <div class="modebar" id="roulModes">
+        <button class="modebtn on" type="button" data-mode="wheel">🎯 돌림판</button>
+        <button class="modebtn" type="button" data-mode="dart">🏹 다트 던지기</button>
+      </div>
+      <div class="rchips" id="roulChips"></div>
+      <p class="count" id="roulCount"></p>
+      <div class="rstage">
+        <div class="rleft">
+          <div class="wheelstage" id="wheelStage">
+            <div class="wpointer" aria-hidden="true"></div>
+            <div class="wspin" id="wheelSpin"></div>
+            <button class="wtap" id="wheelTap" type="button" aria-label="돌림판 돌리기"></button>
+            <div class="dartlayer" id="dartLayer" aria-hidden="true"></div>
+          </div>
+          <div class="rshot" id="roulResult" hidden></div>
+          <button class="rgo" id="roulGo" type="button">돌려!</button>
+        </div>
+        <aside class="rprize">
+          <div class="rprizehead"><b>당첨 메뉴</b><button class="rclear" id="roulClear" type="button">초기화</button></div>
+          <ol id="roulPicks"></ol>
+        </aside>
+      </div>
+      <section class="rrank">
+        <h3>🏆 과거 당첨 레시피</h3>
+        <div id="roulRank"></div>
+      </section>
     </section>
 
     <!-- 상세 -->
@@ -694,8 +875,9 @@ body.viewonly .edit-only{display:none!important}
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
-<script src="core.js?v=20261209c"></script>
-<script src="pwa.js?v=20261208b"></script>
-<script src="app.js?v=20261209c"></script>
+<script src="core.js?v=20261212a"></script>
+<script src="pwa.js?v=20261212a"></script>
+<script src="roulette.js?v=20261212a"></script>
+<script src="app.js?v=20261212a"></script>
 </body>
 </html>

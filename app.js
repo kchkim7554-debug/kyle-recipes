@@ -441,6 +441,7 @@
     $("viewDetail").hidden = name !== "detail";
     $("viewEdit").hidden = name !== "edit";
     $("viewHistory").hidden = name !== "history";
+    if ($("viewRoulette")) $("viewRoulette").hidden = name !== "roulette";
     $("fabNew").hidden = VIEW_ONLY || name !== "list";
     document.body.classList.toggle("viewonly", VIEW_ONLY);
     if (name !== "list") window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
@@ -449,6 +450,7 @@
 
   function parseHash() {
     var h = (location.hash || "").replace(/^#\/?/, "");
+    if (/^roulette(?:\/|$)/.test(h)) return { view: "roulette" };
     var m = /^r\/([^/]+)(?:\/(edit|history))?$/.exec(h);
     if (!m) return { view: "list" };
     return { view: m[2] || "detail", id: decodeURIComponent(m[1]) };
@@ -468,8 +470,13 @@
     }
     if (r.view === "list") {
       var back = S.view !== "list" && LIST_Y > 0;
-      S.curId = null; showView("list"); renderList();
+      S.curId = null; S.backTo = null; showView("list"); renderList();
       if (back) requestAnimationFrame(function () { window.scrollTo(0, LIST_Y); });
+      return;
+    }
+    if (r.view === "roulette") {
+      S.curId = null; showView("roulette");
+      if (window.RC_ROULETTE) window.RC_ROULETTE.render();
       return;
     }
     var node = getRecipe(r.id);
@@ -479,9 +486,14 @@
       go("#/"); return;
     }
     S.curId = r.id;
-    if (r.view === "detail") { renderDetail(r.id); showView("detail"); }
+    if (r.view === "detail") { renderDetail(r.id); showView("detail"); syncBackLabel(); }
     else if (r.view === "edit") { if (S.draftId !== r.id) { S.draft = JSON.parse(JSON.stringify(C.normDoc(node.current.doc))); S.draftId = r.id; } renderEditor(); showView("edit"); }
     else if (r.view === "history") { renderHistory(r.id); showView("history"); }
+  }
+  /* 돌림판에서 상세로 들어왔으면 ‘← 돌림판’ 으로 돌려보낸다 */
+  function syncBackLabel() {
+    var b = $("btnBack"); if (!b) return;
+    b.textContent = S.backTo === "#/roulette" ? "← 돌림판" : "← 목록";
   }
   function renderCurrent() {
     if (S.view === "edit") return;   /* 편집 중에는 다시 그리지 않는다 */
@@ -1595,8 +1607,16 @@
     bindEditor();
 
     $("btnShare").onclick = copyShare;
+    /* 상단 제목을 누르면 첫 화면으로 */
+    var brand = document.querySelector(".brand");
+    if (brand) {
+      brand.style.cursor = "pointer";
+      brand.onclick = function () { go("#/"); };
+    }
+    var rbtn = $("btnRoulette");
+    if (rbtn) rbtn.onclick = function () { go("#/roulette"); };
     $("footShare").onclick = function (e) { if (VIEW_ONLY) { e.preventDefault(); copyShare(); } };
-    $("btnBack").onclick = function () { go("#/"); };
+    $("btnBack").onclick = function () { var t = S.backTo === "#/roulette" ? "#/roulette" : "#/"; S.backTo = null; go(t); };
     $("btnEdit").onclick = function () {
       if (!S.curId) return;
       S.draft = JSON.parse(JSON.stringify(C.normDoc(getRecipe(S.curId).current.doc)));
