@@ -421,7 +421,7 @@ yukjeon-01.jpg 는 목록 카드의 대표 사진으로 씁니다.
 | photos/fruit-chutney-bruschetta.jpg | 카일 님이 2026-12-13에 보낸 완성 사진 |
 | samples/fruit-chutney-bruschetta-00.jpg | 만개의레시피 #6867769 · 아름다울가 「상큼터지는 핑거푸드 브루스케타(Bruschetta)」 <https://www.10000recipe.com/recipe/6867769> |
 | samples/fruit-chutney-bruschetta-01.jpg | 만개의레시피 #6849039 · CJ 제일제당 「왕교자 브루스케타」 <https://www.10000recipe.com/recipe/6849039> |
-| samples/fruit-chutney-bruschetta-02.jpg | 만개의레시피 #6873785 · 1sesang 「삼삼한 부르스게타」 <https://www.10000recipe.com/recipe/6873785> |
+| samples/fruit-chutney-bruschetta-02.jpg | 만개의레시피 #6890618 · 로즈의 맛수다 「브루스케타 파프리카 듬뿍 넣은 브루스케타」 <https://www.10000recipe.com/recipe/6890618> |
 | samples/fruit-chutney-bruschetta-03.jpg | 만개의레시피 #6918475 · 강철새잎 「#무화과요리 #무화과타파스만들기#무화과브루스케타」 <https://www.10000recipe.com/recipe/6918475> |
 | originals/fruit-chutney-bruschetta.jpg | 헵번 손글씨 원본 스캔 |
 
@@ -466,7 +466,7 @@ yukjeon-01.jpg 는 목록 카드의 대표 사진으로 씁니다.
 | samples/gwang-eo-salad-00.jpg | 만개의레시피 #6840533 · 쉬운집밥요리 「양상추연어샐러드」 <https://www.10000recipe.com/recipe/6840533> |
 | samples/gwang-eo-salad-01.jpg | 만개의레시피 #6834136 · 양싸 「[연어 샐러드] 연어만 있으면 ok!! 다이어트로도 굿! 술안주로도 굿! 간단하게 만들어요 -양싸」 <https://www.10000recipe.com/recipe/6834136> |
 | samples/gwang-eo-salad-02.jpg | 만개의레시피 #6899785 · 쉽게뚝딱 「생연어 샐러드,레몬소스 만들기 * 저염식다이어트식단」 <https://www.10000recipe.com/recipe/6899785> |
-| samples/gwang-eo-salad-03.jpg | 만개의레시피 #6965931 · 하이유니별 「오리엔탈드레싱을 곁들인 광어완자샐러드」 <https://www.10000recipe.com/recipe/6965931> |
+| samples/gwang-eo-salad-03.jpg | 만개의레시피 #6843572 · 카리스마정민 「이쁜 연어샐러드 만들기」 <https://www.10000recipe.com/recipe/6843572> |
 | originals/gwang-eo-salad.jpg | 헵번 손글씨 원본 스캔 |
 
 ### 구운 채소를 올린 카프레제 샐러드
@@ -489,7 +489,7 @@ yukjeon-01.jpg 는 목록 카드의 대표 사진으로 씁니다.
 | samples/gukmul-tteokbokki-00.jpg | 만개의레시피 #6837050 · 아내의식탁 「국물 떡볶이」 <https://www.10000recipe.com/recipe/6837050> |
 | samples/gukmul-tteokbokki-01.jpg | 만개의레시피 #6869431 · 뚱이네♡ 「국물떡볶이 제대로 만들기!」 <https://www.10000recipe.com/recipe/6869431> |
 | samples/gukmul-tteokbokki-02.jpg | 만개의레시피 #6896699 · 시크제이맘 「학교앞 국물 떡볶이 레시피」 <https://www.10000recipe.com/recipe/6896699> |
-| samples/gukmul-tteokbokki-03.jpg | 만개의레시피 #6907500 · 시크제이맘 「소시지 간장떡볶이 - 떡국떡 간장 떡볶이」 <https://www.10000recipe.com/recipe/6907500> |
+| samples/gukmul-tteokbokki-03.jpg | 만개의레시피 #6853030 · 엄마의집밥이야기 「맛집보다 더 맛있는 백종원 국물떡볶이~~」 <https://www.10000recipe.com/recipe/6853030> |
 | originals/gukmul-tteokbokki.jpg | 헵번 손글씨 원본 스캔 |
 | originals/gukmul-tteokbokki-2.jpg | 헵번 손글씨 원본 2쪽 (2-2 조리) |
 
@@ -511,7 +511,7 @@ yukjeon-01.jpg 는 목록 카드의 대표 사진으로 씁니다.
 | photos/gul-baechu-bap.jpg | 카일 님이 2026-12-13에 보낸 완성 사진 |
 | samples/gul-baechu-bap-00.jpg | 만개의레시피 #6901654 · hancy002 「굴밥, 굴밥 만드는 법, 백종원 굴밥 만들기, 전기밥솥 굴밥 만들기」 <https://www.10000recipe.com/recipe/6901654> |
 | samples/gul-baechu-bap-01.jpg | 만개의레시피 #6880239 · 판교댁쏭아 「압력밥솥 굴밥 만드는 법 달래양념장」 <https://www.10000recipe.com/recipe/6880239> |
-| samples/gul-baechu-bap-02.jpg | 만개의레시피 #6974457 · 승승맘h2 「굴밥 만들기 굴밥 양념장 만들기」 <https://www.10000recipe.com/recipe/6974457> |
+| samples/gul-baechu-bap-02.jpg | 만개의레시피 #6500249 · kim12 「굴밥 만든는법」 <https://www.10000recipe.com/recipe/6500249> |
 | samples/gul-baechu-bap-03.jpg | 만개의레시피 #6859584 · 팬이맘 「영양만점 영양 굴밥 만들기」 <https://www.10000recipe.com/recipe/6859584> |
 | originals/gul-baechu-bap.jpg | 헵번 손글씨 원본 스캔 |
 

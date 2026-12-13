@@ -8327,8 +8327,8 @@ var RC_CORE = (function () {
     },
     {
       "src": "samples/fruit-chutney-bruschetta-02.jpg",
-      "credit": "만개의레시피 #6873785 · 1sesang 「삼삼한 부르스게타」",
-      "source": "https://www.10000recipe.com/recipe/6873785"
+      "credit": "만개의레시피 #6890618 · 로즈의 맛수다 「브루스케타 파프리카 듬뿍 넣은 브루스케타」",
+      "source": "https://www.10000recipe.com/recipe/6890618"
     },
     {
       "src": "samples/fruit-chutney-bruschetta-03.jpg",
@@ -9348,8 +9348,8 @@ var RC_CORE = (function () {
     },
     {
       "src": "samples/gwang-eo-salad-03.jpg",
-      "credit": "만개의레시피 #6965931 · 하이유니별 「오리엔탈드레싱을 곁들인 광어완자샐러드」",
-      "source": "https://www.10000recipe.com/recipe/6965931"
+      "credit": "만개의레시피 #6843572 · 카리스마정민 「이쁜 연어샐러드 만들기」",
+      "source": "https://www.10000recipe.com/recipe/6843572"
     }
   ],
   "originalScan": "originals/gwang-eo-salad.jpg"
@@ -10003,8 +10003,8 @@ var RC_CORE = (function () {
     },
     {
       "src": "samples/gukmul-tteokbokki-03.jpg",
-      "credit": "만개의레시피 #6907500 · 시크제이맘 「소시지 간장떡볶이 - 떡국떡 간장 떡볶이」",
-      "source": "https://www.10000recipe.com/recipe/6907500"
+      "credit": "만개의레시피 #6853030 · 엄마의집밥이야기 「맛집보다 더 맛있는 백종원 국물떡볶이~~」",
+      "source": "https://www.10000recipe.com/recipe/6853030"
     },
     {
       "src": "originals/gukmul-tteokbokki-2.jpg",
@@ -10461,8 +10461,8 @@ var RC_CORE = (function () {
     },
     {
       "src": "samples/gul-baechu-bap-02.jpg",
-      "credit": "만개의레시피 #6974457 · 승승맘h2 「굴밥 만들기 굴밥 양념장 만들기」",
-      "source": "https://www.10000recipe.com/recipe/6974457"
+      "credit": "만개의레시피 #6500249 · kim12 「굴밥 만든는법」",
+      "source": "https://www.10000recipe.com/recipe/6500249"
     },
     {
       "src": "samples/gul-baechu-bap-03.jpg",
