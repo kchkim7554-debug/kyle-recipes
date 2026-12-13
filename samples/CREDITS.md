@@ -366,3 +366,162 @@ yukjeon-01.jpg 는 목록 카드의 대표 사진으로 씁니다.
 | gochu-doenjang-muchim-03.jpg | 만개의레시피 #2026588 · 으나 「고추된장무침」 <https://www.10000recipe.com/recipe/2026588> |
 
 원본 스캔: `originals/gochu-doenjang-muchim.jpg` — 카일 님이 보낸 헵번 손글씨 원본입니다.
+
+## 2026-12-13 등록 14종
+카일 님이 보낸 완성 사진(`photos/`)을 맨 앞 대표로 두고, 참고 사진(`samples/`)은 만개의레시피에서 골랐습니다. `originals/` 는 헵번의 손글씨 원본 스캔입니다.
+
+### 고다치즈와 사과를 얹은 바게트
+
+| 파일 | 출처 |
+| --- | --- |
+| photos/gouda-apple-baguette.jpg | 카일 님이 2026-12-13에 보낸 완성 사진 |
+| samples/gouda-apple-baguette-00.jpg | 만개의레시피 #6852650 · 에브리맘 「제철 토마토에 바질의 향을 더한 '토마토 브루스게타'」 <https://www.10000recipe.com/recipe/6852650> |
+| samples/gouda-apple-baguette-01.jpg | 만개의레시피 #6879280 · 요리가좋아in독일 「간단한 간식요리, 브런치로 좋아요. '부르스게타' 레시피!」 <https://www.10000recipe.com/recipe/6879280> |
+| samples/gouda-apple-baguette-02.jpg | 만개의레시피 #5918294 · 오붓한여인 「토마토브루스게타만들기」 <https://www.10000recipe.com/recipe/5918294> |
+| samples/gouda-apple-baguette-03.jpg | 만개의레시피 #6978844 · 서내 「고다치즈로 호밀빵 토스트 만들기」 <https://www.10000recipe.com/recipe/6978844> |
+| originals/gouda-apple-baguette.jpg | 헵번 손글씨 원본 스캔 |
+
+### 고기 부추 만두
+
+| 파일 | 출처 |
+| --- | --- |
+| photos/gogi-buchu-mandu.jpg | 카일 님이 2026-12-13에 보낸 완성 사진 |
+| samples/gogi-buchu-mandu-00.jpg | 만개의레시피 #4648460 · cookking 「부추와 참치가 듬뿍 들어가 담백한 '부추만두'」 <https://www.10000recipe.com/recipe/4648460> |
+| samples/gogi-buchu-mandu-01.jpg | 만개의레시피 #6875770 · 맛따라삼만리 「백종원 부추만두응용」 <https://www.10000recipe.com/recipe/6875770> |
+| samples/gogi-buchu-mandu-02.jpg | 만개의레시피 #7082444 · 노란장미 「부추만두 만드는법~ 부추 물만두 군만두」 <https://www.10000recipe.com/recipe/7082444> |
+| samples/gogi-buchu-mandu-03.jpg | 만개의레시피 #7066924 · 노란장미 「부추만두 만드는법~직접 반죽해 만든 만두피,부추물만두, 부추찐만두」 <https://www.10000recipe.com/recipe/7066924> |
+| originals/gogi-buchu-mandu.jpg | 헵번 손글씨 원본 스캔 |
+
+### 고기 비빔국수
+
+| 파일 | 출처 |
+| --- | --- |
+| photos/gogi-bibim-guksu.jpg | 카일 님이 2026-12-13에 보낸 완성 사진 |
+| samples/gogi-bibim-guksu-00.jpg | 만개의레시피 #6851103 · 쿡따라 「굴소스로 만든 여름 면요리/굴소스 고기 비빔국수」 <https://www.10000recipe.com/recipe/6851103> |
+| samples/gogi-bibim-guksu-01.jpg | 만개의레시피 #7045702 · 내맛대로요리레시피 「고기 비빔국수」 <https://www.10000recipe.com/recipe/7045702> |
+| samples/gogi-bibim-guksu-02.jpg | 만개의레시피 #6907160 · hancy002 「비빔국수 만드는 법, 초간단 맛있는 백종원 비빔국수」 <https://www.10000recipe.com/recipe/6907160> |
+| samples/gogi-bibim-guksu-03.jpg | 만개의레시피 #6871437 · 시크제이맘 「비빔국수 - 소박한 재료로 만든 비빔국수」 <https://www.10000recipe.com/recipe/6871437> |
+| originals/gogi-bibim-guksu.jpg | 헵번 손글씨 원본 스캔 |
+
+### 관자 샐러드
+
+| 파일 | 출처 |
+| --- | --- |
+| photos/scallop-salad.jpg | 카일 님이 2026-12-13에 보낸 완성 사진 |
+| samples/scallop-salad-00.jpg | 만개의레시피 #6890622 · 아담여인 「관자샐러드」 <https://www.10000recipe.com/recipe/6890622> |
+| samples/scallop-salad-01.jpg | 만개의레시피 #6833980 · 니콜씨 「관자샐러드 만들기~ 간단하고 쉬워요^^」 <https://www.10000recipe.com/recipe/6833980> |
+| samples/scallop-salad-02.jpg | 만개의레시피 #6922800 · 동주 「관자 요리 관자 샐러드 만드는 법 상큼하고 시원하게 만들어 먹어요.」 <https://www.10000recipe.com/recipe/6922800> |
+| samples/scallop-salad-03.jpg | 만개의레시피 #6939512 · 스마일로즈의건강밥상 「키조개 관자요리 관자샐러드와 관자버터구이」 <https://www.10000recipe.com/recipe/6939512> |
+| originals/scallop-salad.jpg | 헵번 손글씨 원본 스캔 |
+
+### 과일 처트니 부르스게타
+
+| 파일 | 출처 |
+| --- | --- |
+| photos/fruit-chutney-bruschetta.jpg | 카일 님이 2026-12-13에 보낸 완성 사진 |
+| samples/fruit-chutney-bruschetta-00.jpg | 만개의레시피 #6867769 · 아름다울가 「상큼터지는 핑거푸드 브루스케타(Bruschetta)」 <https://www.10000recipe.com/recipe/6867769> |
+| samples/fruit-chutney-bruschetta-01.jpg | 만개의레시피 #6849039 · CJ 제일제당 「왕교자 브루스케타」 <https://www.10000recipe.com/recipe/6849039> |
+| samples/fruit-chutney-bruschetta-02.jpg | 만개의레시피 #6873785 · 1sesang 「삼삼한 부르스게타」 <https://www.10000recipe.com/recipe/6873785> |
+| samples/fruit-chutney-bruschetta-03.jpg | 만개의레시피 #6918475 · 강철새잎 「#무화과요리 #무화과타파스만들기#무화과브루스케타」 <https://www.10000recipe.com/recipe/6918475> |
+| originals/fruit-chutney-bruschetta.jpg | 헵번 손글씨 원본 스캔 |
+
+### 과일 치킨 샐러드
+
+| 파일 | 출처 |
+| --- | --- |
+| photos/fruit-chicken-salad.jpg | 카일 님이 2026-12-13에 보낸 완성 사진 |
+| samples/fruit-chicken-salad-00.jpg | 만개의레시피 #6844730 · 아내의식탁 「닭가슴살 샐러드」 <https://www.10000recipe.com/recipe/6844730> |
+| samples/fruit-chicken-salad-01.jpg | 만개의레시피 #6887379 · 아름다울가 「상큼한 오렌지 드레싱으로 훈제 닭가슴살 샐러드 만들기」 <https://www.10000recipe.com/recipe/6887379> |
+| samples/fruit-chicken-salad-02.jpg | 만개의레시피 #6900480 · 왕눈이2 「상큼하고 달콤한 닭가슴살 과일샐러드!」 <https://www.10000recipe.com/recipe/6900480> |
+| samples/fruit-chicken-salad-03.jpg | 만개의레시피 #6867243 · 에듀셰프요리직업전문학교 「닭고기샐러드 발사믹드레싱」 <https://www.10000recipe.com/recipe/6867243> |
+| originals/fruit-chicken-salad.jpg | 헵번 손글씨 원본 스캔 |
+
+### 관자 오렌지 샐러드
+
+| 파일 | 출처 |
+| --- | --- |
+| photos/scallop-orange-salad.jpg | 카일 님이 2026-12-13에 보낸 완성 사진 |
+| samples/scallop-orange-salad-00.jpg | 만개의레시피 #6846437 · 마체프로 「관자와 상큼한 오렌지의 만남! 관자 오렌지 샐러드 만들기」 <https://www.10000recipe.com/recipe/6846437> |
+| samples/scallop-orange-salad-01.jpg | 만개의레시피 #7051945 · 뿡씨스터즈 「상큼한 오렌지 샐러드」 <https://www.10000recipe.com/recipe/7051945> |
+| samples/scallop-orange-salad-02.jpg | 만개의레시피 #6733299 · 도나초코 「오렌지샐러드 만들기」 <https://www.10000recipe.com/recipe/6733299> |
+| samples/scallop-orange-salad-03.jpg | 만개의레시피 #6848707 · CJ 제일제당 「자몽과 오렌지를 넣은 감베리 샐러드」 <https://www.10000recipe.com/recipe/6848707> |
+| originals/scallop-orange-salad.jpg | 헵번 손글씨 원본 스캔 |
+
+### 광릉식 돼지 불고기와 양파 무침
+
+| 파일 | 출처 |
+| --- | --- |
+| photos/gwangneung-dwaeji-bulgogi.jpg | 카일 님이 2026-12-13에 보낸 완성 사진 |
+| samples/gwangneung-dwaeji-bulgogi-00.jpg | 만개의레시피 #6872933 · 촌아짐 「액젓돼지불고기~[백선생 액젓불고기 따라하기]」 <https://www.10000recipe.com/recipe/6872933> |
+| samples/gwangneung-dwaeji-bulgogi-01.jpg | 만개의레시피 #6869163 · 815요리사랑 「돼지 불고기 바싹하게 굽기 인기메뉴」 <https://www.10000recipe.com/recipe/6869163> |
+| samples/gwangneung-dwaeji-bulgogi-02.jpg | 만개의레시피 #6855072 · 꽃청춘이주부 「백선생 돼지불고기 만드는법,불고기양념만드는법」 <https://www.10000recipe.com/recipe/6855072> |
+| samples/gwangneung-dwaeji-bulgogi-03.jpg | 만개의레시피 #6832992 · 킨짱 「[돼지목살불고기] 손님상, 술안주로도 최고~ 돼지목살불고기!!」 <https://www.10000recipe.com/recipe/6832992> |
+| originals/gwangneung-dwaeji-bulgogi.jpg | 헵번 손글씨 원본 스캔 |
+
+### 광어회 샐러드
+
+| 파일 | 출처 |
+| --- | --- |
+| photos/gwang-eo-salad.jpg | 카일 님이 2026-12-13에 보낸 완성 사진 |
+| samples/gwang-eo-salad-00.jpg | 만개의레시피 #6840533 · 쉬운집밥요리 「양상추연어샐러드」 <https://www.10000recipe.com/recipe/6840533> |
+| samples/gwang-eo-salad-01.jpg | 만개의레시피 #6834136 · 양싸 「[연어 샐러드] 연어만 있으면 ok!! 다이어트로도 굿! 술안주로도 굿! 간단하게 만들어요 -양싸」 <https://www.10000recipe.com/recipe/6834136> |
+| samples/gwang-eo-salad-02.jpg | 만개의레시피 #6899785 · 쉽게뚝딱 「생연어 샐러드,레몬소스 만들기 * 저염식다이어트식단」 <https://www.10000recipe.com/recipe/6899785> |
+| samples/gwang-eo-salad-03.jpg | 만개의레시피 #6965931 · 하이유니별 「오리엔탈드레싱을 곁들인 광어완자샐러드」 <https://www.10000recipe.com/recipe/6965931> |
+| originals/gwang-eo-salad.jpg | 헵번 손글씨 원본 스캔 |
+
+### 구운 채소를 올린 카프레제 샐러드
+
+| 파일 | 출처 |
+| --- | --- |
+| photos/grilled-veg-caprese.jpg | 카일 님이 2026-12-13에 보낸 완성 사진 |
+| samples/grilled-veg-caprese-00.jpg | 만개의레시피 #6867047 · 따뚜 「토마토 모짜렐라 카프레제 샐러드」 <https://www.10000recipe.com/recipe/6867047> |
+| samples/grilled-veg-caprese-01.jpg | 만개의레시피 #420422 · 김미경 「샐러드계의 베스트셀러 토마토카프레제 샐러드」 <https://www.10000recipe.com/recipe/420422> |
+| samples/grilled-veg-caprese-02.jpg | 만개의레시피 #6431858 · 각설탕식구들 「카프레제 샐러드 만드는 법」 <https://www.10000recipe.com/recipe/6431858> |
+| samples/grilled-veg-caprese-03.jpg | 만개의레시피 #7031363 · 달콤스윗맘 「참 쉬운 “카프레제 샐러드” 레시피」 <https://www.10000recipe.com/recipe/7031363> |
+| originals/grilled-veg-caprese.jpg | 헵번 손글씨 원본 스캔 |
+
+### 국물 떡볶이
+
+| 파일 | 출처 |
+| --- | --- |
+| photos/gukmul-tteokbokki.jpg | 카일 님이 2026-12-13에 보낸 완성 사진 |
+| photos/gukmul-tteokbokki-2.jpg | 카일 님이 2026-12-13에 보낸 완성 사진 (2) |
+| samples/gukmul-tteokbokki-00.jpg | 만개의레시피 #6837050 · 아내의식탁 「국물 떡볶이」 <https://www.10000recipe.com/recipe/6837050> |
+| samples/gukmul-tteokbokki-01.jpg | 만개의레시피 #6869431 · 뚱이네♡ 「국물떡볶이 제대로 만들기!」 <https://www.10000recipe.com/recipe/6869431> |
+| samples/gukmul-tteokbokki-02.jpg | 만개의레시피 #6896699 · 시크제이맘 「학교앞 국물 떡볶이 레시피」 <https://www.10000recipe.com/recipe/6896699> |
+| samples/gukmul-tteokbokki-03.jpg | 만개의레시피 #6907500 · 시크제이맘 「소시지 간장떡볶이 - 떡국떡 간장 떡볶이」 <https://www.10000recipe.com/recipe/6907500> |
+| originals/gukmul-tteokbokki.jpg | 헵번 손글씨 원본 스캔 |
+| originals/gukmul-tteokbokki-2.jpg | 헵번 손글씨 원본 2쪽 (2-2 조리) |
+
+### 국물 치즈 떡볶이
+
+| 파일 | 출처 |
+| --- | --- |
+| photos/gukmul-cheese-tteokbokki.jpg | 카일 님이 2026-12-13에 보낸 완성 사진 |
+| samples/gukmul-cheese-tteokbokki-00.jpg | 만개의레시피 #6878822 · 시크제이맘 「치즈떡볶이」 <https://www.10000recipe.com/recipe/6878822> |
+| samples/gukmul-cheese-tteokbokki-01.jpg | 만개의레시피 #6895344 · #*하늘슈바견☆ 「맛있는 치즈 떡볶이! 입맛저격주의!!」 <https://www.10000recipe.com/recipe/6895344> |
+| samples/gukmul-cheese-tteokbokki-02.jpg | 만개의레시피 #6841130 · 각설탕식구들 「치즈떡볶이」 <https://www.10000recipe.com/recipe/6841130> |
+| samples/gukmul-cheese-tteokbokki-03.jpg | 만개의레시피 #7010741 · 서리Yaam 「국물치즈떡볶이」 <https://www.10000recipe.com/recipe/7010741> |
+| originals/gukmul-cheese-tteokbokki.jpg | 헵번 손글씨 원본 스캔 |
+
+### 굴 배추밥
+
+| 파일 | 출처 |
+| --- | --- |
+| photos/gul-baechu-bap.jpg | 카일 님이 2026-12-13에 보낸 완성 사진 |
+| samples/gul-baechu-bap-00.jpg | 만개의레시피 #6901654 · hancy002 「굴밥, 굴밥 만드는 법, 백종원 굴밥 만들기, 전기밥솥 굴밥 만들기」 <https://www.10000recipe.com/recipe/6901654> |
+| samples/gul-baechu-bap-01.jpg | 만개의레시피 #6880239 · 판교댁쏭아 「압력밥솥 굴밥 만드는 법 달래양념장」 <https://www.10000recipe.com/recipe/6880239> |
+| samples/gul-baechu-bap-02.jpg | 만개의레시피 #6974457 · 승승맘h2 「굴밥 만들기 굴밥 양념장 만들기」 <https://www.10000recipe.com/recipe/6974457> |
+| samples/gul-baechu-bap-03.jpg | 만개의레시피 #6859584 · 팬이맘 「영양만점 영양 굴밥 만들기」 <https://www.10000recipe.com/recipe/6859584> |
+| originals/gul-baechu-bap.jpg | 헵번 손글씨 원본 스캔 |
+
+### 굴비 고사리 조림
+
+| 파일 | 출처 |
+| --- | --- |
+| photos/gulbi-gosari-jorim.jpg | 카일 님이 2026-12-13에 보낸 완성 사진 |
+| samples/gulbi-gosari-jorim-00.jpg | 만개의레시피 #6931856 · lee쉐프 「고사리 고등어 조림」 <https://www.10000recipe.com/recipe/6931856> |
+| samples/gulbi-gosari-jorim-01.jpg | 만개의레시피 #6881637 · 요리쿡조리쿡 「굴비조림 비린내 없이 맛있는 밥반찬~」 <https://www.10000recipe.com/recipe/6881637> |
+| samples/gulbi-gosari-jorim-02.jpg | 만개의레시피 #6861792 · 카리스마정민 「굴비조림」 <https://www.10000recipe.com/recipe/6861792> |
+| samples/gulbi-gosari-jorim-03.jpg | 만개의레시피 #6756612 · 찌블리 「굴비조림 간장양념」 <https://www.10000recipe.com/recipe/6756612> |
+| originals/gulbi-gosari-jorim.jpg | 헵번 손글씨 원본 스캔 |
