@@ -11513,7 +11513,7 @@ var RC_CORE = (function () {
       {
         "no": "",
         "lead": "",
-        "text": "색이 좋다하면 줄기 (줄기까지 사용)",
+        "text": "색이 좋다하면 줄기",
         "color": "pink",
         "underline": "none",
         "pu": null,
@@ -12978,7 +12978,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "밀쌈 — 잔열에 팬을 달군 후 오일을 두르고 김치반죽을 넣어 내고 얇게 부친다",
+        "text": "밀쌈 — 잔열에 팬을 달군 후 오일을 두르고 키친타올로 닦아 내고 얇게 부친다",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -15107,7 +15107,7 @@ var RC_CORE = (function () {
         "underline": "none",
         "pu": null,
         "pu2": null,
-        "note": "삼계피시소스",
+        "note": "삼게 피시소스",
         "noteColor": "pink",
         "bubble": ""
       },
@@ -16040,7 +16040,7 @@ var RC_CORE = (function () {
       {
         "no": "1",
         "lead": "",
-        "text": "날치알 : 냉동실에서 꺼내 찬물을 부어\n냉장고에서 해동한다",
+        "text": "날치알 : 냉동실에서 꺼내 전분을 부어\n냉장고에서 해동한다",
         "color": "ink",
         "underline": "green",
         "pu": null,

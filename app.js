@@ -224,6 +224,8 @@
       if (!VIEW_ONLY && !S.proofing9 && (+v.schema || 1) < 9) applyProofread9();
       /* schema 9 → 10 : 확대 사진으로 확인한 〈규가츠〉 규가츠소스·〈꼬들 무생채〉 양념·〈깨소스 연근 무침〉 깨소스·〈날치알 말이 김밥〉 재료·〈꽃게 찜〉 메모·〈김치 밀쌈〉 재료/만들기 교정 (2026-12-16) */
       if (!VIEW_ONLY && !S.proofing10 && (+v.schema || 1) < 10) applyProofread10();
+      /* schema 10 → 11 : 원본 스캔을 크롭·확대해 다시 읽은 네 곳 교정 (2026-12-16) */
+      if (!VIEW_ONLY && !S.proofing11 && (+v.schema || 1) < 11) applyProofread11();
       renderCurrent();
     }, function () { startDemo("읽기 실패"); });
     setTimeout(function () { if (!S.loaded) startDemo("응답 없음"); }, 9000);
@@ -559,6 +561,46 @@
       if (changed) toast("규가츠소스·꼬들 무생채·깨소스·날치알 말이·꽃게 찜·김치 밀쌈을 바로잡았습니다");
       renderCurrent();
     }, function () { proofing10 = false; S.proofing10 = false; });
+  }
+
+  /* schema 10 → 11 : 2026-12-16 카일이 "스마트 가 확대해서 봐"라고 해,
+     원본 스캔을 3~14배로 크롭·확대해 눈으로 다시 읽고 바로잡은 네 곳
+     ① 〈나물 반찬들 양념 공식〉 3) 액젓소스 핑크 메모 "삼계피시소스" → "삼게 피시소스"
+       (실제 제품은 비엣흐엉 '삼게상표 순멸치액젓 피쉬소스' — '계'가 아니라 '게')
+     ② 〈꼬들 무생채〉 만들기 "색이 좋다하면 줄기 (줄기까지 사용)" → "색이 좋다하면 줄기"
+       (빨간 펜줄은 '줄기'에서 끊긴다 — 원본에 없는 괄호 설명을 걷어냄)
+     ③ 〈김치 밀쌈 과 돼지고기 김치 볶음〉 밀쌈 팁 "김치반죽을 넣어 내고" → "키친타올로 닦아 내고"
+     ④ 〈날치알 말이 김밥〉 만들기 1 "냉동실에서 꺼내 찬물을 부어" → "전분을 부어"
+     수정 전 본은 기록(history)에 남긴다. */
+  var PROOFREAD11_IDS = ["namul-yangnyeom-gongsik", "kkodeul-musaengchae", "kimchi-milssam-dwaeji", "nalchial-mari-gimbap"];
+  var proofing11 = false;
+  function applyProofread11() {
+    if (proofing11 || !S.db) return;
+    proofing11 = true; S.proofing11 = true;
+    var want = {};
+    C.SEEDS.forEach(function (s) { want[s.id] = s.doc; });
+    var chains = [];
+    var changed = 0;
+    PROOFREAD11_IDS.forEach(function (id) {
+      var node = S.recipes[id];
+      if (!node || !node.current || !node.current.doc || !want[id]) return;
+      var cur = C.normDoc(node.current.doc);
+      var next = C.normDoc(want[id]);
+      if (JSON.stringify(cur) === JSON.stringify(next)) return;   /* 이미 반영됨 */
+      changed++;
+      chains.push(pushHistory(id, cur, "원본 대조 교정").then(function () {
+        return fbSet(PATH + "/recipes/" + id + "/current", { doc: next, at: Date.now(), by: "헵번" });
+      }).then(function () {
+        return fbSet(PATH + "/recipes/" + id + "/updatedAt", Date.now());
+      }));
+    });
+    Promise.all(chains).then(function () {
+      return fbSet(PATH + "/schema", 11);
+    }).then(function () {
+      proofing11 = false; S.proofing11 = false;
+      if (changed) toast("나물 양념·꼬들 무생채·김치 밀쌈·날치알 말이를 바로잡았습니다");
+      renderCurrent();
+    }, function () { proofing11 = false; S.proofing11 = false; });
   }
 
   function startDemo(reason) {
