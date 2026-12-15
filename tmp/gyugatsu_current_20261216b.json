@@ -1,0 +1,356 @@
+{
+ "savedAt": "2026-12-16 kst",
+ "doc": {
+  "by": "헵번",
+  "ingredients": {
+   "box": {
+    "group": {
+     "color": "pink",
+     "label": "마무리간",
+     "lineColor": "purple"
+    },
+    "label": "* 규가츠소스",
+    "labelColor": "red",
+    "lines": [
+     {
+      "color": "ink",
+      "group": false,
+      "note": "",
+      "noteColor": "pink",
+      "text": "사과 ½개. 양파 ½개",
+      "underline": "none"
+     },
+     {
+      "color": "ink",
+      "group": false,
+      "note": "",
+      "noteColor": "pink",
+      "text": "메이플라스소스 1C",
+      "underline": "none"
+     },
+     {
+      "color": "ink",
+      "group": false,
+      "note": "",
+      "noteColor": "pink",
+      "text": "돈까스소스 3T — 황금",
+      "underline": "none"
+     },
+     {
+      "color": "ink",
+      "group": false,
+      "note": "",
+      "noteColor": "pink",
+      "text": "다마리간장 2T",
+      "underline": "none"
+     },
+     {
+      "color": "ink",
+      "group": false,
+      "note": "",
+      "noteColor": "pink",
+      "text": "케첩 2T",
+      "underline": "none"
+     },
+     {
+      "color": "ink",
+      "group": true,
+      "note": "",
+      "noteColor": "pink",
+      "text": "소금. 후추",
+      "underline": "none"
+     }
+    ],
+    "show": true
+   },
+   "group": {
+    "color": "pink",
+    "label": "즉석에서 뿌린다",
+    "lineColor": "purple"
+   },
+   "items": [
+    {
+     "color": "ink",
+     "group": false,
+     "note": "한우 or) 미국산 살치살",
+     "noteColor": "green",
+     "pu": {
+      "color": "green",
+      "text": "소고기"
+     },
+     "text": "1. 소고기 (채끝등심) 400~500g",
+     "underline": "none"
+    },
+    {
+     "color": "ink",
+     "group": true,
+     "note": "",
+     "noteColor": "pink",
+     "text": "a) 올리브 오일",
+     "underline": "none"
+    },
+    {
+     "color": "ink",
+     "group": true,
+     "note": "",
+     "noteColor": "pink",
+     "text": "소금. 후추",
+     "underline": "none"
+    },
+    {
+     "color": "ink",
+     "group": false,
+     "note": "",
+     "noteColor": "pink",
+     "text": "2. 밀가루. 달걀물. 빵가루 (파슬리)",
+     "underline": "none"
+    },
+    {
+     "color": "ink",
+     "group": false,
+     "note": "",
+     "noteColor": "pink",
+     "text": "3. 양배추. 양파",
+     "underline": "none"
+    },
+    {
+     "color": "red",
+     "group": false,
+     "note": "",
+     "noteColor": "pink",
+     "text": "* 야채소스",
+     "underline": "none"
+    },
+    {
+     "color": "ink",
+     "group": false,
+     "note": "",
+     "noteColor": "pink",
+     "text": "양파 ½개",
+     "underline": "none"
+    },
+    {
+     "color": "ink",
+     "group": false,
+     "note": "",
+     "noteColor": "pink",
+     "text": "통깨 2T",
+     "underline": "none"
+    },
+    {
+     "color": "ink",
+     "group": false,
+     "note": "",
+     "noteColor": "pink",
+     "text": "마요네즈 2T",
+     "underline": "none"
+    },
+    {
+     "color": "ink",
+     "group": false,
+     "note": "",
+     "noteColor": "pink",
+     "text": "물엿 1T",
+     "underline": "none"
+    },
+    {
+     "color": "ink",
+     "group": false,
+     "note": "",
+     "noteColor": "pink",
+     "text": "레몬즙 1T",
+     "underline": "none"
+    },
+    {
+     "color": "ink",
+     "group": false,
+     "note": "",
+     "noteColor": "pink",
+     "text": "와사비 1t",
+     "underline": "none"
+    },
+    {
+     "color": "ink",
+     "group": false,
+     "note": "",
+     "noteColor": "pink",
+     "text": "소금 ½t",
+     "underline": "none"
+    },
+    {
+     "color": "ink",
+     "group": false,
+     "note": "",
+     "noteColor": "pink",
+     "text": "물 2T",
+     "underline": "none"
+    },
+    {
+     "color": "ink",
+     "group": false,
+     "note": "",
+     "noteColor": "pink",
+     "text": "포도씨유 2T",
+     "underline": "none"
+    },
+    {
+     "color": "ink",
+     "group": false,
+     "note": "",
+     "noteColor": "pink",
+     "text": "4. 쯔유 · 와사비",
+     "underline": "none"
+    }
+   ],
+   "label": "재료"
+  },
+  "kind": "메인요리",
+  "leaf": true,
+  "nation": "일식",
+  "originalScan": "originals/gyugatsu.jpg",
+  "samples": [
+   {
+    "credit": "카일 님이 2026-12-15에 보낸 완성 사진",
+    "source": "",
+    "src": "photos/gyugatsu.jpg"
+   }
+  ],
+  "steps": {
+   "items": [
+    {
+     "bubble": "",
+     "color": "ink",
+     "lead": "",
+     "no": "1",
+     "note": "키친타올에",
+     "noteColor": "pink",
+     "text": "소고기 : 2.5cm 두께로 썰어 핏물제거 하고\n→ a)에 재운다",
+     "underline": "none"
+    },
+    {
+     "bubble": "",
+     "color": "ink",
+     "lead": "",
+     "no": "2",
+     "note": "",
+     "noteColor": "pink",
+     "text": "밀가루 — 달걀물 — 빵가루 순서로 입힌다",
+     "underline": "none"
+    },
+    {
+     "bubble": "",
+     "color": "pink",
+     "lead": "",
+     "no": "",
+     "note": "",
+     "noteColor": "pink",
+     "text": "얇게",
+     "underline": "none"
+    },
+    {
+     "bubble": "",
+     "color": "green",
+     "lead": "",
+     "no": "",
+     "note": "",
+     "noteColor": "pink",
+     "text": "파마산 치즈가루 섞어도 좋다",
+     "underline": "none"
+    },
+    {
+     "bubble": "",
+     "color": "ink",
+     "lead": "",
+     "no": "",
+     "note": "— 미디엄레어",
+     "noteColor": "pink",
+     "text": "2분 ~ 2분 30초 튀긴다",
+     "underline": "green"
+    },
+    {
+     "bubble": "",
+     "color": "ink",
+     "lead": "",
+     "no": "",
+     "note": "",
+     "noteColor": "pink",
+     "text": "먹기 좋게 썬다",
+     "underline": "none"
+    },
+    {
+     "bubble": "",
+     "color": "ink",
+     "lead": "",
+     "no": "3",
+     "note": "",
+     "noteColor": "pink",
+     "pu": {
+      "color": "red",
+      "text": "약불에 끓여"
+     },
+     "text": "규가츠소스 재료를 약불에 끓여",
+     "underline": "none"
+    },
+    {
+     "bubble": "",
+     "color": "ink",
+     "lead": "",
+     "no": "",
+     "note": "",
+     "noteColor": "pink",
+     "text": "농도가 나면 소금·후추로 간한다",
+     "underline": "none"
+    },
+    {
+     "bubble": "",
+     "color": "ink",
+     "lead": "",
+     "no": "4",
+     "note": "최대한 얇게",
+     "noteColor": "pink",
+     "text": "양배추와 양파는 얇게 썰어",
+     "underline": "none"
+    },
+    {
+     "bubble": "",
+     "color": "ink",
+     "lead": "",
+     "no": "",
+     "note": "5분 · 채반에 받쳐",
+     "noteColor": "green",
+     "text": "냉수에 담갔다가 건지고",
+     "underline": "green"
+    },
+    {
+     "bubble": "",
+     "color": "ink",
+     "lead": "",
+     "no": "",
+     "note": "",
+     "noteColor": "pink",
+     "text": "→ 썬 재료는 먹기 직전에 간다",
+     "underline": "none"
+    },
+    {
+     "bubble": "",
+     "color": "ink",
+     "lead": "",
+     "no": "5",
+     "note": "제일 맛있다",
+     "noteColor": "pink",
+     "text": "접시에 규가츠. 야채. 소스. 쯔유. 와사비를 곁들인다",
+     "underline": "none"
+    }
+   ],
+   "label": "만들기",
+   "tips": [
+    {
+     "color": "ink",
+     "text": "소고기 (채끝) — 냉장고에서 1시간 ~ 1시간 30분 전에 꺼내 놓는다"
+    }
+   ]
+  },
+  "title": "규가츠",
+  "v": 1
+ }
+}

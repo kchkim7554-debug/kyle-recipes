@@ -220,6 +220,8 @@
       if (!VIEW_ONLY && !S.batch7 && (+v.schema || 1) < 7) applyBatch7();
       /* schema 7 → 8 : 2026-12-15 등록한 25종을 시드에서 채운다 (2026-12-15) */
       if (!VIEW_ONLY && !S.batch8 && (+v.schema || 1) < 8) applyBatch8();
+      /* schema 8 → 9 : 〈규가츠〉 손글씨 확대 사진으로 확인한 2곳 교정 (2026-12-16) */
+      if (!VIEW_ONLY && !S.proofing9 && (+v.schema || 1) < 9) applyProofread9();
       renderCurrent();
     }, function () { startDemo("읽기 실패"); });
     setTimeout(function () { if (!S.loaded) startDemo("응답 없음"); }, 9000);
@@ -472,6 +474,43 @@
       if (added) toast("새 레시피 " + added + "건을 등록했습니다");
       renderCurrent();
     }, function () { batch8 = false; S.batch8 = false; });
+  }
+
+  /* schema 8 → 9 : 2026-12-16 카일 님이 보낸 확대 사진 2장으로 확인한 〈규가츠〉 3곳
+     ① 재료 1 소고기 아래 초록 펜 메모 "한우 or) 미국산 살치살"
+     ② 재료 1-a 묶음 라벨 "굽기에서 뿌린다" → "즉석에서 뿌린다"
+     ③ 만들기 2번 "2분~2분30초 튀긴다" 아래 핑크 메모 "데리야끼에" → "— 미디엄레어"
+     ④ 만들기 3번 "냄비에" → "약불에" (빨간 부분밑줄 "약불에 끓여")
+     수정 전 본은 기록(history)에 남긴다. */
+  var PROOFREAD9_IDS = ["gyugatsu"];
+  var proofing9 = false;
+  function applyProofread9() {
+    if (proofing9 || !S.db) return;
+    proofing9 = true; S.proofing9 = true;
+    var want = {};
+    C.SEEDS.forEach(function (s) { want[s.id] = s.doc; });
+    var chains = [];
+    var changed = 0;
+    PROOFREAD9_IDS.forEach(function (id) {
+      var node = S.recipes[id];
+      if (!node || !node.current || !node.current.doc || !want[id]) return;
+      var cur = C.normDoc(node.current.doc);
+      var next = C.normDoc(want[id]);
+      if (JSON.stringify(cur) === JSON.stringify(next)) return;   /* 이미 반영됨 */
+      changed++;
+      chains.push(pushHistory(id, cur, "원본 대조 교정").then(function () {
+        return fbSet(PATH + "/recipes/" + id + "/current", { doc: next, at: Date.now(), by: "헵번" });
+      }).then(function () {
+        return fbSet(PATH + "/recipes/" + id + "/updatedAt", Date.now());
+      }));
+    });
+    Promise.all(chains).then(function () {
+      return fbSet(PATH + "/schema", 9);
+    }).then(function () {
+      proofing9 = false; S.proofing9 = false;
+      if (changed) toast("규가츠 판독 3곳을 바로잡았습니다");
+      renderCurrent();
+    }, function () { proofing9 = false; S.proofing9 = false; });
   }
 
   function startDemo(reason) {

@@ -10796,7 +10796,7 @@ var RC_CORE = (function () {
           "color": "green"
         },
         "pu2": null,
-        "note": "",
+        "note": "한우 or) 미국산 살치살",
         "noteColor": "green",
         "group": false
       },
@@ -10952,7 +10952,7 @@ var RC_CORE = (function () {
       }
     ],
     "group": {
-      "label": "굽기에서 뿌린다",
+      "label": "즉석에서 뿌린다",
       "color": "pink",
       "lineColor": "purple"
     },
@@ -11088,7 +11088,7 @@ var RC_CORE = (function () {
         "underline": "green",
         "pu": null,
         "pu2": null,
-        "note": "데리야끼에",
+        "note": "— 미디엄레어",
         "noteColor": "pink",
         "bubble": ""
       },
@@ -11107,11 +11107,11 @@ var RC_CORE = (function () {
       {
         "no": "3",
         "lead": "",
-        "text": "규가츠소스 재료를 냄비에 끓여",
+        "text": "규가츠소스 재료를 약불에 끓여",
         "color": "ink",
         "underline": "none",
         "pu": {
-          "text": "끓여",
+          "text": "약불에 끓여",
           "color": "red"
         },
         "pu2": null,
