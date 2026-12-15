@@ -26,6 +26,8 @@ var tick = setInterval(function () {
   if (!hit) { clearInterval(tick); document.title = 'QA · 없는 id: ' + id; return; }
   var d = JSON.parse(JSON.stringify(hit)); d.id = id;
   S.recipes[id] = { current: { doc: d, at: Date.now() }, original: { doc: d, at: Date.now() } };
+  /* 예시 화면으로 떨어지며 해시가 '#/'로 돌아가 있으므로 다시 상세 해시로 돌린 뒤 그린다 */
+  if (w.location.hash !== '#/r/' + id) w.location.hash = '#/r/' + id;
   w.RC_APP.route();
   clearInterval(tick);
   document.title = 'QA · ' + d.title;
