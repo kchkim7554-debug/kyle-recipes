@@ -11182,7 +11182,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "* 소고기 (채끝) — 냉장고에서 1시간 ~ 1시간 30분 전에 꺼내 놓는다",
+        "text": "소고기 (채끝) — 냉장고에서 1시간 ~ 1시간 30분 전에 꺼내 놓는다",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -11595,13 +11595,13 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "* 전날 미리 해 놓기",
+        "text": "전날 미리 해 놓기",
         "color": "ink",
         "pu": null,
         "pu2": null
       },
       {
-        "text": "* 쪽파. 수육과 곁들임 !",
+        "text": "쪽파. 수육과 곁들임 !",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -11846,7 +11846,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "• 껍질콩 — 아스파라거스 · 알배추 · 죽순 (줄기 굵게 채썰어)",
+        "text": "껍질콩 — 아스파라거스 · 알배추 · 죽순 (줄기 굵게 채썰어)",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -12437,7 +12437,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "* 일인김밥 5~6줄 분량",
+        "text": "일인김밥 5~6줄 분량",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -12985,7 +12985,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "• 밀쌈 — 잔열에 펴은 달걀 후 오일을 두르고 김치반죽을 다시 넣고 양쪽 부친다",
+        "text": "밀쌈 — 잔열에 펴은 달걀 후 오일을 두르고 김치반죽을 다시 넣고 양쪽 부친다",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -14031,7 +14031,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "* 찜기로 찔 때 — 중불로 5분 이상",
+        "text": "찜기로 찔 때 — 중불로 5분 이상",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -14248,7 +14248,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "* 다시마물 — 물 2ℓ + 다시마 20cm",
+        "text": "다시마물 — 물 2ℓ + 다시마 20cm",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -14557,7 +14557,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "* 차게 먹어도 맛있다!",
+        "text": "차게 먹어도 맛있다!",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -14828,7 +14828,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "* 무 — 큼직하게 썰어 넣어도 ok !",
+        "text": "무 — 큼직하게 썰어 넣어도 ok !",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -15019,13 +15019,13 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "* 오일 스프레이 — 200도 15~20분",
+        "text": "오일 스프레이 — 200도 15~20분",
         "color": "ink",
         "pu": null,
         "pu2": null
       },
       {
-        "text": "* 땅콩 or 호박씨",
+        "text": "땅콩 or 호박씨",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -15133,7 +15133,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "• 큰 재료의 맛 살리기 — 재료보다 양념이 많으면 안된다 !",
+        "text": "큰 재료의 맛 살리기 — 재료보다 양념이 많으면 안된다 !",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -15517,7 +15517,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "* 낙지볶음 맛있게 하려면 !",
+        "text": "낙지볶음 맛있게 하려면 !",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -15896,7 +15896,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "* 소면 2~3묶음",
+        "text": "소면 2~3묶음",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -16107,7 +16107,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "• 미니김밥 12~14줄 !",
+        "text": "미니김밥 12~14줄 !",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -16415,13 +16415,13 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "* 농축쥬스 1 : 물 4 — 배율로 섞어 냉장보관",
+        "text": "농축쥬스 1 : 물 4 — 배율로 섞어 냉장보관",
         "color": "ink",
         "pu": null,
         "pu2": null
       },
       {
-        "text": "* 다진파 · 무즙 · 와사비 · 김채 · 오이절임",
+        "text": "다진파 · 무즙 · 와사비 · 김채 · 오이절임",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -17218,7 +17218,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "* 양념에 재운 닭은 지퍼백에 담아 냉장보관 하시면 간이 더 쎄게 배일 거예요",
+        "text": "양념에 재운 닭은 지퍼백에 담아 냉장보관 하시면 간이 더 쎄게 배일 거예요",
         "color": "ink",
         "pu": null,
         "pu2": null
