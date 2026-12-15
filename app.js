@@ -976,8 +976,10 @@
           (s.note ? '<p class="note c-' + s.noteColor + '" style="padding-left:16px">' + C.esc(s.note) + "</p>" : "") +
           "</div>";
       }
-      return '<div class="' + cls + '">' +
-        '<p class="stxt c-' + s.color + '">' + prefix + stepText(s, s.text) + "</p>" +
+      /* lead 없는 줄에도 말풍선을 그린다 (원본 왼쪽의 구름 메모) */
+      var one = '<p class="stxt c-' + s.color + '">' + prefix + stepText(s, s.text) + "</p>";
+      if (s.bubble) one = '<div class="bubble-row"><span class="bubble">' + C.esc(s.bubble) + "</span>" + one + "</div>";
+      return '<div class="' + cls + '">' + one +
         (s.note ? '<p class="note c-' + s.noteColor + '">' + C.esc(s.note) + "</p>" : "") +
         "</div>";
     }).join("");

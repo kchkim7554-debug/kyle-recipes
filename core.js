@@ -12937,7 +12937,7 @@ var RC_CORE = (function () {
         "pu2": null,
         "note": "",
         "noteColor": "pink",
-        "bubble": "40장 내외"
+        "bubble": ""
       },
       {
         "no": "",
@@ -12949,7 +12949,7 @@ var RC_CORE = (function () {
         "pu2": null,
         "note": "",
         "noteColor": "pink",
-        "bubble": ""
+        "bubble": "40장 내외"
       },
       {
         "no": "2",
