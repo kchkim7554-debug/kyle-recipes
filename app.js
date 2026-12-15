@@ -218,6 +218,8 @@
       if (!VIEW_ONLY && !S.proofing8 && (+v.schema || 1) < 6) applyProofread8();
       /* schema 6 → 7 : 2026-12-13 등록한 14종을 시드에서 채운다 (2026-12-13) */
       if (!VIEW_ONLY && !S.batch7 && (+v.schema || 1) < 7) applyBatch7();
+      /* schema 7 → 8 : 2026-12-15 등록한 25종을 시드에서 채운다 (2026-12-15) */
+      if (!VIEW_ONLY && !S.batch8 && (+v.schema || 1) < 8) applyBatch8();
       renderCurrent();
     }, function () { startDemo("읽기 실패"); });
     setTimeout(function () { if (!S.loaded) startDemo("응답 없음"); }, 9000);
@@ -421,6 +423,55 @@
       if (added) toast("새 레시피 " + added + "건을 등록했습니다");
       renderCurrent();
     }, function () { batch7 = false; S.batch7 = false; });
+  }
+
+  /* schema 7 → 8 : 2026-12-15 에 카일 님이 보낸 25종(12-13 미등록 3종 포함)을 채운다
+     아직 없는 레시피만 시드에서 새로 넣는다 — 이미 있는 노드·조회수·즐겨찾기는 건드리지 않는다. */
+  var BATCH8_IDS = [
+    "gyugatsu", "gyul-jjam", "kkodeul-musaengchae",
+    "greenbean-bokkeum", "kimchi-bokkeumbap", "kimchi-gimbap-teriyaki",
+    "kimchi-gimbap-jeoyeom", "kimchi-milssam-dwaeji", "kimchi-kongnamul-bap",
+    "calamari-twigim", "kkaesose-yongeun-muchim", "kkaennip-jjim",
+    "kkotge-jorim", "kkotge-jjim", "kkotge-tang",
+    "kkul-dak", "namul-yangnyeom-gongsik", "nakji-bokkeum-somyeon",
+    "nakji-samgyeopsal-chomuchim", "nalchial-mari-gimbap", "naeng-momil",
+    "naeng-japchae", "guljeon", "gupne-chicken",
+    "gungjung-bibim-somyeon"
+  ];
+  var batch8 = false;
+  function applyBatch8() {
+    if (batch8 || !S.db) return;
+    batch8 = true; S.batch8 = true;
+    var want = {};
+    C.SEEDS.forEach(function (s) { want[s.id] = s.doc; });
+    var ts = Date.now();
+    var chain = Promise.resolve(true);
+    var added = 0;
+    BATCH8_IDS.forEach(function (id) {
+      var node = S.recipes[id];
+      if (node && node.current && node.current.doc) return;      /* 이미 반영됨 */
+      if (S.trash && S.trash[id]) return;                        /* 지운 것은 되살리지 않는다 */
+      if (!want[id]) return;
+      added++;
+      var doc = C.normDoc(want[id]);
+      var base = PATH + "/recipes/" + id;
+      chain = chain.then(function () {
+        return fbSet(base + "/original", { doc: doc, at: ts, note: "최초 등록 원본 — 고칠 수 없음" });
+      }).then(function () {
+        return fbSet(base + "/current", { doc: doc, at: ts, by: "헵번" });
+      }).then(function () {
+        return fbSet(base + "/createdAt", ts);
+      }).then(function () {
+        return fbSet(base + "/updatedAt", ts);
+      });
+    });
+    chain.then(function () {
+      return fbSet(PATH + "/schema", 8);
+    }).then(function () {
+      batch8 = false; S.batch8 = false;
+      if (added) toast("새 레시피 " + added + "건을 등록했습니다");
+      renderCurrent();
+    }, function () { batch8 = false; S.batch8 = false; });
   }
 
   function startDemo(reason) {
