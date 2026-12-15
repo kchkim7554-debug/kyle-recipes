@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>QA · v2026.12.16d 판독 확인</title>
+<style>
+  html,body{margin:0;background:#dfe8e5;font:12px/1.4 system-ui}
+  .wrap{display:flex;gap:8px;padding:6px;align-items:flex-start}
+  iframe{border:1px solid #9bb3ad;background:#fff;width:390px;height:844px}
+</style>
+</head>
+<body>
+<div class="wrap"><iframe id="f"></iframe></div>
+<script>
+/* QA 전용(임시): 이 미리보기 서버에서는 Firebase 가 막혀 예시 1건만 보이므로,
+   core.js 시드의 해당 레시피를 앱 상태에 넣고 상세 화면을 그려 판독 결과를 눈으로 확인한다. */
+var id = new URLSearchParams(location.search).get('id') || 'namul-yangnyeom-gongsik';
+var f = document.getElementById('f');
+f.src = '../#/r/' + id;
+var tick = setInterval(function () {
+  var w = f.contentWindow;
+  if (!w || !w.RC_APP || !w.RC_CORE || !w.RC_APP.S.loaded) return;
+  var S = w.RC_APP.S;
+  var hit = null;
+  w.RC_CORE.SEEDS.forEach(function (s) { if (s.id === id) hit = s.doc; });
+  if (!hit) { clearInterval(tick); document.title = 'QA · 없는 id: ' + id; return; }
+  var d = JSON.parse(JSON.stringify(hit)); d.id = id;
+  S.recipes[id] = { current: { doc: d, at: Date.now() }, original: { doc: d, at: Date.now() } };
+  w.RC_APP.route();
+  clearInterval(tick);
+  document.title = 'QA · ' + d.title;
+}, 120);
+</script>
+</body>
+</html>
