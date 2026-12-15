@@ -222,6 +222,8 @@
       if (!VIEW_ONLY && !S.batch8 && (+v.schema || 1) < 8) applyBatch8();
       /* schema 8 → 9 : 〈규가츠〉 손글씨 확대 사진으로 확인한 2곳 교정 (2026-12-16) */
       if (!VIEW_ONLY && !S.proofing9 && (+v.schema || 1) < 9) applyProofread9();
+      /* schema 9 → 10 : 확대 사진으로 확인한 〈규가츠〉 규가츠소스·〈꼬들 무생채〉 양념·〈깨소스 연근 무침〉 깨소스·〈날치알 말이 김밥〉 재료·〈꽃게 찜〉 메모·〈김치 밀쌈〉 재료/만들기 교정 (2026-12-16) */
+      if (!VIEW_ONLY && !S.proofing10 && (+v.schema || 1) < 10) applyProofread10();
       renderCurrent();
     }, function () { startDemo("읽기 실패"); });
     setTimeout(function () { if (!S.loaded) startDemo("응답 없음"); }, 9000);
@@ -511,6 +513,52 @@
       if (changed) toast("규가츠 판독 3곳을 바로잡았습니다");
       renderCurrent();
     }, function () { proofing9 = false; S.proofing9 = false; });
+  }
+
+  /* schema 9 → 10 : 2026-12-16 카일 님이 보낸 확대 사진으로 확인한 여섯 곳
+     ① 〈규가츠〉 규가츠소스 — 사과 ¼개·양파 ⅓개, 메이플라스소스→데미글라스소스,
+       돈까스소스 "— 황금"→"— 불독"(분홍), 케첩→케쳡, 연결선 라벨 마무리간→마지막간
+     ② 〈꼬들 무생채〉 양념 — 새우젓 ½T→식초 ½T(분홍 밑줄)·분홍 메모 "하인즈",
+       청장 메모 "참치액"→"or) 참치액", 생강즙 ½t→1t, 원본에 없는 "깨소금" 줄 삭제
+     ③ 〈깨소스 연근 무침〉 깨소스 — 통깨 간것→통깨간것, 마순 2t→미소 2t,
+       식초 1t에 분홍 밑줄, 물 "1t ~ ½t"→"1t — 꿀"
+     ④ 〈날치알 말이 김밥〉 재료 — 분홍 메모 "수분제거후 참기름 3~4방울 + 깨",
+       "3. 김밥용 김 — 중장재"→"— ⅔장씩"
+     ⑤ 〈꽃게 찜〉 재료 1 — 초록 메모 "전동 꽃게구이"→"선동냉동 꽃게 구매"(초록 밑줄)
+     ⑥ 〈김치 밀쌈 과 돼지고기 김치 볶음〉 — "송송 쓴 김치 — 일부 분량"→"송송 썬 김치 — 잎부분",
+       메모 "1/4쪽 (양념 걷어내고)"→"국물有 (양념걷어내고)", "오리고기(채끝·우둔)도 ok"→"or) 소고기 (채끝·우둔)",
+       원본에 없는 "굴소스 1t" 줄 삭제, "숙성채다"→"수분짠다", "— 오일 살짝 두르고" 줄 추가, 겨자초장 식초 메모 "레몬즙"→"하인즈"(분홍 밑줄),
+       만들기 "(⅓T)"→"(⅔T)"·"4~5장 내외"→"40장 내외"·"양쪽에"→"얇게", 밀쌈 팁 문장 정리
+     수정 전 본은 기록(history)에 남긴다. */
+  var PROOFREAD10_IDS = ["gyugatsu", "kkodeul-musaengchae", "kkaesose-yongeun-muchim", "nalchial-mari-gimbap", "kkotge-jjim", "kimchi-milssam-dwaeji"];
+  var proofing10 = false;
+  function applyProofread10() {
+    if (proofing10 || !S.db) return;
+    proofing10 = true; S.proofing10 = true;
+    var want = {};
+    C.SEEDS.forEach(function (s) { want[s.id] = s.doc; });
+    var chains = [];
+    var changed = 0;
+    PROOFREAD10_IDS.forEach(function (id) {
+      var node = S.recipes[id];
+      if (!node || !node.current || !node.current.doc || !want[id]) return;
+      var cur = C.normDoc(node.current.doc);
+      var next = C.normDoc(want[id]);
+      if (JSON.stringify(cur) === JSON.stringify(next)) return;   /* 이미 반영됨 */
+      changed++;
+      chains.push(pushHistory(id, cur, "원본 대조 교정").then(function () {
+        return fbSet(PATH + "/recipes/" + id + "/current", { doc: next, at: Date.now(), by: "헵번" });
+      }).then(function () {
+        return fbSet(PATH + "/recipes/" + id + "/updatedAt", Date.now());
+      }));
+    });
+    Promise.all(chains).then(function () {
+      return fbSet(PATH + "/schema", 10);
+    }).then(function () {
+      proofing10 = false; S.proofing10 = false;
+      if (changed) toast("규가츠소스·꼬들 무생채·깨소스·날치알 말이·꽃게 찜·김치 밀쌈을 바로잡았습니다");
+      renderCurrent();
+    }, function () { proofing10 = false; S.proofing10 = false; });
   }
 
   function startDemo(reason) {

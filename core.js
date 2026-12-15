@@ -10962,7 +10962,7 @@ var RC_CORE = (function () {
       "labelColor": "red",
       "lines": [
         {
-          "text": "사과 ½개. 양파 ½개",
+          "text": "사과 ¼개. 양파 ⅓개",
           "color": "ink",
           "underline": "none",
           "pu": null,
@@ -10972,7 +10972,7 @@ var RC_CORE = (function () {
           "group": false
         },
         {
-          "text": "메이플라스소스 1C",
+          "text": "데미글라스소스 1C",
           "color": "ink",
           "underline": "none",
           "pu": null,
@@ -10982,10 +10982,13 @@ var RC_CORE = (function () {
           "group": false
         },
         {
-          "text": "돈까스소스 3T — 황금",
+          "text": "돈까스소스 3T — 불독",
           "color": "ink",
           "underline": "none",
-          "pu": null,
+          "pu": {
+            "text": "— 불독",
+            "color": "pink"
+          },
           "pu2": null,
           "note": "",
           "noteColor": "pink",
@@ -11002,7 +11005,7 @@ var RC_CORE = (function () {
           "group": false
         },
         {
-          "text": "케첩 2T",
+          "text": "케쳡 2T",
           "color": "ink",
           "underline": "none",
           "pu": null,
@@ -11023,7 +11026,7 @@ var RC_CORE = (function () {
         }
       ],
       "group": {
-        "label": "마무리간",
+        "label": "마지막간",
         "color": "pink",
         "lineColor": "purple"
       }
@@ -11430,27 +11433,17 @@ var RC_CORE = (function () {
           "underline": "green",
           "pu": null,
           "pu2": null,
-          "note": "참치액",
+          "note": "or) 참치액",
           "noteColor": "green",
           "group": false
         },
         {
-          "text": "새우젓 ½T",
+          "text": "식초 ½T",
           "color": "ink",
-          "underline": "none",
+          "underline": "pink",
           "pu": null,
           "pu2": null,
-          "note": "",
-          "noteColor": "pink",
-          "group": false
-        },
-        {
-          "text": "깨소금",
-          "color": "pink",
-          "underline": "none",
-          "pu": null,
-          "pu2": null,
-          "note": "",
+          "note": "하인즈",
           "noteColor": "pink",
           "group": false
         },
@@ -11465,7 +11458,7 @@ var RC_CORE = (function () {
           "group": false
         },
         {
-          "text": "생강즙 ½t",
+          "text": "생강즙 1t",
           "color": "ink",
           "underline": "none",
           "pu": null,
@@ -12701,12 +12694,12 @@ var RC_CORE = (function () {
     "label": "재료",
     "items": [
       {
-        "text": "1. 송송 쓴 김치 1C — 일부 분량",
+        "text": "1. 송송 썬 김치 1C — 잎부분",
         "color": "ink",
         "underline": "green",
         "pu": null,
         "pu2": null,
-        "note": "1/4쪽 (양념 걷어내고)",
+        "note": "국물有 (양념걷어내고)",
         "noteColor": "pink",
         "group": false
       },
@@ -12743,10 +12736,10 @@ var RC_CORE = (function () {
       {
         "text": "2. 돼지고기 (안심) 200g",
         "color": "ink",
-        "underline": "none",
+        "underline": "green",
         "pu": null,
         "pu2": null,
-        "note": "오리고기(채끝·우둔)도 ok",
+        "note": "or) 소고기 (채끝·우둔)",
         "noteColor": "green",
         "group": false
       },
@@ -12791,16 +12784,6 @@ var RC_CORE = (function () {
         "group": true
       },
       {
-        "text": "굴소스 1t",
-        "color": "ink",
-        "underline": "none",
-        "pu": null,
-        "pu2": null,
-        "note": "",
-        "noteColor": "pink",
-        "group": true
-      },
-      {
         "text": "고추장 ½T",
         "color": "ink",
         "underline": "none",
@@ -12816,7 +12799,7 @@ var RC_CORE = (function () {
         "underline": "green",
         "pu": null,
         "pu2": null,
-        "note": "숙성채다",
+        "note": "수분짠다",
         "noteColor": "pink",
         "group": false
       },
@@ -12838,6 +12821,16 @@ var RC_CORE = (function () {
         "pu2": null,
         "note": "달래·파·부추도 ok",
         "noteColor": "green",
+        "group": false
+      },
+      {
+        "text": "— 오일 살짝 두르고",
+        "color": "ink",
+        "underline": "green",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
         "group": false
       },
       {
@@ -12884,10 +12877,10 @@ var RC_CORE = (function () {
         {
           "text": "식초 1T",
           "color": "ink",
-          "underline": "none",
+          "underline": "pink",
           "pu": null,
           "pu2": null,
-          "note": "레몬즙",
+          "note": "하인즈",
           "noteColor": "pink",
           "group": false
         },
@@ -12937,19 +12930,19 @@ var RC_CORE = (function () {
       {
         "no": "",
         "lead": "",
-        "text": "→ 팬에 한수저씩 (⅓T) 넣고",
+        "text": "→ 팬에 한수저씩 (⅔T) 넣고",
         "color": "ink",
         "underline": "none",
         "pu": null,
         "pu2": null,
         "note": "",
         "noteColor": "pink",
-        "bubble": "4~5장 내외"
+        "bubble": "40장 내외"
       },
       {
         "no": "",
         "lead": "",
-        "text": "양쪽에 밀쌈을 부친다",
+        "text": "얇게 밀쌈을 부친다",
         "color": "ink",
         "underline": "none",
         "pu": null,
@@ -12985,7 +12978,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "밀쌈 — 잔열에 펴은 달걀 후 오일을 두르고 김치반죽을 다시 넣고 양쪽 부친다",
+        "text": "밀쌈 — 잔열에 팬을 달군 후 오일을 두르고 김치반죽을 넣어 내고 얇게 부친다",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -13698,7 +13691,7 @@ var RC_CORE = (function () {
       "labelColor": "red",
       "lines": [
         {
-          "text": "통깨 간것 3T",
+          "text": "통깨간것 3T",
           "color": "ink",
           "underline": "none",
           "pu": null,
@@ -13728,7 +13721,7 @@ var RC_CORE = (function () {
           "group": false
         },
         {
-          "text": "마순 2t",
+          "text": "미소 2t",
           "color": "ink",
           "underline": "none",
           "pu": null,
@@ -13750,7 +13743,7 @@ var RC_CORE = (function () {
         {
           "text": "식초 1t",
           "color": "ink",
-          "underline": "none",
+          "underline": "pink",
           "pu": null,
           "pu2": null,
           "note": "하인즈",
@@ -13758,7 +13751,7 @@ var RC_CORE = (function () {
           "group": false
         },
         {
-          "text": "물 1t ~ ½t",
+          "text": "물 1t — 꿀",
           "color": "ink",
           "underline": "none",
           "pu": null,
@@ -14277,10 +14270,10 @@ var RC_CORE = (function () {
       {
         "text": "1. 꽃게 4마리",
         "color": "ink",
-        "underline": "none",
+        "underline": "green",
         "pu": null,
         "pu2": null,
-        "note": "전동 꽃게구이",
+        "note": "선동냉동 꽃게 구매",
         "noteColor": "green",
         "group": false
       },
@@ -15953,7 +15946,7 @@ var RC_CORE = (function () {
         "group": false
       },
       {
-        "text": "— 수육제거후 청양고추 3~4개 송송 + 깨",
+        "text": "— 수분제거후 참기름 3~4방울 + 깨",
         "color": "pink",
         "underline": "none",
         "pu": null,
@@ -15973,7 +15966,7 @@ var RC_CORE = (function () {
         "group": false
       },
       {
-        "text": "3. 김밥용 김 — 중장재",
+        "text": "3. 김밥용 김 — ⅔장씩",
         "color": "ink",
         "underline": "none",
         "pu": null,
