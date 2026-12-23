@@ -20465,7 +20465,7 @@ var RC_CORE = (function () {
         "underline": "none",
         "pu": null,
         "pu2": null,
-        "note": "멥쌀 1½C + 찹쌀 ½C",
+        "note": "a) 쌀 1½C + 찹쌀 ½C",
         "noteColor": "green",
         "group": false
       },
@@ -20521,11 +20521,11 @@ var RC_CORE = (function () {
       },
       {
         "text": "b) 다마리간장 1T",
-        "color": "ink",
+        "color": "red",
         "underline": "none",
         "pu": null,
         "pu2": null,
-        "note": "",
+        "note": "(조림장)",
         "noteColor": "pink",
         "group": true
       },
@@ -20555,7 +20555,7 @@ var RC_CORE = (function () {
         "underline": "none",
         "pu": null,
         "pu2": null,
-        "note": "소금 ½t",
+        "note": "소금 1t",
         "noteColor": "pink",
         "group": false
       },
@@ -20595,16 +20595,11 @@ var RC_CORE = (function () {
         "underline": "none",
         "pu": null,
         "pu2": null,
-        "note": "끓는물에 은행 넣고 채를 이용해 살살 문질러 주면 껍질이 잘 벗겨진다",
+        "note": "끓는물에 은행 넣고 체를 이용해 살살 문질러 주면 껍질이 잘 벗겨진다",
         "noteColor": "pink",
         "group": false
       }
     ],
-    "group": {
-      "label": "",
-      "color": "pink",
-      "lineColor": "purple"
-    },
     "box": {
       "show": true,
       "label": "* 양념장",
@@ -20783,144 +20778,170 @@ var RC_CORE = (function () {
     "items": [
       {
         "no": "1",
+        "text": "닭다리살 : 껍질과 지방을 제거하고",
         "lead": "",
-        "text": "쌀 : 씻어 30분 불려",
         "color": "ink",
         "underline": "none",
-        "pu": null,
-        "pu2": null,
         "note": "",
         "noteColor": "pink",
         "bubble": ""
       },
       {
         "no": "",
+        "text": "→ 사방 1.5cm 크기로 썰어 a)에 밑간 해 둔다",
         "lead": "",
-        "text": "→ 쌀과 닭고기를 섞어 냄비에 넣고 ½이 잠길 정도만 물을 붓고",
-        "color": "ink",
+        "color": "red",
         "underline": "none",
-        "pu": null,
-        "pu2": null,
         "note": "",
         "noteColor": "pink",
         "bubble": ""
       },
       {
         "no": "",
+        "text": "표고버섯 : 같은 크기로 썬다",
         "lead": "",
-        "text": "→ b)와 다진 마늘을 넣고 센불에서 끓어오르면 약불로 줄여 15~20분 끓인다",
         "color": "ink",
         "underline": "none",
-        "pu": null,
-        "pu2": null,
         "note": "",
         "noteColor": "pink",
         "bubble": ""
       },
       {
         "no": "",
+        "text": "청오이 : 얇게 썰어 — 슬라이서 이용",
         "lead": "",
-        "text": "→ 불을 끄고 뜸을 20분 정도 들인다",
         "color": "ink",
         "underline": "none",
-        "pu": null,
-        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "→ 소금에 10분 정도 절였다가 물기를 꼭 짠다 (헹구지 X)",
+        "lead": "",
+        "color": "ink",
+        "underline": "none",
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "수삼 : 뇌두는 제거하고 깨끗이 씻어 길이로 반 갈라 어슷썬다",
+        "lead": "",
+        "color": "ink",
+        "underline": "none",
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "대추 : 돌려깎아 4등분 한다",
+        "lead": "",
+        "color": "ink",
+        "underline": "none",
         "note": "",
         "noteColor": "pink",
         "bubble": ""
       },
       {
         "no": "2",
+        "text": "팬에 오일을 살짝 두르고",
         "lead": "",
-        "text": "은행 : 끓는 물에 살짝 데쳐 껍질을 벗기고",
         "color": "ink",
         "underline": "none",
-        "pu": null,
-        "pu2": null,
         "note": "",
         "noteColor": "pink",
         "bubble": ""
       },
       {
         "no": "",
+        "text": "→ 오이를 넣고 살짝 볶아 건져 내고",
         "lead": "",
-        "text": "→ 2~3개씩 꼬치에 꽂는다",
         "color": "ink",
         "underline": "none",
-        "pu": null,
-        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "수삼·대추를 넣고 볶다가 잣과 은행을 넣고 볶아 주고",
+        "lead": "",
+        "color": "ink",
+        "underline": "none",
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "text": "→ 소금 약간을 넣고 간한다",
+        "lead": "",
+        "color": "ink",
+        "underline": "none",
         "note": "",
         "noteColor": "pink",
         "bubble": ""
       },
       {
         "no": "3",
+        "text": "재워 둔 닭고기를 팬에 넣고",
         "lead": "",
-        "text": "냄비에 a)와 대추를 넣고 10분 정도 끓인다",
         "color": "ink",
         "underline": "none",
-        "pu": null,
-        "pu2": null,
         "note": "",
         "noteColor": "pink",
         "bubble": ""
       },
       {
         "no": "",
+        "text": "→ 70% 정도 익히다가 조림장(b) 넣고 조리다가 표고를 넣고 마저 조린다",
         "lead": "",
-        "text": "→ 닭고기와 표고버섯을 넣고 조린다",
         "color": "ink",
         "underline": "none",
-        "pu": null,
-        "pu2": null,
-        "note": "",
-        "noteColor": "pink",
-        "bubble": ""
-      },
-      {
-        "no": "",
-        "lead": "",
-        "text": "→ 국물이 반 정도 졸면 은행과 잣을 넣고 한소끔 더 조린다",
-        "color": "ink",
-        "underline": "none",
-        "pu": null,
-        "pu2": null,
         "note": "",
         "noteColor": "pink",
         "bubble": ""
       },
       {
         "no": "4",
+        "text": "고슬하게 지은 밥에",
         "lead": "",
-        "text": "고슬하게 지은 밥에 → 닭고기와 표고 조린 것 반을 섞어 접시에 담고",
         "color": "ink",
         "underline": "none",
-        "pu": null,
-        "pu2": null,
         "note": "",
         "noteColor": "pink",
         "bubble": ""
       },
       {
         "no": "",
+        "text": "→ 닭고기와 표고 조린 것 반을 섞어 접시에 담고",
         "lead": "",
-        "text": "→ 대어지를 위에 뿌리고",
         "color": "ink",
         "underline": "none",
-        "pu": null,
-        "pu2": null,
         "note": "",
         "noteColor": "pink",
         "bubble": ""
       },
       {
         "no": "",
+        "text": "→ 나머지를 위에 뿌리고",
         "lead": "",
+        "color": "ink",
+        "underline": "none",
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
         "text": "3을 올려 담고 양념장을 곁들인다",
+        "lead": "",
         "color": "ink",
         "underline": "none",
-        "pu": null,
-        "pu2": null,
         "note": "",
         "noteColor": "pink",
         "bubble": ""
@@ -20928,19 +20949,16 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "양념장 2 (달래 넣어 무쳐도 좋다)",
-        "color": "ink",
-        "pu": null,
-        "pu2": null
+        "text": "소제목: 계반",
+        "color": "green"
       },
       {
-        "text": "대어지(?) — 대추를 곱게 썰어 위에 뿌린 것(추정)",
-        "color": "ink",
-        "pu": null,
-        "pu2": null
+        "text": "2-2 원문에 \"3을 올려 담고\"로 표기돼 있어요 (2번 볶은 재료 오이·수삼·대추·잣·은행을 올린다는 뜻으로 보임)",
+        "color": "pink"
       }
     ]
   },
+  "originalScan": "originals/dakgogi-yeongyangbap.jpg",
   "samples": [
     {
       "src": "photos/dakgogi-yeongyangbap.jpg",
@@ -20952,8 +20970,7 @@ var RC_CORE = (function () {
       "credit": "헵번 손글씨 원본 2쪽 (a-2)",
       "source": ""
     }
-  ],
-  "originalScan": "originals/dakgogi-yeongyangbap.jpg"
+  ]
 };
   var DOC_DAKGOGI_CHIJEU_SPRINGROLL = {
   "v": 1,
