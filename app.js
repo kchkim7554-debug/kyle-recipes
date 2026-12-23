@@ -226,6 +226,8 @@
       if (!VIEW_ONLY && !S.proofing10 && (+v.schema || 1) < 10) applyProofread10();
       /* schema 10 → 11 : 원본 스캔을 크롭·확대해 다시 읽은 네 곳 교정 (2026-12-16) */
       if (!VIEW_ONLY && !S.proofing11 && (+v.schema || 1) < 11) applyProofread11();
+      /* schema 11 → 12 : 2026-12-23 MYBOX 63장(32건)을 시드에서 채운다 (2026-12-23) */
+      if (!VIEW_ONLY && !S.batch12 && (+v.schema || 1) < 12) applyBatch12();
       renderCurrent();
     }, function () { startDemo("읽기 실패"); });
     setTimeout(function () { if (!S.loaded) startDemo("응답 없음"); }, 9000);
@@ -601,6 +603,57 @@
       if (changed) toast("나물 양념·꼬들 무생채·김치 밀쌈·날치알 말이를 바로잡았습니다");
       renderCurrent();
     }, function () { proofing11 = false; S.proofing11 = false; });
+  }
+
+  /* schema 11 → 12 : 2026-12-23 카일 님이 MYBOX에 올린 63장(레시피 32건)을 채운다
+     아직 없는 레시피만 시드에서 새로 넣는다 — 이미 있는 노드·조회수·즐겨찾기·trash 는 건드리지 않는다. */
+  var BATCH12_IDS = [
+    "nogak-muchim", "nokdu-jeon", "danmuji-muchim",
+    "danhobak-goguma-salad", "danhobak-sagwa-soup", "danhobak-sikhye",
+    "dalgyal-mari", "dalgyal-bacon-gamja", "dalgyal-haem-bokkeumbap",
+    "dakgangjeong", "dakgogi-yeongyangbap", "dakgogi-chijeu-springroll",
+    "dakkkochi", "daknalgae-twigim", "dakbong-jorim",
+    "dakbulgogi-yachae-muchim", "dakhanmari-guksu-jeongol", "daejeo-tomato-marinate",
+    "daechu-jat-dakgangjeong", "deodeok-gochujang-gui", "deodeok-gochujang-yangnyeom-muchim",
+    "deodeok-heugimja-dressing-salad", "deodeok-muchim", "temaki-sushi",
+    "demiglace-moksal-steak", "doraji-ojingeochae-muchim", "doenjang-kalguksu",
+    "arancini", "jangajji-muchim", "chardol-goguma-misoguk",
+    "gomchwi-ssambap", "mini-omurice"
+  ];
+  var batch12 = false;
+  function applyBatch12() {
+    if (batch12 || !S.db) return;
+    batch12 = true; S.batch12 = true;
+    var want = {};
+    C.SEEDS.forEach(function (s) { want[s.id] = s.doc; });
+    var ts = Date.now();
+    var chain = Promise.resolve(true);
+    var added = 0;
+    BATCH12_IDS.forEach(function (id) {
+      var node = S.recipes[id];
+      if (node && node.current && node.current.doc) return;      /* 이미 반영됨 */
+      if (S.trash && S.trash[id]) return;                        /* 지운 것은 되살리지 않는다 */
+      if (!want[id]) return;
+      added++;
+      var doc = C.normDoc(want[id]);
+      var base = PATH + "/recipes/" + id;
+      chain = chain.then(function () {
+        return fbSet(base + "/original", { doc: doc, at: ts, note: "최초 등록 원본 — 고칠 수 없음" });
+      }).then(function () {
+        return fbSet(base + "/current", { doc: doc, at: ts, by: "헵번" });
+      }).then(function () {
+        return fbSet(base + "/createdAt", ts);
+      }).then(function () {
+        return fbSet(base + "/updatedAt", ts);
+      });
+    });
+    chain.then(function () {
+      return fbSet(PATH + "/schema", 12);
+    }).then(function () {
+      batch12 = false; S.batch12 = false;
+      if (added) toast("새 레시피 " + added + "건을 등록했습니다");
+      renderCurrent();
+    }, function () { batch12 = false; S.batch12 = false; });
   }
 
   function startDemo(reason) {

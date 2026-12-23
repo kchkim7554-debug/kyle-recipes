@@ -17611,6 +17611,8784 @@ var RC_CORE = (function () {
   "originalScan": "originals/gungjung-bibim-somyeon.jpg"
 };
 
+  var DOC_NOGAK_MUCHIM = {
+  "v": 1,
+  "title": "노각 무침",
+  "nation": "한식",
+  "kind": "밑반찬",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 노각 (손질양) 700~800g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "1.2kg 노각 1개",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 소금 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "설탕 1.5T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "식초 2T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "하인즈",
+        "noteColor": "pink",
+        "group": true
+      }
+    ],
+    "group": {
+      "label": "절임재료",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": true,
+      "label": "* 양념",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "고춧가루 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "고추장 1.5T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "해찬들",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "설탕 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "초장 2t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "다진파 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "참기름 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "통깨",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "< 초장 >",
+          "color": "red",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "1. 황설탕 3T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "유자청 3T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "양위이 유자원",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "매실청 ½C",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "물엿 150g",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "유기농설탕 160g",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "사과식초 1C",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        }
+      ],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "노각 : 껍질 벗겨",
+        "color": "ink",
+        "underline": "none",
+        "pu": {
+          "text": "껍질 벗겨",
+          "color": "pink"
+        },
+        "pu2": null,
+        "note": "필러로",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "속을 긁어내고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "모양대로 얇게 썰어",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ a)에 30분 절인후",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "그대로 수분을 꼭 짠다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "양념에 버무린다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "초장 : 냄비에 모두 넣고 끓기 시작하면",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 중불에 10분 끓인후",
+        "color": "ink",
+        "underline": "red",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "식혀 냉장보관",
+        "color": "ink",
+        "underline": "green",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "샐러드·냉채·초장 등 단맛·신맛이 나는 모든 요리에 활용",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": []
+  },
+  "samples": [
+    {
+      "src": "photos/nogak-muchim.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/nogak-muchim.jpg"
+};
+  var DOC_NOKDU_JEON = {
+  "v": 1,
+  "title": "녹두전",
+  "head": {
+    "text": "— 15개 정도!",
+    "color": "pink"
+  },
+  "nation": "한식",
+  "kind": "전·부침",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 녹두 130g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "불린양 250g",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "— 녹두 불린물 150cc",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "2. 김치 100g ~ 150g 까지",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "속을 제거",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 청장 1t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "설탕 1t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "참기름 1t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "— 대파 100g — 길이로 십자로 갈라 송송썰기",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "3. 돼지고기 100g or 굴",
+        "color": "ink",
+        "underline": "green",
+        "pu": null,
+        "pu2": null,
+        "note": "작게 썬다",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "b) 청장 1t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "다진마늘 1t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "청주 1t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "후추",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      }
+    ],
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": true,
+      "label": "* 양파간장",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "양파 500g (2개 반정도) — 채썰기",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "청양고추 6개 — 송송 썰기",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "홍고추 2개",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "간장 ½C",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "다마리간장 2T — 비율 유성",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "식초 ½C",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "설탕 2T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        }
+      ],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "녹두 : 여러 번 씻어",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "물을 충분히 붓고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "5~6시간 불린 후",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "여름: 냉장불림",
+        "noteColor": "green",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 불린 물을 옮겨가며 껍질을 거른다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 불린 물을 넣고 믹서에 간다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "반죽에 양념한 김치",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "송송 썬 대파를 섞고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 팬에 오일을 넉넉히 두르고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "포도씨오일 : 들기름 = 3 : 1",
+        "noteColor": "green",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 반죽을 올리고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "위에 돼지고기나",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": "위에 풋고추"
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "굴을 올려 지진다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": "위에 쑥갓잎"
+      }
+    ],
+    "tips": [
+      {
+        "text": "양파 간장: 느끼한 음식 먹을 때 곁들임으로 OK! — 10일 정도 보관",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "photos/nokdu-jeon.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/nokdu-jeon.jpg"
+};
+  var DOC_DANMUJI_MUCHIM = {
+  "v": 1,
+  "title": "단무지 무침",
+  "nation": "한식",
+  "kind": "밑반찬",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 단무지 200g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "하선정 4無 치자 단무지 / 싱그람 꼬들 단무지",
+        "noteColor": "green",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": true,
+      "label": "* 양념",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "고춧가루 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "설탕 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": true
+        },
+        {
+          "text": "물엿 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": true
+        },
+        {
+          "text": "식초 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "하인즈",
+          "noteColor": "pink",
+          "group": true
+        },
+        {
+          "text": "다진마늘 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "다진파 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "참기름 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "통깨 ½T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        }
+      ],
+      "group": {
+        "label": "입맛에 따라 가감",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "단무지 : 채 썰거나 편 썰어 꼭 짠다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "양념에 조물조물 무친다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "김밥 — 단무지무침 + 스팸 + 달걀 (상추·깻잎 넣고 — 속은 나물채와) — 미니 김밥으로 OK!",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "photos/danmuji-muchim.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/danmuji-muchim.jpg"
+};
+  var DOC_DANHOBAK_GOGUMA_SALAD = {
+  "v": 1,
+  "title": "단호박 고구마 샐러드",
+  "nation": "한식",
+  "kind": "밑반찬",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 단호박 500g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "밤고구마 400g → 총 900g (손질양)",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 버터 2T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "우유 ½C",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 생크림",
+        "noteColor": "green",
+        "group": true
+      },
+      {
+        "text": "마요네즈 3T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "플레인요거트 3T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "소와나무",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "꿀 2T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "소금 ½t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      }
+    ],
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": false,
+      "label": "* 양념",
+      "labelColor": "red",
+      "lines": [],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "단호박 : 필러를 이용해 껍질제거 — 익힌후",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "고구마 : 단호박과 같이 깍둑 썰어 랩 씌워",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "랩 꼼꼼히 싸서 물기를 살짝 없애두기(추정)",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 각각 렌지에 7~8분 돌린다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "김 오븐 찜기에 쪄도 OK!",
+        "noteColor": "green",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "* 단호박·고구마 같이 돌릴 때 13~14분 돌린다",
+        "color": "ink",
+        "underline": "green",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 뜨거울 때 으깬다",
+        "color": "pink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "합해서 버터 — 소금까지 섞어",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "뜨거울 때 넣기",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "냉장고에 차게 보관한다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "샌드위치에도 OK!",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "아이스크림 스쿱 사용해서 셋팅 — 플레인 요거트 + 유자청 위에 살짝 뿌려도 좋다",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "photos/danhobak-goguma-salad.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/danhobak-goguma-salad.jpg"
+};
+  var DOC_DANHOBAK_SAGWA_SOUP = {
+  "v": 1,
+  "title": "단호박 사과 스프",
+  "nation": "양식",
+  "kind": "국·찌개",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 버터 1개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "양파 ½개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "단호박 400g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "사과 1개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "홍옥이 제일 잘 어울린다",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "— 부사 + 레몬즙 약간",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "2. 육수 2C",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 물 2C",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "종쿡스푼 ½t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 치킨스톡 1개",
+        "noteColor": "green",
+        "group": true
+      },
+      {
+        "text": "3. 생크림 1C",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 우유 1C",
+        "noteColor": "green",
+        "group": false
+      },
+      {
+        "text": "소금 ½t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "후추",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "얇게 slice",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": false,
+      "label": "* 양념",
+      "labelColor": "red",
+      "lines": [],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "냄비에 버터를 두르고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "중불에 약간 달군 후",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 양파를 넣어 투명해지도록 볶다가",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "색이 나면 X",
+        "noteColor": "green",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 단호박을 넣고 조금 더 볶는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "육수를 넣고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "10분간 끓이다가 반투명 상태",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 사과를 넣고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "10분간 더 끓이고 반투명 상태",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "한 김 식힌다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "3",
+        "lead": "",
+        "text": "믹서기에 곱게 갈아 냄비에 넣고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 생크림·소금·후추를 넣고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "살짝 텁텁하는 정도",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "살짝 더 끓인다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "4",
+        "lead": "",
+        "text": "그릇에 담고 생크림·파슬리참을 뿌린다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "생크림·파슬리 참",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "단호박 선택 요령 — 겉면이 노란게 많을수록 잘 익은 것. 렌지에 랩 씌워 5분 정도 돌려서 자른다",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "photos/danhobak-sagwa-soup.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/danhobak-sagwa-soup.jpg"
+};
+  var DOC_DANHOBAK_SIKHYE = {
+  "v": 1,
+  "title": "단호박 식혜",
+  "head": {
+    "text": "— 붓대추·잣 장식!",
+    "color": "pink"
+  },
+  "nation": "한식",
+  "kind": "간식·기타",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 엿기름 250g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "나비골(하나로)",
+        "noteColor": "green",
+        "group": false
+      },
+      {
+        "text": "물 1.5L",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "2. 밥 1공기",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "단호박 ½개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "작은것 1개",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 물 1.8L",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "생강반톨",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "통후추 ½T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "3. 설탕 150cc",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "입맛에 따라 가감",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "유자청 2T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "양위이(유자원)",
+        "noteColor": "green",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": false,
+      "label": "* 양념",
+      "labelColor": "red",
+      "lines": [],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "엿기름에 물을 넣고 주물러 한후 고운체에 거르고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 30분 정도 그대로 두어 전분을 가라 앉힌다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "— 10~20분 후에 거르거나 바로 걸러도 된다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "전기밥통에 밥을 넣고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 1번의 가라앉힌 엿기름 물 윗의 맑은물만 약전히(?) 부어",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "4시간 정도 보온한다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "— 밥알이 동동 떠오르면 성공",
+        "color": "ink",
+        "underline": "green",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "3",
+        "lead": "",
+        "text": "그 사이 단호박은 껍질 벗겨 쪄 두고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 씨를 냄비에 넣고 끓기 시작하면 중·약불에 30분간 끓인다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "위에 망 덮어 단호박 쪄도 OK!",
+        "color": "pink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "4",
+        "lead": "",
+        "text": "3의 끓인물 2C와 쪈 단호박을 → 믹서기에 곱게 갈아 놓는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "5",
+        "lead": "",
+        "text": "4시간 후 밥알이 떠 오르면",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 생강 끓인 물과 갈아 둔 단호박을 넣고 15분 정도 끓인후",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 설탕과 유자청을 넣고 식힌 후 냉장보관 한다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "설탕",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "분활해서 냉동보관 가능!",
+        "color": "pink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "장식용: 붓대추, 잣",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "단호박 고를 때 — 겉면이 노란 부분이 많을수록 잘 익은 것. 랩 씌워 렌지에 5분 정도 돌려서 자른다",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "photos/danhobak-sikhye.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/danhobak-sikhye.jpg"
+};
+  var DOC_DALGYAL_MARI = {
+  "v": 1,
+  "title": "달걀 말이",
+  "nation": "한식",
+  "kind": "밑반찬",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 달걀 6개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "유정란 or 유기농 달걀",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 스팸 다짐 3T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "쪽파 다짐 3T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "통깨 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "우유 2T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "미림 1t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "국간장 ½t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "— 참나물잎 1장씩 깔고 셋팅한다!",
+        "color": "ink",
+        "underline": "green",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "다짐",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": false,
+      "label": "* 양념",
+      "labelColor": "red",
+      "lines": [],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "달걀을 풀어",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a)를 모두 섞는다",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "팬을 달궈 오일을 얇게 두르고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 중·약불에",
+        "color": "red",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "달걀물을 적당히 붓고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 익으면 돌돌 말고 남은 달걀물을 나누어 가며 익혀 말아준다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "3",
+        "lead": "",
+        "text": "먹기 좋게 썬다 — 사선으로 cut — 엇갈리게 장식",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": []
+  },
+  "samples": [
+    {
+      "src": "photos/dalgyal-mari.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/dalgyal-mari.jpg"
+};
+  var DOC_DALGYAL_BACON_GAMJA = {
+  "v": 1,
+  "title": "달걀과 베이컨을 곁들인 감자 튀김과 토마토 칠리 소스",
+  "head": {
+    "text": "— 미국 스타일 브런치!",
+    "color": "pink"
+  },
+  "nation": "양식",
+  "kind": "메인요리",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 냉동감자 200g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 파마산 치즈",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "소금",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "달걀 2개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "베이컨 4~5줄",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "소시지",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "존슨빌 or 에센벨(?)",
+        "noteColor": "green",
+        "group": false
+      },
+      {
+        "text": "2. 샐러드 야채",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "b) 올리브 오일",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "레몬즙",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "발사믹 크림",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "— 예: 레몬오일 + 발사믹크림",
+        "color": "ink",
+        "underline": "green",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": true,
+      "label": "* 토마토 칠리소스",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "A) 올리브 오일 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "다진 양파 2T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "다진 마늘 2t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "파프리카 파우더 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "방울토마토 15개 (½등분)",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "B) 아가베 시럽 1½T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "소금 ½t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "설탕 2t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "식초 1T — 하인즈",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "후추",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "레몬즙 2T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "파슬리참 약간",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        }
+      ],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "감자 : 170도 기름에 노릇하게 튀긴다 → a)를 살짝 뿌린다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "달걀 : Sunny Side Up으로 한면만 익히는 것",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "익히거나 수란을 만든다",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "수란틀에 오일을 바르고 달걀을 넣어 렌지에 30~45초 돌린다 (1개씩)",
+        "color": "pink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "베이컨 : 노릇하게 구워 기름을 뺀다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "소시지 : 잔 칼집 내서 물에 데치거나 굽는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "샐러드 야채 : b)에 살짝 버무린다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "팬에 오일을 두르고 → 다진양파·마늘·파프리카파우더·토마토를 볶는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "끓이듯이 볶는다",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 믹서에 B)와 함께 갈아준다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "3",
+        "lead": "",
+        "text": "접시에 준비한 재료를 보기 좋게 돌려 담고 → 소스를 곁들인다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": []
+  },
+  "samples": [
+    {
+      "src": "photos/dalgyal-bacon-gamja.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/dalgyal-bacon-gamja.jpg"
+};
+  var DOC_DALGYAL_HAEM_BOKKEUMBAP = {
+  "v": 1,
+  "title": "달걀 햄 볶음밥",
+  "nation": "한식",
+  "kind": "밥·죽",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 밥 600g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "2. 달걀 4개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 마요네즈 3T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "소금 ½t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "참기름 약간",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "3. 대파 1대",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "햄 100g — 깍둑썰기",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "스팸 사용",
+        "noteColor": "green",
+        "group": false
+      },
+      {
+        "text": "간장 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "후추",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "— 오일 or 버터 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "포도씨",
+        "noteColor": "pink",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": false,
+      "label": "* 양념",
+      "labelColor": "red",
+      "lines": [],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "팬에 오일 두르고 다진파 — 잘게 썬 햄을 볶다가",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "나른하게 숨이 죽으면",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 간장·후추를 넣는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "달걀을 풀고 반쯤 익으면",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "따로 볶은것 보다 더 고소하다",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 밥을 넣고 섞는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 오일이나 버터를 넣고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "코팅효과",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "윤기를 낸다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "밥 — 고슬고슬하게 짓기 적당히 식은 밥",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "photos/dalgyal-haem-bokkeumbap.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/dalgyal-haem-bokkeumbap.jpg"
+};
+  var DOC_DAKGANGJEONG = {
+  "v": 1,
+  "title": "닭강정",
+  "nation": "한식",
+  "kind": "메인요리",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 닭다릿살 500g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 과일즙 2T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 과일즙 + 양파즙 / 향신즙(?)",
+        "noteColor": "green",
+        "group": true
+      },
+      {
+        "text": "청주 2T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "소금 ½t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "후추",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "생강가루",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "— 녹말가루 6T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "2. 포도씨유 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "마늘 10~15개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "마른고추 2~3개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 청양고추",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "캐슈넛(땅콩) 한줌",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": true,
+      "label": "* 소스",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "간장 2T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "굴소스 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "물엿 2T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "식초 ½T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "하인즈",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "물 3T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "참기름 ½T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        }
+      ],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "닭고기 : 한입으로 썰어 (껍질·지방제거) → a)에 20~30분 재웠다가",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "에 전분",
+        "color": "green",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "체에 받쳐 수분을 빼고 녹말에 묻혀 바삭하게 두번 튀긴다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "위생팩에 넣고 5분 정도 방치후",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "1차: 170도 3~4분 완전히 익힌다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "2차: 170도 2분",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "팬 — 포도씨유 — 마늘 — 고추 → 소스 넣고 끓으면",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "졸임",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "튀긴 닭과 캐슈넛을 넣고 섞는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": []
+  },
+  "samples": [
+    {
+      "src": "photos/dakgangjeong.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/dakgangjeong.jpg"
+};
+  var DOC_DAKGOGI_YEONGYANGBAP = {
+  "v": 1,
+  "title": "닭고기 영양밥",
+  "nation": "한식",
+  "kind": "밥·죽",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 쌀 2C",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "멥쌀 1½C + 찹쌀 ½C",
+        "noteColor": "green",
+        "group": false
+      },
+      {
+        "text": "닭다리살 5쪽",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 닭가슴살",
+        "noteColor": "green",
+        "group": false
+      },
+      {
+        "text": "a) 향신즙 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 양파즙·생강즙 ½T",
+        "noteColor": "green",
+        "group": true
+      },
+      {
+        "text": "청주 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "소금 ½t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "후추",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "b) 다마리간장 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "간장 ½T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "불린표고 4장",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 생표고",
+        "noteColor": "green",
+        "group": false
+      },
+      {
+        "text": "2. 청오이 1개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "소금 ½t",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "수삼 1뿌리",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "5년근 이하 (작고 긴것 · 잔뿌리 X)",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "대추 3개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "잣 2T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "은행 20알",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "끓는물에 은행 넣고 채를 이용해 살살 문질러 주면 껍질이 잘 벗겨진다",
+        "noteColor": "pink",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": true,
+      "label": "* 양념장",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "간장 2T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "다마리간장 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "육수 2T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "a) 물",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "다진마늘 ½T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "고춧가루 ½T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "참기름 ½T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "통깨 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "— 양념장 2 —",
+          "color": "red",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "간장 2T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "설탕 ½T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "물 2T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "청장 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "다진마늘 ½T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "a) 달래 ½T",
+          "noteColor": "green",
+          "group": false
+        },
+        {
+          "text": "고춧가루 ½T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "참기름 ½T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "통깨 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        }
+      ],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "쌀 : 씻어 30분 불려",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 쌀과 닭고기를 섞어 냄비에 넣고 ½이 잠길 정도만 물을 붓고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ b)와 다진 마늘을 넣고 센불에서 끓어오르면 약불로 줄여 15~20분 끓인다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 불을 끄고 뜸을 20분 정도 들인다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "은행 : 끓는 물에 살짝 데쳐 껍질을 벗기고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 2~3개씩 꼬치에 꽂는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "3",
+        "lead": "",
+        "text": "냄비에 a)와 대추를 넣고 10분 정도 끓인다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 닭고기와 표고버섯을 넣고 조린다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 국물이 반 정도 졸면 은행과 잣을 넣고 한소끔 더 조린다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "4",
+        "lead": "",
+        "text": "고슬하게 지은 밥에 → 닭고기와 표고 조린 것 반을 섞어 접시에 담고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 대어지를 위에 뿌리고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "3을 올려 담고 양념장을 곁들인다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "양념장 2 (달래 넣어 무쳐도 좋다)",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "대어지(?) — 대추를 곱게 썰어 위에 뿌린 것(추정)",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "photos/dakgogi-yeongyangbap.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    },
+    {
+      "src": "originals/dakgogi-yeongyangbap-2.jpg",
+      "credit": "헵번 손글씨 원본 2쪽 (a-2)",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/dakgogi-yeongyangbap.jpg"
+};
+  var DOC_DAKGOGI_CHIJEU_SPRINGROLL = {
+  "v": 1,
+  "title": "닭고기 치즈 스프링롤과 요거트 소스",
+  "head": {
+    "text": "— 파티요리!",
+    "color": "pink"
+  },
+  "nation": "양식",
+  "kind": "메인요리",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 닭가슴살 2쪽",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 청주",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "대파잎",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "통후추",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "소금",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "— 카레가루 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "2. 치즈 — 모짜렐라·고다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "깻잎 (작은것) 10장 내외",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "춘권피 (작은것) 20장 내외",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "향신채",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": true,
+      "label": "* 요거트 소스",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "플레인 요거트 1통",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "소와나무",
+          "noteColor": "green",
+          "group": false
+        },
+        {
+          "text": "청양고추 1개",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "꿀 ½T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "레몬 ½t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "소금 ½t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "후추",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        }
+      ],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "닭가슴살 : 물에 a) 넣고 끓으면 → 닭가슴살 넣고 9~10분 삶는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "중불로 줄이고",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "— 불 끄고 10분간 방치",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "치즈 : 0.5~0.6cm 두께 4cm 길이로 썬다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "맛을 봐서 짜면 얇게 / 안짜면 굵게 cut!",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "깻잎 : 씻어서 물기제거 후 2등분",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "3",
+        "lead": "",
+        "text": "삶은 닭고기는 넓게 반 갈라 새끼손가락 굵기로 썰어 → 카레가루에 버무린다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "4",
+        "lead": "",
+        "text": "춘권피 위에 깻잎 깔고 → 닭고기·치즈 올려 돌돌 말아 튀김 기름에 노릇하게 튀긴다 160도",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "5",
+        "lead": "",
+        "text": "접시에 담고 소스와 과일을 곁들여 낸다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "곁들임 — 생파인애플·산딸기·키위 등",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "튀김 기름에 나무젓가락 넣어 기포가 서서히 올라오면 140도 / 기포가 바로 올라오면 160도",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "photos/dakgogi-chijeu-springroll.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/dakgogi-chijeu-springroll.jpg"
+};
+  var DOC_DAKKKOCHI = {
+  "v": 1,
+  "title": "닭꼬치",
+  "nation": "한식",
+  "kind": "메인요리",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 닭다리살 정육 500g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 청주 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "소금 ½t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "후추",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "2. 양송이 12개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "꽈리고추 12개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": true,
+      "label": "* 소스",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "매운고추 2개",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "a) 청양고추",
+          "noteColor": "green",
+          "group": false
+        },
+        {
+          "text": "다마리간장 3T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "핫칠리소스 2T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "굴소스 ½T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "유자원 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "a) 꿀·물엿",
+          "noteColor": "green",
+          "group": false
+        },
+        {
+          "text": "다진마늘 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "참기름 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        }
+      ],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "닭다리살 : 껍질을 제거하고 → 한입으로 썰어",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "6등분",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ a)에 10~20분 재운다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "양송이 : 껍질 벗겨 2등분",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "꽈리고추 : 칼집 넣는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "큰것은 ½cut",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "3",
+        "lead": "",
+        "text": "팬에 오일을 두르고 → 닭고기를 익힌 후 건진다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "4",
+        "lead": "",
+        "text": "팬에 오일을 두르고 → 양송이를 먼저 볶다가 꽈리고추를 넣고 → 살짝 더 볶아 건진다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "5",
+        "lead": "",
+        "text": "소스를 팬에 넣고 바글바글 끓여 졸인다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "꼬치로 안할 경우 — 소스가 끓으면 양송이·닭고기 넣어 수분없이 바짝 졸인 후 꽈리고추 넣고 살짝 볶는다",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "6",
+        "lead": "",
+        "text": "꼬치에 닭고기 — 양송이 — 고추 — 닭고기 — 양송이 — 고추 — 닭고기 순으로 꽂아 소스를 발라 직화로 한번 더 굽는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "한 꺼으로 요리(?) — 스탬프 문구",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "photos/dakkkochi.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/dakkkochi.jpg"
+};
+  var DOC_DAKNALGAE_TWIGIM = {
+  "v": 1,
+  "title": "닭날개 튀김",
+  "nation": "양식",
+  "kind": "튀김",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 닭날개 500~600g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "* 마리네이드",
+        "color": "red",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 청주 ½C",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "양파 ½개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "마늘 3쪽",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "생강 10g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "b) 소금 ½T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "레드페퍼크러시드 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "오일 2T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "후추",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "— 녹말가루 ½C",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "100% 감자전분",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "튀김기름",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "2. 카레가루 + 소금 1t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "황금",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "강황가루",
+        "color": "green",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "믹서에 간다",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": false,
+      "label": "* 양념",
+      "labelColor": "red",
+      "lines": [],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "닭날개 : 깨끗이 씻어 → 물기를 거두고 마리네이드액에 (4시간 이상 재운다)",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 재워 둔 닭날개를 체에 받쳐 수분을 없애고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 녹말가루를 묻혀",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "10분 정도 방치후",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 튀김 기름에 2번 바삭하게 튀긴다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "1차: 160도에서 3분 — 완전히 익혀서",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "2차: 먹기 전에 1~2분 정도 튀기기",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "카레소금과 야채절임을 곁들여 낸다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "160도: 나무젓가락 넣었을 때 바로 기포가 올라온다",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "photos/daknalgae-twigim.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/daknalgae-twigim.jpg"
+};
+  var DOC_DAKBONG_JORIM = {
+  "v": 1,
+  "title": "닭봉 조림",
+  "nation": "한식",
+  "kind": "메인요리",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 닭봉(닭볶음) 600g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 청주 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "소금",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "후추",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "2. 오일 ½T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "다진마늘 ½T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "건고추 2개 — 1cm cut",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 청양고추 2개 / 월남고추 10개",
+        "noteColor": "green",
+        "group": false
+      },
+      {
+        "text": "3. 양파 ½개 — 깍둑썰기",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "표고버섯 3개 — 기둥제거후 4등분",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 양송이·새송이",
+        "noteColor": "green",
+        "group": false
+      },
+      {
+        "text": "조랭이떡 150g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 가래떡",
+        "noteColor": "green",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": true,
+      "label": "* 양념장",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "다마리간장 2½T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "중국간장 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "노두유",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "유자청 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "양위이 유자원",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "청주 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "생강즙 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "오렌지쥬스 ½C",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        }
+      ],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "닭봉 : 깨끗이 씻어 칼집을 넣고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "2~3군데",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ a)에 미리 재운다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "— 냉동닭봉: 전날 냉장해동 후",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "우유에 30분 담갔다가 사용 (헹구지 않고 사용)",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "팬에 오일을 두르고 충분히 익힌다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "90% 이상 익히기",
+        "noteColor": "green",
+        "bubble": ""
+      },
+      {
+        "no": "3",
+        "lead": "",
+        "text": "팬에 오일 약간을 두르고 → 마늘·건고추를 넣고 볶다가",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "향이 나면",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 양념재료를 넣고 끓으면 구운 닭봉·양파·버섯 조랭이 떡을 넣고 졸인다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "끓기 시작하면 약불에 — 반뚜껑 상태로",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": []
+  },
+  "samples": [
+    {
+      "src": "photos/dakbong-jorim.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/dakbong-jorim.jpg"
+};
+  var DOC_DAKBULGOGI_YACHAE_MUCHIM = {
+  "v": 1,
+  "title": "닭불고기와 야채무침",
+  "nation": "한식",
+  "kind": "메인요리",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 닭다릿살 6~7쪽 (손질양 500g)",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 돼지고기 목살·앞다리살 — 덮밥으로",
+        "noteColor": "green",
+        "group": false
+      },
+      {
+        "text": "a) 다마리간장 3T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "중국간장 (노두유) 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "물엿 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "다진마늘 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "다진생강 ½t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "후추",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "참기름 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "2. 야채 (홍쌈추·깻잎·참나물·양파·부추등) 200g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": true,
+      "label": "* 양념",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "A) 고춧가루 1T — 먼저 버무린다",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "참기름 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "통깨 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "B) 다마리간장 2T — 나중에 버무린다",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "간장 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "식초 ½T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "하인즈",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "다진마늘 ½T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "청주 ½T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        }
+      ],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "닭다릿살 : 껍질과 지방을 제거하고 넓게 펼쳐",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "저며서 펼친다",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "한입 크기로 썰어 → 양념에 (a) 20분 재운다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "팬을 달구어 닭고기를 수분없이 굽는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "3",
+        "lead": "",
+        "text": "야채를 깨끗이 씻어 수분제거 후",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "얼음물에 10분 담가",
+        "noteColor": "green",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "먹기 좋게 썰어 양념장에 버무린다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "4",
+        "lead": "",
+        "text": "접시에 닭불고기와 야채무침을 담아낸다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": []
+  },
+  "samples": [
+    {
+      "src": "photos/dakbulgogi-yachae-muchim.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/dakbulgogi-yachae-muchim.jpg"
+};
+  var DOC_DAKHANMARI_GUKSU_JEONGOL = {
+  "v": 1,
+  "title": "닭한마리 국수 전골",
+  "nation": "한식",
+  "kind": "국·찌개",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 닭 1마리 (800~1kg)",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 닭볶음",
+        "noteColor": "green",
+        "group": false
+      },
+      {
+        "text": "느타리 버섯 한줌",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "팽이 버섯",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "쑥갓 한줌",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "깻잎 1봉지",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "부추 70g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "대파 1대",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "2. 면 (칼국수 or 우동면)",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "따로 삶아서 넣기",
+        "noteColor": "pink",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": true,
+      "label": "* 육수",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "육거움(한살림) 3C",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "물 3C",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "고춧가루 3T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "매운맛 / a) 청양고추",
+          "noteColor": "green",
+          "group": false
+        },
+        {
+          "text": "고추장 2T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "청장 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "다마리간장 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "다진마늘 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "다진생강 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "소금 ½T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "— 소스 —",
+          "color": "red",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "파인애플즙 2T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "간장 2T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "식초 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "설탕 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "와사비 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        }
+      ],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "닭 : 토막 내어 끓는 물에 → 향신채 넣고 데쳐 낸다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "청주 1T · 통후추 1t · 생강편 2쪽 / 레몬 슬라이스 (잡내·상큼효과)",
+        "noteColor": "green",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "냄비에 육수와 닭을 넣고 끓으면 → 10~15분 정도 더 끓이다가 야채를 넣고 끓인다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "3",
+        "lead": "",
+        "text": "닭과 야채를 소스에 찍어 먹고 → 남은 국물에 면을 삶아 먹는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "불낙전골도 OK! + 당면·양파·버섯류 넣어",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "photos/dakhanmari-guksu-jeongol.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/dakhanmari-guksu-jeongol.jpg"
+};
+  var DOC_DAEJEO_TOMATO_MARINATE = {
+  "v": 1,
+  "title": "대저 토마토 마리네이트",
+  "nation": "양식",
+  "kind": "밑반찬",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 대저 토마토 10개",
+        "color": "ink",
+        "underline": "pink",
+        "pu": null,
+        "pu2": null,
+        "note": "제철 / a) 방울토마토",
+        "noteColor": "green",
+        "group": false
+      },
+      {
+        "text": "후레쉬 모짜렐라 치즈 200g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 페타치즈 — 짜다",
+        "noteColor": "green",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": true,
+      "label": "* 소스",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "올리브 오일 ¼T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "발사믹식초 3T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "alitalia",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "레몬즙 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "바질 약간",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "소금 약간",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        }
+      ],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "토마토 : 한입크기로 썰고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "4등분 → 8등분 / 작은것 → 반cut",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "모짜렐라 : 깍둑썬다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "소금·후추·바질에 따로 재운다",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "토마토에 소스 재료를 버무려 냉장고에 1시간 숙성 시킨다 → 모짜렐라와 버무려 낸다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": []
+  },
+  "samples": [
+    {
+      "src": "photos/daejeo-tomato-marinate.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/daejeo-tomato-marinate.jpg"
+};
+  var DOC_DAECHU_JAT_DAKGANGJEONG = {
+  "v": 1,
+  "title": "대추와 잣을 입힌 닭강정",
+  "nation": "한식",
+  "kind": "메인요리",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 돼지 등갈비 1kg",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 소금 ½t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "향신즙 ½T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "청주 2T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "다진마늘 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "후추가루",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "— 녹말가루",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "튀김기름",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "2. 다진 대추",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "다진 잣",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      }
+    ],
+    "group": {
+      "label": "세터기(?)에 곱게 간다",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": true,
+      "label": "* 양념장",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "다마리간장 5T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "청장 ½T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "노두유 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "중국간장",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "꿀 1.5T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "청주 2T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "레몬즙 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "물 ½C",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "생강 1쪽",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "대파 반대",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "매운고추 2개",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "a) 청양고추 2개",
+          "noteColor": "green",
+          "group": false
+        }
+      ],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "쪽으로 자른 등갈비를 1시간 정도 찬물에 담가 핏물을 제거하고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "중간중간 2~3번 물 갈아가며",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 밑간 재료에 재운다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "전날 미리 재워 두는게 좋다",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "녹말가루를 입혀 10분 방치후",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "수분 제거후",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 160도에 4분간 바삭하게 튀긴다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "살이 많은 것: 8분",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 냄비에 양념장을 넣고 바글바글 끓으면",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 튀긴 등갈비를 넣고 버무린다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "대추와 잣을",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "조리듯 뒤적이며",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "묻힌다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "대추 : 곱게 채썰어 뿌려도 OK!",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "160도 4분 → 식힌다 / 160도 3분",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "photos/daechu-jat-dakgangjeong.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/daechu-jat-dakgangjeong.jpg"
+};
+  var DOC_DEODEOK_GOCHUJANG_GUI = {
+  "v": 1,
+  "title": "더덕 고추장 구이",
+  "nation": "한식",
+  "kind": "밑반찬",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 더덕 200g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 간장 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "참기름 2T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      }
+    ],
+    "group": {
+      "label": "유장(?)",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": true,
+      "label": "* 양념",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "고추장 2T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "꿀 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "다진마늘 ½T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "다진파 2T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "참기름 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "통깨 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        }
+      ],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "더덕 : 껍질 벗겨 반 갈라 방망이로 두드린다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "살살",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "— 끓는물에 담갔다 꺼내면 진듯 없어지고 잘 꺾인다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ a)에 버무려 마른팬에 앞·뒤로 굽는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "양념에 버무려",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "그냥 먹어도 OK!",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 석쇠나 토치로 굽는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "3",
+        "lead": "",
+        "text": "접시에 담고 쪽파를 뿌린다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": []
+  },
+  "samples": [
+    {
+      "src": "photos/deodeok-gochujang-gui.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/deodeok-gochujang-gui.jpg"
+};
+  var DOC_DEODEOK_GOCHUJANG_YANGNYEOM_MUCHIM = {
+  "v": 1,
+  "title": "더덕 고추장 양념 무침",
+  "head": {
+    "text": "— 명절에도 OK!",
+    "color": "pink"
+  },
+  "nation": "한식",
+  "kind": "밑반찬",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 더덕 (손질양) 200g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "하나로 구매 / 250g 까지",
+        "noteColor": "pink",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": true,
+      "label": "* 양념장",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "고추장 2T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "해찬들",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "고춧가루 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "다마리간장 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "물엿 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "다진마늘 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "생강 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "고추기름 2t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "통깨",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "쪽파 약간",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        }
+      ],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "더덕 : 길이로 2~4등분 하여 → 170도 오븐에",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "색이 나지 않게",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "9~10분 구워",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 마른팬에 굽기 (중·약불에)",
+        "noteColor": "green",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 수분을 뺀다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "도시락용",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 작게 썬다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "양념장에 무친다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "명절 요리 : 더덕 길이 길게",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "전날 미리 해도 좋다!",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "피더덕 — 껍질째 깨끗이 씻어 필러로 껍질 제거 (껍질 제거 한 후에는 물이 닿지 않게 한다) — 뇌두 제거",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "photos/deodeok-gochujang-yangnyeom-muchim.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/deodeok-gochujang-yangnyeom-muchim.jpg"
+};
+  var DOC_DEODEOK_HEUGIMJA_DRESSING_SALAD = {
+  "v": 1,
+  "title": "더덕 흑임자 드레싱 훈제오리 샐러드",
+  "head": {
+    "text": "— 건강 샐러드 / 어른 생신상, 명절요리!",
+    "color": "green"
+  },
+  "nation": "양식",
+  "kind": "메인요리",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 훈제오리 150g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 닭가슴살 / (다향오리 구매)",
+        "noteColor": "green",
+        "group": false
+      },
+      {
+        "text": "a) 청주",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "후추",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "참기름",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "생강가루",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "2. 오이 1개 — 소금",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "송화버섯 (소) 3~4개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 미니 새송이·양송이",
+        "noteColor": "green",
+        "group": false
+      },
+      {
+        "text": "베이비 채소",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "과일 (사과·토마토·딸기·블루베리등)",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "산딸기·블루베리.. 적양파링",
+        "noteColor": "pink",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": true,
+      "label": "* 드레싱",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "더덕 80g",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "손질양",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "흑임자 2T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "플레인 요거트 3T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "소와나무",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "꿀 2.5T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "식초 3T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "하인즈",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "소금 약간",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        }
+      ],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "훈제오리 : a)에 재웠다가 굽는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "기름기제거",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "— 적당히 cut",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "오이 : 얇게 슬라이스 → 소금에 절였다가 수분제거",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "15~20분 (헹구지 않고 수분제거)",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "송화버섯 : 슬라이스 한다 → 팬에 오일 두르고 볶는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "수분 없어질 때까지 볶기 — 소금·후추 간",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "베이비 채소 : 얼음물에 담가",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "10분 정도",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "수분제거 후 사용",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "* 적양파 : 링썰기 후 얼음물에 15~20분 담갔다 물기제거",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "드레싱 : 믹서에 간다 → 포도씨유 6T와 섞는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 포도씨유 4T + 레몬오일 2T",
+        "noteColor": "green",
+        "bubble": ""
+      }
+    ],
+    "tips": []
+  },
+  "samples": [
+    {
+      "src": "photos/deodeok-heugimja-dressing-salad.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/deodeok-heugimja-dressing-salad.jpg"
+};
+  var DOC_DEODEOK_MUCHIM = {
+  "v": 1,
+  "title": "더덕 무침",
+  "nation": "한식",
+  "kind": "밑반찬",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 더덕 150g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "흰대파 2대",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "실부추 50g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": true,
+      "label": "* 양념",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "다마리간장 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "식초 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "하인즈",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "고춧가루 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "청장 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "통깨 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "들기름 1.5T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "발아들기름",
+          "noteColor": "green",
+          "group": false
+        }
+      ],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "더덕 : 껍질 벗겨 가늘게 채썬다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "흰대파 : 채썰어 → 냉수에 15분 담갔다가",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "15분",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "수분제거 한다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "실부추 : 4cm 길이로 썬다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "준비한 재료에 양념을 넣고 버무린다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "먼저 코팅시킨 후 나머지 양념 넣기!",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "3",
+        "lead": "",
+        "text": "접시에 유자청과 배추전을 담고 → 더덕무침을 곁들인다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "밑반찬·비빔밥에 넣어도 OK! (베이비 채소 곁들여)",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "photos/deodeok-muchim.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/deodeok-muchim.jpg"
+};
+  var DOC_TEMAKI_SUSHI = {
+  "v": 1,
+  "title": "테마끼 스시",
+  "nation": "일식",
+  "kind": "메인요리",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 밥 600g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 식초 2.5T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "하인즈",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "설탕 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "소금 ⅓t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "2. 구운김 8장 — 4~6등분",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "Today",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "깻잎 2등분",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "3. 크래미 140g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 칵테일 날개살(?)",
+        "noteColor": "green",
+        "group": false
+      },
+      {
+        "text": "양파 ½개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "b) 마요네즈 3T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "플레인요거트 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "소와나무",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "후추",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "소금 약간",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "4. 달걀 3개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "c) 청장 ½t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "참기름 ½t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "5. 무순 1팩 · 오이 1개 · 당근 ½개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "아보카도 1개 · 스팸 150g · 날치알 3T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "채썰을수도?",
+        "noteColor": "pink",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "배합초",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": true,
+      "label": "* 와사비간장",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "간장 2T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "물 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "와사비 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        }
+      ],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "뜨거운 밥에 배합초를 섞는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "원래 식성대로?",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "크래미는 찢고 양파는 채썰어 b)에 버무린다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "3",
+        "lead": "",
+        "text": "달걀은 풀어 c)를 섞어 지단을 부쳐 채썬다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "4",
+        "lead": "",
+        "text": "오이·당근 : 채썬다 — 얇게",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "4등분·돌려까기",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "스팸 : 굵게 채썰어 끓는물에 데친다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "날치알 : 오렌지쥬스에 담갔다 사용",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "5",
+        "lead": "",
+        "text": "김·깻잎에 밥과 준비한 재료를 올려 와사비간장과 함께 먹는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": []
+  },
+  "samples": [
+    {
+      "src": "photos/temaki-sushi.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/temaki-sushi.jpg"
+};
+  var DOC_DEMIGLACE_MOKSAL_STEAK = {
+  "v": 1,
+  "title": "데미글라스 소스의 목살 스테이크",
+  "nation": "양식",
+  "kind": "메인요리",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 목살 600~700g — 1cm 두께",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 향신즙 5T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 과일즙",
+        "noteColor": "green",
+        "group": true
+      },
+      {
+        "text": "후추",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "소금",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "로즈마리",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "b) 밀가루",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "— 버터",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "2. 파인애플 3~4쪽",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "달걀 후라이",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": true,
+      "label": "* 소스",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "버터 2T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "마늘 5쪽",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": true
+        },
+        {
+          "text": "양파 1개",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": true
+        },
+        {
+          "text": "데미글라스소스 5T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "케첩 ½T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "레드와인 2T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "a) 청주",
+          "noteColor": "green",
+          "group": false
+        },
+        {
+          "text": "다마리간장 1.5T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "물 150cc",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "a) 물",
+          "noteColor": "green",
+          "group": false
+        },
+        {
+          "text": "소금",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "후추",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        }
+      ],
+      "group": {
+        "label": "편썰기 (후에)",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "목살은 a)를 뿌려 1시간 이상 재운다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "칼집 넣기 / 전날 미리 해도 OK",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "(— 냉장보관)",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 밀가루를 묻혀 팬에 버터를 두르고 중불에 서서히 익힌다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "냄비 — 버터 — 채썬 양파를 갈색이 나도록 볶은 후 마늘 볶고 나머지 소스 재료 넣고 끓여 소스를 만든다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "살짝 조린다",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "소금·후추로 간한다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "3",
+        "lead": "",
+        "text": "파인애플을 팬에 살짝 굽고 달걀 후라이를 만들어 구운고기와 함께 낸다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "함박스테이크·돈까스·오므라이스에 곁들여도 좋다!",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "photos/demiglace-moksal-steak.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/demiglace-moksal-steak.jpg"
+};
+  var DOC_DORAJI_OJINGEOCHAE_MUCHIM = {
+  "v": 1,
+  "title": "도라지 오징어채 무침",
+  "nation": "한식",
+  "kind": "밑반찬",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 도라지 150g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 더덕",
+        "noteColor": "green",
+        "group": false
+      },
+      {
+        "text": "a) 설탕 2T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "식초 2T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "하인즈",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "소금 1t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "2. 오징어채 80g — 국산",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "절임액",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": true,
+      "label": "* 양념",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "고추장 1.5T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "해찬들",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "고춧가루 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "청장 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "다마리간장 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "꿀 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "다진마늘 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "마요네즈 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "통깨 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        }
+      ],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "도라지 : 먹기 좋게 가늘게 썰어",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "최대한 가늘게",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 절임액에 20분 절인후",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "그대로 수분을 꼭 짠다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "진미채와 함께 양념장을 넣고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "먹기 좋게 함께 cut",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "조물조물 버무린다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": []
+  },
+  "samples": [
+    {
+      "src": "photos/doraji-ojingeochae-muchim.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/doraji-ojingeochae-muchim.jpg"
+};
+  var DOC_DOENJANG_KALGUKSU = {
+  "v": 1,
+  "title": "된장 칼국수",
+  "nation": "한식",
+  "kind": "국·찌개",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 칼국수 2mm 320g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "2. 통마늘 ½양 (슬라이스)",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "— 포도씨오일 2T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "3. (양) 배추 300g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "시원한 맛↑ / 2가지 다 사용해도 OK (중간맛을 위해)",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "표고버섯 60g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 느타리 — 손으로 찢어",
+        "noteColor": "green",
+        "group": false
+      },
+      {
+        "text": "차돌박이 (불고기감) 300g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "고소한 맛↑",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 다시마 우린물 2ℓ",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "다담된장 5T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "나가사키 짬뽕스프 3T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "b) 미나리 60g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "숙주 50g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "청·홍고추 1개씩",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "c) 다진마늘 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "다진생강 1t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "d) 된장 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "짬뽕스프 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "e) 대파 50g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "후추 약간",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      }
+    ],
+    "group": {
+      "label": "8~90% → 마지막 간하기",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": false,
+      "label": "* 양념",
+      "labelColor": "red",
+      "lines": [],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "칼국수 : 찬물에 미리 30분정도 불려두기 — 부드러우면서도 심지가 남아있는 정도로!",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "달궈진 냄비에 오일 두르고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "최대한 약불",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 마늘 볶아 향이 올라오면",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "배추 — 표고버섯 — 차돌박이",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "노란 부분만 사용",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "순서로 넣어 볶기 (기름을 조금 사용하고 볶음을 해줌)",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "3",
+        "lead": "",
+        "text": "배추가 50% 익으면 a)를 넣어주고 부르르 끓어오르면",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "4",
+        "lead": "",
+        "text": "불려놓은 칼국수 넣어 주기 (이때부터 순식간에 완성할 것)",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "5",
+        "lead": "",
+        "text": "다시 끓어 오르면 b)를 넣어주고 a를 넣어 맛의 포인트 찍고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "6",
+        "lead": "",
+        "text": "d) 안에서 입맛에 맞게 80~90% 간하기 — 마지막 간한 후 엷썰은 대파 넣고 후추로 마무리",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "불순물 제거 방법 — 고기: 불순물 다 걷어낸다 / 해산물: 처음에만 거르고 나중에는 걷어내지 X (아미노산 맛)",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "시원한 국물 (배추국): 맥된장 + 멸치된장 (맥된장?) / 재애(?): 다담된장",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      },
+      {
+        "text": "key point: 잔은 약하게, 간은 나눠서 하기",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "photos/doenjang-kalguksu.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/doenjang-kalguksu.jpg"
+};
+  var DOC_ARANCINI = {
+  "v": 1,
+  "title": "아란치니",
+  "head": {
+    "text": "— 라이스크로켓 (도시락)",
+    "color": "pink"
+  },
+  "nation": "양식",
+  "kind": "튀김",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 버터 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "양파 ½개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "베이컨 4줄",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "육수 ½C",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "물 + 종쿡스프 한알만큼 / 물 + 치킨스톡 ½개",
+        "noteColor": "green",
+        "group": false
+      },
+      {
+        "text": "2. 밥 400g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "할라피뇨다짐 2T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "파마산치즈가루 2T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "파슬리가루 1t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "3. 모짜렐라치즈 200~250g (1.5cm 큐브)",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "* 밀가루",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "달걀물 (달걀 3개 + 우유 3T)",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "빵가루",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": true,
+      "label": "* 토마토소스",
+      "labelColor": "red",
+      "lines": [
+        {
+          "text": "올리브오일 1T",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "다진마늘 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "다진양파 ½개",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "페퍼론치니 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "토마토소스 2.5C",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "폴케(?)",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "육수 ½C",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "물 ½C + 종쿡스프 한알만큼 / 물 + 치킨스톡 ½개",
+          "noteColor": "green",
+          "group": false
+        },
+        {
+          "text": "설탕 2t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        },
+        {
+          "text": "바질 1t",
+          "color": "ink",
+          "underline": "none",
+          "pu": null,
+          "pu2": null,
+          "note": "",
+          "noteColor": "pink",
+          "group": false
+        }
+      ],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "팬 — 버터 — 양파 — 베이컨 — 육수 넣고 끓이다가 불끄고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "밥·할라피뇨·파마산·파슬리가루를 넣고 고루 섞어 작은 오렌지크기로 빚어",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "60g",
+        "noteColor": "green",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "구운데 모짜렐라 치즈를 넣고 밀가루 — 달걀물 — 빵가루 순서로 묻혀",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "170도 기름에 튀긴다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "1번 (20초) 튀기기",
+        "noteColor": "green",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "따뜻한 토마토소스와 함께 낸다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 케찹",
+        "noteColor": "green",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "토마토소스 : 냄비에 오일 두르고 마늘·양파·페퍼 순서로 볶다가 토마토소스·육수·설탕·바질 넣고 약불에 30분 끓인다. 소금·후추로 간한다",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "photos/arancini.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/arancini.jpg"
+};
+  var DOC_JANGAJJI_MUCHIM = {
+  "v": 1,
+  "title": "장아찌 무침",
+  "nation": "한식",
+  "kind": "밑반찬",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 오복채 장아찌 (시판용) 300g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 오이 고추 장아찌",
+        "noteColor": "green",
+        "group": false
+      },
+      {
+        "text": "청양고추 2~3개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 고운고춧가루 1t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "청장 1t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "물엿 2t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "통깨 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "참기름 (먹을 때)",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": false,
+      "label": "* 양념",
+      "labelColor": "red",
+      "lines": [],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "장아찌를 그대로 썰어 a)에 버무린다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "(도시락) — 공휴일 쌈밥 2-2 쪽에 함께 적힌 레시피",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "photos/jangajji-muchim.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/jangajji-muchim.jpg"
+};
+  var DOC_CHARDOL_GOGUMA_MISOGUK = {
+  "v": 1,
+  "title": "차돌 고구마 미소국",
+  "nation": "일식",
+  "kind": "국·찌개",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 차돌박이 120g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "끓는물에 살짝 데쳐서",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "고구마 200~250g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 육수 6C",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "표고·다시마",
+        "noteColor": "green",
+        "group": true
+      },
+      {
+        "text": "미소 3~3.5T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "미소 1½T + 된장 1½T",
+        "noteColor": "green",
+        "group": true
+      },
+      {
+        "text": "청장 1t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "쪽파다짐",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      }
+    ],
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": false,
+      "label": "* 양념",
+      "labelColor": "red",
+      "lines": [],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "육수가 끓으면 차돌·고구마를 작게 썰어 넣어 끓이고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "a) 쑥갓·미소고기·곤약사리 (얇은거)",
+        "noteColor": "green",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "미소를 섞어 끓인다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "(도시락) — 장아찌 무침과 같은 2-2 쪽에 함께 적힌 레시피 (사진 없이 스캔에만 있음)",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "photos/chardol-goguma-misoguk.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/chardol-goguma-misoguk.jpg"
+};
+  var DOC_GOMCHWI_SSAMBAP = {
+  "v": 1,
+  "title": "곰취 쌈밥",
+  "head": {
+    "text": "— 도시락",
+    "color": "pink"
+  },
+  "nation": "한식",
+  "kind": "밥·죽",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 곰취 — 소금 약간",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "2. 밥 300g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 소금 두꼬집",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "참기름 2t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "통깨",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "3. 소고기 (불고기감) 300g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "b) 데리야끼소스 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "향신즙 2T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "굴소스 2t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "꿀 2t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "후추",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "참기름 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "4. 장아찌무침",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      }
+    ],
+    "group": {
+      "label": "",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": false,
+      "label": "* 양념",
+      "labelColor": "red",
+      "lines": [],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "곰취 : 끓는물에 소금 약간을 넣고 살짝 데친후",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "5초",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "찬물에 헹구어 수분제거",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "살짝 눌러서 짠다",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "밥 : a)를 섞는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "3",
+        "lead": "",
+        "text": "곰취는 펴서 연결해서 깔고 위에 밥을 얇게 펴고 → 불고기와 장아찌를 올려 빙빙하게 돌돌 말아 먹기 좋게 썬다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": [
+      {
+        "text": "2-2 쪽의 〈장아찌 무침〉·〈차돌 고구마 미소국〉이 이 도시락의 곁들임",
+        "color": "ink",
+        "pu": null,
+        "pu2": null
+      }
+    ]
+  },
+  "samples": [
+    {
+      "src": "photos/gomchwi-ssambap.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/gomchwi-ssambap.jpg"
+};
+  var DOC_MINI_OMURICE = {
+  "v": 1,
+  "title": "미니 오므라이스",
+  "head": {
+    "text": "— 도시락",
+    "color": "pink"
+  },
+  "nation": "양식",
+  "kind": "밥·죽",
+  "by": "헵번",
+  "leaf": true,
+  "ingredients": {
+    "label": "재료",
+    "items": [
+      {
+        "text": "1. 밥 300g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "a) 데미글라스소스 2T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "다마리간장 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "케첩 2t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "소금·후추",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "2. 양파 ½개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "당근 40g",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "베이컨 3줄",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "3. 달걀 3개",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": false
+      },
+      {
+        "text": "b) 마요네즈 1T",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "딱딱해지지 않게",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "물 2t",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      },
+      {
+        "text": "소금 약간",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "group": true
+      }
+    ],
+    "group": {
+      "label": "체에 내린다",
+      "color": "pink",
+      "lineColor": "purple"
+    },
+    "box": {
+      "show": false,
+      "label": "* 양념",
+      "labelColor": "red",
+      "lines": [],
+      "group": {
+        "label": "",
+        "color": "pink",
+        "lineColor": "purple"
+      }
+    }
+  },
+  "steps": {
+    "label": "만들기",
+    "items": [
+      {
+        "no": "1",
+        "lead": "",
+        "text": "양파·당근·베이컨 : 작게 썰어 오일을 두르고 볶는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 밥과 a)를 넣고 고루 섞어 볶는다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "2",
+        "lead": "",
+        "text": "한입 크기로 뭉친다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "→ 팬에 오일을 살짝 두르고",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "코팅용 정도로",
+        "noteColor": "pink",
+        "bubble": ""
+      },
+      {
+        "no": "",
+        "lead": "",
+        "text": "달걀물을 한입크기로 길게 부쳐 뭉친 밥을 올려 돌돌 말아준다",
+        "color": "ink",
+        "underline": "none",
+        "pu": null,
+        "pu2": null,
+        "note": "",
+        "noteColor": "pink",
+        "bubble": ""
+      }
+    ],
+    "tips": []
+  },
+  "samples": [
+    {
+      "src": "photos/mini-omurice.jpg",
+      "credit": "카일 님이 2026-12-23에 보낸 완성 사진",
+      "source": ""
+    }
+  ],
+  "originalScan": "originals/mini-omurice.jpg"
+};
+
   var SEED_ID = "hwangtae-jangajji";
   var DAMARI_ID = "damari-ganjang";
   var YUKJEON_ID = "yukjeon";
@@ -17681,7 +26459,39 @@ var RC_CORE = (function () {
     { id: "naeng-japchae", doc: DOC_NAENG_JAPCHAE },
     { id: "guljeon", doc: DOC_GULJEON },
     { id: "gupne-chicken", doc: DOC_GUPNE_CHICKEN },
-    { id: "gungjung-bibim-somyeon", doc: DOC_GUNGJUNG_BIBIM_SOMYEON }
+    { id: "gungjung-bibim-somyeon", doc: DOC_GUNGJUNG_BIBIM_SOMYEON },
+    { id: "nogak-muchim", doc: DOC_NOGAK_MUCHIM },
+    { id: "nokdu-jeon", doc: DOC_NOKDU_JEON },
+    { id: "danmuji-muchim", doc: DOC_DANMUJI_MUCHIM },
+    { id: "danhobak-goguma-salad", doc: DOC_DANHOBAK_GOGUMA_SALAD },
+    { id: "danhobak-sagwa-soup", doc: DOC_DANHOBAK_SAGWA_SOUP },
+    { id: "danhobak-sikhye", doc: DOC_DANHOBAK_SIKHYE },
+    { id: "dalgyal-mari", doc: DOC_DALGYAL_MARI },
+    { id: "dalgyal-bacon-gamja", doc: DOC_DALGYAL_BACON_GAMJA },
+    { id: "dalgyal-haem-bokkeumbap", doc: DOC_DALGYAL_HAEM_BOKKEUMBAP },
+    { id: "dakgangjeong", doc: DOC_DAKGANGJEONG },
+    { id: "dakgogi-yeongyangbap", doc: DOC_DAKGOGI_YEONGYANGBAP },
+    { id: "dakgogi-chijeu-springroll", doc: DOC_DAKGOGI_CHIJEU_SPRINGROLL },
+    { id: "dakkkochi", doc: DOC_DAKKKOCHI },
+    { id: "daknalgae-twigim", doc: DOC_DAKNALGAE_TWIGIM },
+    { id: "dakbong-jorim", doc: DOC_DAKBONG_JORIM },
+    { id: "dakbulgogi-yachae-muchim", doc: DOC_DAKBULGOGI_YACHAE_MUCHIM },
+    { id: "dakhanmari-guksu-jeongol", doc: DOC_DAKHANMARI_GUKSU_JEONGOL },
+    { id: "daejeo-tomato-marinate", doc: DOC_DAEJEO_TOMATO_MARINATE },
+    { id: "daechu-jat-dakgangjeong", doc: DOC_DAECHU_JAT_DAKGANGJEONG },
+    { id: "deodeok-gochujang-gui", doc: DOC_DEODEOK_GOCHUJANG_GUI },
+    { id: "deodeok-gochujang-yangnyeom-muchim", doc: DOC_DEODEOK_GOCHUJANG_YANGNYEOM_MUCHIM },
+    { id: "deodeok-heugimja-dressing-salad", doc: DOC_DEODEOK_HEUGIMJA_DRESSING_SALAD },
+    { id: "deodeok-muchim", doc: DOC_DEODEOK_MUCHIM },
+    { id: "temaki-sushi", doc: DOC_TEMAKI_SUSHI },
+    { id: "demiglace-moksal-steak", doc: DOC_DEMIGLACE_MOKSAL_STEAK },
+    { id: "doraji-ojingeochae-muchim", doc: DOC_DORAJI_OJINGEOCHAE_MUCHIM },
+    { id: "doenjang-kalguksu", doc: DOC_DOENJANG_KALGUKSU },
+    { id: "arancini", doc: DOC_ARANCINI },
+    { id: "jangajji-muchim", doc: DOC_JANGAJJI_MUCHIM },
+    { id: "chardol-goguma-misoguk", doc: DOC_CHARDOL_GOGUMA_MISOGUK },
+    { id: "gomchwi-ssambap", doc: DOC_GOMCHWI_SSAMBAP },
+    { id: "mini-omurice", doc: DOC_MINI_OMURICE }
   ];
   /* 기존 9건은 참고 사진을 4~5장으로 줄인다 (사용자가 찍은 실제 사진은 맨 앞 그대로) */
   SEEDS.forEach(function (s) { trimSamples(s.id, s.doc); });
