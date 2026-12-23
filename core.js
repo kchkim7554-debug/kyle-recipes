@@ -18631,7 +18631,7 @@ var RC_CORE = (function () {
         "underline": "none",
         "pu": null,
         "pu2": null,
-        "note": "랩 꼼꼼히 싸서 물기를 살짝 없애두기(추정)",
+        "note": "랩 꼼꼼히? 살짝 없애두기 (판독 불확실)",
         "noteColor": "pink",
         "bubble": ""
       },
@@ -20165,7 +20165,7 @@ var RC_CORE = (function () {
         "underline": "none",
         "pu": null,
         "pu2": null,
-        "note": "a) 과일즙 + 양파즙 / 향신즙(?)",
+        "note": "a) 과일즙 + 양파즙 / 향신즙",
         "noteColor": "green",
         "group": true
       },
@@ -25894,7 +25894,7 @@ var RC_CORE = (function () {
         "underline": "none",
         "pu": null,
         "pu2": null,
-        "note": "a) 쑥갓·미소고기·곤약사리 (얇은거)",
+        "note": "a) 쑥갓·쇠고기·곤약사리 (얇은거)",
         "noteColor": "green",
         "bubble": ""
       },
