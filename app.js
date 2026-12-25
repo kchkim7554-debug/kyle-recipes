@@ -228,6 +228,8 @@
       if (!VIEW_ONLY && !S.proofing11 && (+v.schema || 1) < 11) applyProofread11();
       /* schema 11 → 12 : 2026-12-23 MYBOX 63장(32건)을 시드에서 채운다 (2026-12-23) */
       if (!VIEW_ONLY && !S.batch12 && (+v.schema || 1) < 12) applyBatch12();
+      /* schema 12 → 13 : 2026-12-25 MYBOX 73장(신규 35건, 2쪽 스캔 포함)을 시드에서 채운다 (2026-12-25) */
+      if (!VIEW_ONLY && !S.batch13 && (+v.schema || 1) < 13) applyBatch13();
       renderCurrent();
     }, function () { startDemo("읽기 실패"); });
     setTimeout(function () { if (!S.loaded) startDemo("응답 없음"); }, 9000);
@@ -654,6 +656,58 @@
       if (added) toast("새 레시피 " + added + "건을 등록했습니다");
       renderCurrent();
     }, function () { batch12 = false; S.batch12 = false; });
+  }
+
+  /* schema 12 → 13 : 2026-12-25 카일 님이 MYBOX에 올린 73장(신규 35건, 2쪽 스캔 〈라이스페이퍼 말이찜〉 포함)을 채운다
+     아직 없는 레시피만 시드에서 새로 넣는다 — 이미 있는 노드·조회수·즐겨찾기·trash 는 건드리지 않는다. */
+  var BATCH13_IDS = [
+    "dogani-seuji-gomtang", "dotorimuk-kimchi-muchim", "dotorimuk-naengguk",
+    "donkkaseu-kimchinabe", "dwaeji-galbi-biji-jjigae", "dwaeji-gogi-naengchae-salad",
+    "dwaejimoksal-steak", "dwaeji-tteokgalbi", "doenjang",
+    "doenjang-sose-saesongi-chadol", "doenjang-sose-yachae-muchim", "dureup-naengi-bap",
+    "dubu-gui-1", "dubu-gui-2", "dubujeon-salad",
+    "dureup-muneo-chomuchim", "deulkkae-sose-saewoo-haepari-naengchae", "deulkkae-jeonbokjuk",
+    "deunggalbi-siraegi-jjim", "ttalgi-banana-jyuseu", "ttalgi-broccoli-salad",
+    "ttalgi-syampein-seobet", "ttalgi-saendeuwichi", "ttalgi-pija",
+    "ttalgi-jjaem", "ttalgi-cheong", "tteokgalbi",
+    "rabendeo-sireop-gwail", "ricepaper-mari-jjim", "raclette",
+    "lemon-chicken", "ricotta-chijeu-salad", "rugolla-salad-with-tortilla",
+    "ma-gamjajeon", "maneul-gochujang"
+  ];
+  var batch13 = false;
+  function applyBatch13() {
+    if (batch13 || !S.db) return;
+    batch13 = true; S.batch13 = true;
+    var want = {};
+    C.SEEDS.forEach(function (s) { want[s.id] = s.doc; });
+    var ts = Date.now();
+    var chain = Promise.resolve(true);
+    var added = 0;
+    BATCH13_IDS.forEach(function (id) {
+      var node = S.recipes[id];
+      if (node && node.current && node.current.doc) return;      /* 이미 반영됨 */
+      if (S.trash && S.trash[id]) return;                        /* 지운 것은 되살리지 않는다 */
+      if (!want[id]) return;
+      added++;
+      var doc = C.normDoc(want[id]);
+      var base = PATH + "/recipes/" + id;
+      chain = chain.then(function () {
+        return fbSet(base + "/original", { doc: doc, at: ts, note: "최초 등록 원본 — 고칠 수 없음" });
+      }).then(function () {
+        return fbSet(base + "/current", { doc: doc, at: ts, by: "헵번" });
+      }).then(function () {
+        return fbSet(base + "/createdAt", ts);
+      }).then(function () {
+        return fbSet(base + "/updatedAt", ts);
+      });
+    });
+    chain.then(function () {
+      return fbSet(PATH + "/schema", 13);
+    }).then(function () {
+      batch13 = false; S.batch13 = false;
+      if (added) toast("새 레시피 " + added + "건을 등록했습니다");
+      renderCurrent();
+    }, function () { batch13 = false; S.batch13 = false; });
   }
 
   function startDemo(reason) {
@@ -1086,6 +1140,7 @@
     markView(id);
     var d = C.normDoc(node.current.doc);
     var ing = d.ingredients, st = d.steps;
+    var scans = (d.scans && d.scans.length) ? d.scans : (d.originalScan ? [d.originalScan] : []);
     var vc = viewCount(id);
     var body = $("detailBody");
     var rel = relatedList(id);
@@ -1118,12 +1173,15 @@
         }).join("") + "</div>" +
         (d.samples.length > 3 ? '<button type="button" class="gmore" id="galMore" aria-expanded="false">사진 더 보기 <b>' + d.samples.length + "장</b></button>" : "") +
         "</div>" : "") +
-      (d.originalScan ?
-        '<div class="sec scansec"><h3>🖋 원본 스캔 <span class="cnt">손글씨</span></h3>' +
+      (scans.length ?
+        '<div class="sec scansec"><h3>🖋 원본 스캔 <span class="cnt">손글씨' + (scans.length > 1 ? " " + scans.length + "쪽" : "") + '</span></h3>' +
         '<p class="hint">헵번이 직접 쓴 원본입니다. 눌러서 크게 볼 수 있어요.</p>' +
-        '<button type="button" class="scanbox" id="btnScan" aria-label="원본 스캔 크게 보기">' +
-        '<img src="' + C.esc(d.originalScan) + '" alt="원본 손글씨 스캔">' +
-        '<span class="scanzoom">🔍 크게 보기</span></button>' +
+        scans.map(function (src, k) {
+          return '<button type="button" class="scanbox" data-scan="' + k + '" aria-label="원본 스캔 크게 보기">' +
+            '<img src="' + C.esc(src) + '" alt="원본 손글씨 스캔' + (scans.length > 1 ? " " + (k + 1) + "쪽" : "") + '">' +
+            (scans.length > 1 ? '<span class="scanpage">' + (k + 1) + "쪽</span>" : "") +
+            '<span class="scanzoom">🔍 크게 보기</span></button>';
+        }).join("") +
         '<p class="scannote">등록할 때 찍은 사진 그대로입니다. 수정해도 이 사진은 남습니다.</p></div>' : "") +
       '<p class="msg">' + (S.demo ? "오프라인 예시 화면입니다." : (VIEW_ONLY ? "헵번이 친구에게 열어 준 조회 전용 화면입니다. 고칠 수 없습니다." : "같은 링크를 연 사람과 실시간으로 같은 내용을 봅니다.")) + "</p>";
 
@@ -1155,8 +1213,14 @@
         }
       };
     }
-    var bs = $("btnScan");
-    if (bs) bs.onclick = function () { openLb([{ src: d.originalScan, caption: "헵번 손글씨 원본 스캔" }], 0); };
+    Array.prototype.forEach.call(body.querySelectorAll(".scanbox"), function (b) {
+      b.onclick = function () {
+        var k = +b.getAttribute("data-scan") || 0;
+        openLb(scans.map(function (src, i) {
+          return { src: src, caption: scans.length > 1 ? ("헵번 손글씨 원본 스캔 " + (i + 1) + " / " + scans.length) : "헵번 손글씨 원본 스캔" };
+        }), k);
+      };
+    });
     $("btnRestore").style.display = VIEW_ONLY ? "none" : "";
     $("btnEdit").style.display = VIEW_ONLY ? "none" : "";
     $("btnHistory").style.display = VIEW_ONLY ? "none" : "";
@@ -1741,7 +1805,7 @@
       '<button type="button" class="addbtn" data-add="steps.tips">＋ 팁 추가</button></div>';
 
     html += '<div class="esec"><h3>참고 사진 · 원본</h3><p class="msg">원본 스캔 ' +
-      (d.originalScan ? "1장" : "없음") + " · 참고 사진 " + d.samples.length + "장<br>사진은 이번 시범판에서 파일로 고정되어 있습니다.</p></div>";
+      ((d.scans && d.scans.length ? d.scans.length : (d.originalScan ? 1 : 0)) + "장") + " · 참고 사진 " + d.samples.length + "장<br>사진은 이번 시범판에서 파일로 고정되어 있습니다.</p></div>";
 
     $("editBody").innerHTML = html;
   }
