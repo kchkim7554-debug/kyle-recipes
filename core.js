@@ -25563,7 +25563,7 @@ var RC_CORE = (function () {
           "underline": "none",
           "pu": null,
           "pu2": null,
-          "note": "폴케(?)",
+          "note": "홀캔",
           "noteColor": "pink",
           "group": false
         },
@@ -29500,7 +29500,7 @@ var RC_CORE = (function () {
         "underline": "pink",
         "pu": null,
         "pu2": null,
-        "note": "장월동(?) 제품 이용 (발효가 잘된 것)",
+        "note": "강원도 제품 이용 (발효가 잘된 것)",
         "noteColor": "pink",
         "group": false
       },
