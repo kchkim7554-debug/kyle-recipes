@@ -26544,7 +26544,7 @@ var RC_CORE = (function () {
         "group": true
       },
       {
-        "text": "푹쿡스프(?) 1개(?)",
+        "text": "중국스프 1t",
         "color": "ink",
         "underline": "none",
         "pu": null,
@@ -26907,7 +26907,7 @@ var RC_CORE = (function () {
           "underline": "green",
           "pu": null,
           "pu2": null,
-          "note": "매실엿(?) 3t",
+          "note": "아) 물엿 3t",
           "noteColor": "green",
           "group": false
         },
@@ -28182,7 +28182,7 @@ var RC_CORE = (function () {
         "underline": "green",
         "pu": null,
         "pu2": null,
-        "note": "푹 연고(?)",
+        "note": "뚜껑 열고",
         "noteColor": "green",
         "bubble": ""
       },
@@ -28569,7 +28569,7 @@ var RC_CORE = (function () {
   "v": 1,
   "title": "돼지목살 스테이크",
   "head": {
-    "text": "— 참치 바질 샐러드(?) 곁들이면 ok!",
+    "text": "— 실파 버섯 샐러드 곁들이면 ok!",
     "color": "green"
   },
   "nation": "한식",
@@ -29530,7 +29530,7 @@ var RC_CORE = (function () {
         "underline": "green",
         "pu": null,
         "pu2": null,
-        "note": "주원염전(?)",
+        "note": "주원염전",
         "noteColor": "green",
         "group": true
       }
@@ -29642,7 +29642,7 @@ var RC_CORE = (function () {
       {
         "no": "",
         "lead": "",
-        "text": "(조금은(?) 소독한 장독을 끼고 주물러(?) 한 뒤 실온에 …)",
+        "text": "(소주로 소독한 장갑을 끼고 주물주물 한 뒤 실온에 …)",
         "color": "green",
         "underline": "none",
         "pu": null,
@@ -31273,7 +31273,7 @@ var RC_CORE = (function () {
         "underline": "green",
         "pu": null,
         "pu2": null,
-        "note": "하나로 콩가정(?) 손두부",
+        "note": "하나로 종가집 손두부",
         "noteColor": "pink",
         "group": false
       },
@@ -32224,7 +32224,7 @@ var RC_CORE = (function () {
       {
         "no": "",
         "lead": "",
-        "text": "오이 : 청경(?) 부분만 돌려깎기 해서 채썬다",
+        "text": "오이 : 껍질 부분만 돌려깎기 해서 채썬다",
         "color": "ink",
         "underline": "none",
         "pu": null,
@@ -32443,7 +32443,7 @@ var RC_CORE = (function () {
       {
         "no": "",
         "lead": "",
-        "text": "김오른 쩡기는(?) 분",
+        "text": "김오른 찜기에 1분",
         "color": "green",
         "underline": "none",
         "pu": null,
@@ -32619,7 +32619,7 @@ var RC_CORE = (function () {
   "v": 1,
   "title": "등갈비 시래기찜",
   "head": {
-    "text": "— 워머에 세팅!(?)",
+    "text": "— 워머에 셋팅!",
     "color": "green"
   },
   "nation": "한식",
@@ -33003,7 +33003,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "냉동실 보관시 — 물기가 흠건한(?) 상태로 냉동 / 섬유질이 살아있다",
+        "text": "냉동실 보관시 — 물기가 흥건한 상태로 냉동 / 섬유질이 살아있다",
         "color": "green",
         "pu": null,
         "pu2": null
@@ -33682,7 +33682,7 @@ var RC_CORE = (function () {
       {
         "no": "",
         "lead": "",
-        "text": "—— 밀푀유(?) 까지 긁어 준 다음",
+        "text": "—— 밑부분 까지 긁어 준 다음",
         "color": "green",
         "underline": "none",
         "pu": null,
@@ -33827,7 +33827,7 @@ var RC_CORE = (function () {
         "group": true
       },
       {
-        "text": "a) 럼레진·브랜디·브랜드·뱅얼뚜르(?)",
+        "text": "아) 브랜디, 꼬냑, 꼬앵뚜르",
         "color": "green",
         "underline": "none",
         "pu": null,
@@ -34208,7 +34208,7 @@ var RC_CORE = (function () {
       {
         "no": "",
         "lead": "",
-        "text": "→ 피게한다(?)",
+        "text": "→ 피케한다",
         "color": "ink",
         "underline": "none",
         "pu": null,
@@ -34437,7 +34437,7 @@ var RC_CORE = (function () {
       {
         "no": "",
         "lead": "",
-        "text": "설탕 넣고 바포가 올리면(?)",
+        "text": "설탕 넣고 바포가 울리면",
         "color": "ink",
         "underline": "none",
         "pu": null,
@@ -34685,7 +34685,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "MP5 (샐러드마스터) — 1. MP5에 딸기 1.5kg + 설탕 1.05kg을 넣고 (끓게 간것(?)) → 200도로 설정한다 / 바포 소리가 나면 레몬즙을 넣고 위에 거품을 걷어낸다 / → 뚜껑 닫고 바포 소리가 나고 끓으면 불을 끈다",
+        "text": "MP5 (샐러드마스터) — 1. MP5에 딸기 1.5kg + 설탕 1.05kg을 넣고 (곱게 간것) → 200도로 설정한다 / 바포 소리가 나면 레몬즙을 넣고 위에 거품을 걷어낸다 / → 뚜껑 닫고 바포 소리가 나고 끓으면 불을 끈다",
         "color": "green",
         "pu": null,
         "pu2": null
@@ -34773,7 +34773,7 @@ var RC_CORE = (function () {
         "underline": "none",
         "pu": null,
         "pu2": null,
-        "note": "거리에 다진다(?)",
+        "note": "커터기에 다진다",
         "noteColor": "pink",
         "group": true
       },
@@ -34798,7 +34798,7 @@ var RC_CORE = (function () {
         "group": true
       },
       {
-        "text": "c) 다마리간장 ½T",
+        "text": "c) 다마리간장 4½T",
         "color": "ink",
         "underline": "none",
         "pu": null,
@@ -35839,7 +35839,7 @@ var RC_CORE = (function () {
         "pu2": null
       },
       {
-        "text": "팥빵과 곁들여도 ok!",
+        "text": "꽃빵과 곁들여도 OK!",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -35989,7 +35989,7 @@ var RC_CORE = (function () {
         "underline": "pink",
         "pu": null,
         "pu2": null,
-        "note": "존슨빌·에센벨등(?)",
+        "note": "존슨빌·에센뽀득",
         "noteColor": "pink",
         "group": false
       },
@@ -36625,7 +36625,7 @@ var RC_CORE = (function () {
           "group": false
         },
         {
-          "text": "홀소(?) 1T",
+          "text": "홍초 1T",
           "color": "ink",
           "underline": "none",
           "pu": null,
@@ -37305,7 +37305,7 @@ var RC_CORE = (function () {
         "group": true
       },
       {
-        "text": "소금 ⅔t(?)",
+        "text": "소금 ⅔t",
         "color": "ink",
         "underline": "none",
         "pu": null,
@@ -37320,7 +37320,7 @@ var RC_CORE = (function () {
         "underline": "green",
         "pu": null,
         "pu2": null,
-        "note": "a) 튀김가루",
+        "note": "아) 튀김가루",
         "noteColor": "green",
         "group": false
       },
@@ -37568,7 +37568,7 @@ var RC_CORE = (function () {
         "underline": "pink",
         "pu": null,
         "pu2": null,
-        "note": "엿인쌀조청(?)",
+        "note": "명인쌀조청",
         "noteColor": "pink",
         "group": true
       },
