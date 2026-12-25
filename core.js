@@ -18808,7 +18808,7 @@ var RC_CORE = (function () {
         "group": true
       },
       {
-        "text": "종쿡스푼 ½t",
+        "text": "중국스프 ½t",
         "color": "ink",
         "underline": "none",
         "pu": null,
@@ -19189,7 +19189,7 @@ var RC_CORE = (function () {
       {
         "no": "",
         "lead": "",
-        "text": "→ 1번의 가라앉힌 엿기름 물 윗의 맑은물만 약전히(?) 부어",
+        "text": "→ 1번의 가라앉힌 엿기름 물 윗의 맑은물만 얌전히 부어",
         "color": "ink",
         "underline": "none",
         "pu": null,
@@ -19608,7 +19608,7 @@ var RC_CORE = (function () {
         "underline": "none",
         "pu": null,
         "pu2": null,
-        "note": "존슨빌 or 에센벨(?)",
+        "note": "존슨빌 or 에센뽀득",
         "noteColor": "green",
         "group": false
       },
@@ -21535,7 +21535,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "한 꺼으로 요리(?) — 스탬프 문구",
+        "text": "한 꼬치로 요리 — 스탬프 문구",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -22966,7 +22966,7 @@ var RC_CORE = (function () {
       }
     ],
     "group": {
-      "label": "세터기(?)에 곱게 간다",
+      "label": "커터기에 곱게 간다",
       "color": "pink",
       "lineColor": "purple"
     },
@@ -23249,7 +23249,7 @@ var RC_CORE = (function () {
       }
     ],
     "group": {
-      "label": "유장(?)",
+      "label": "유장",
       "color": "pink",
       "lineColor": "purple"
     },
@@ -24223,7 +24223,7 @@ var RC_CORE = (function () {
         "underline": "none",
         "pu": null,
         "pu2": null,
-        "note": "a) 칵테일 날개살(?)",
+        "note": "a) 칵테일 날개살",
         "noteColor": "green",
         "group": false
       },
@@ -25350,7 +25350,7 @@ var RC_CORE = (function () {
         "pu2": null
       },
       {
-        "text": "시원한 국물 (배추국): 맥된장 + 멸치된장 (맥된장?) / 재애(?): 다담된장",
+        "text": "시원한 국물 (배추국): 맥된장 + 멸치된장 (한된장) / 재래: 다담된장",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -25422,7 +25422,7 @@ var RC_CORE = (function () {
         "underline": "none",
         "pu": null,
         "pu2": null,
-        "note": "물 + 종쿡스프 한알만큼 / 물 + 치킨스톡 ½개",
+        "note": "물 + 중국스프 한알만큼 / 물 + 치킨스톡 ½개",
         "noteColor": "green",
         "group": false
       },
@@ -25573,7 +25573,7 @@ var RC_CORE = (function () {
           "underline": "none",
           "pu": null,
           "pu2": null,
-          "note": "물 ½C + 종쿡스프 한알만큼 / 물 + 치킨스톡 ½개",
+          "note": "물 ½C + 중국스프 한알만큼 / 물 + 치킨스톡 ½개",
           "noteColor": "green",
           "group": false
         },
@@ -27044,7 +27044,7 @@ var RC_CORE = (function () {
         "underline": "pink",
         "pu": null,
         "pu2": null,
-        "note": "소양념(?)",
+        "note": "소양념",
         "noteColor": "pink",
         "bubble": ""
       },
@@ -30008,7 +30008,7 @@ var RC_CORE = (function () {
       {
         "no": "",
         "lead": "",
-        "text": "볶는다 — 중불에 볶기(?)",
+        "text": "볶는다 — 중이 볶기",
         "color": "ink",
         "underline": "none",
         "pu": null,
@@ -32599,7 +32599,7 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "찹쌀 : 멥쌀 = 1 : 1 — 지게(?) 밥을 한다 / 냉동실에 보관!",
+        "text": "찹쌀 : 멥쌀 = 1 : 1 — 질게 밥을 한다 / 냉동실에 보관!",
         "color": "ink",
         "pu": null,
         "pu2": null
@@ -33817,7 +33817,7 @@ var RC_CORE = (function () {
         "group": true
       },
       {
-        "text": "바닐라엑 ⅓t",
+        "text": "바닐라액 ⅓t",
         "color": "ink",
         "underline": "none",
         "pu": null,
@@ -33878,7 +33878,7 @@ var RC_CORE = (function () {
           "group": false
         },
         {
-          "text": "바닐라엑 ⅓t",
+          "text": "바닐라액 ⅓t",
           "color": "ink",
           "underline": "none",
           "pu": null,
@@ -33916,7 +33916,7 @@ var RC_CORE = (function () {
         "underline": "pink",
         "pu": null,
         "pu2": null,
-        "note": "최강지(?)",
+        "note": "휘핑기",
         "noteColor": "pink",
         "bubble": ""
       },
@@ -33998,13 +33998,13 @@ var RC_CORE = (function () {
     ],
     "tips": [
       {
-        "text": "커스터드크림: 모두 거품기로 섞어 체에 내린다 / 약불에 올려 저어가며 끓인 뒤 식힌다 — 걸쭉해질 때까지 / * 계속 저어서 식힌 다음 렌지에 섞는다(?)",
+        "text": "커스터드크림: 모두 거품기로 섞어 체에 내린다 / 약불에 올려 저어가며 끓인 뒤 식힌다 — 걸쭉해질 때까지 / * 계속 저어서 식힌 다음 랩에 씌운다",
         "color": "ink",
         "pu": null,
         "pu2": null
       },
       {
-        "text": "간단 — 식빵 그득뿐(?) 해서 생크림+커스터드 크림 짜주머니에 넣어 짜고 딸기 올림 —— 크래커 위에 올려도 ok!",
+        "text": "간단 — 식빵 2등분 해서 생크림+커스터드 크림 짜주머니에 넣어 짜고 딸기 올림 —— 크래커 위에 올려도 ok!",
         "color": "ink",
         "pu": null,
         "pu2": null
